@@ -1,0 +1,35 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+VDD (vdd 0) vsource dc=vsup
+subckt saff (d db ck q qb vdd)
+M1 (tail ck 0 0) gpdk090_nmos1v w=2u l=0.1u m=1 simM=1
+M2 (x1 d tail 0) gpdk090_nmos1v w=1u l=0.1u m=1 simM=1
+M3 (x2 db tail 0) gpdk090_nmos1v w=1u l=0.1u m=1 simM=1
+M4 (o1 o2 x1 0) gpdk090_nmos1v w=0.5u l=0.1u m=1 simM=1
+M5 (o2 o1 x2 0) gpdk090_nmos1v w=0.5u l=0.1u m=1 simM=1
+M6 (o1 o2 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1 simM=1
+M7 (o2 o1 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1 simM=1
+MR0 (o1 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1 simM=1
+MR1 (o2 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1 simM=1
+MR2 (x1 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1 simM=1
+MR3 (x2 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1 simM=1
+G1PA (q o1 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+G1PB (q qb vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+G1NA (q o1 G1m 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+G1NB (G1m qb 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+G2PA (qb o2 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+G2PB (qb q vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+G2NA (qb o2 G2m 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+G2NB (G2m q 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+ends saff
+VCK (ck 0) vsource type=pulse val0=0 val1=vsup delay=1n period=4n width=1.98n rise=20p fall=20p
+VD (d 0) vsource type=pulse val0=0 val1=vsup period=8n width=3.98n rise=20p fall=20p
+VDB (db 0) vsource type=pulse val0=vsup val1=0 period=8n width=3.98n rise=20p fall=20p
+X1 (d db ck q qb vdd) saff
+save d ck q
+mc montecarlo numruns=100 seed=2026 variations=mismatch savefamilyplots=yes donominal=no {
+tr tran stop=34n maxstep=5p
+}

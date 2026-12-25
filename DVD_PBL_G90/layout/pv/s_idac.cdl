@@ -1,0 +1,5 @@
+.GLOBAL gnd!
+.SUBCKT s_idac iin vctrl en enb vdd gnd!
+MMN iin en vctrl gnd! nmos1v w=10u l=0.1u m=1
+MMP iin enb vctrl vdd pmos1v w=20u l=0.1u m=1
+.ENDS

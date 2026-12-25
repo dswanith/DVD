@@ -1,0 +1,16 @@
+stage        8 instances: MATCH
+inv          2 instances: MATCH
+tapinv       2 instances: MATCH
+sro_v       39 instances: MATCH
+unit_n       2 instances: MATCH
+unit_p       2 instances: MATCH
+drv_n        4 instances: MATCH
+drv_p        6 instances: MATCH
+idac_core   35 instances: MATCH
+tspc2       11 instances: MATCH
+div32        5 instances: MATCH
+ring7       43 instances: MATCH
+saff        19 instances: MATCH
+loop_filter   7 instances: MATCH
+sspd        13 instances: MATCH
+cells checked: 15 of 15, mismatches: 0

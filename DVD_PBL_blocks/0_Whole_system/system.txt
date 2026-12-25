@@ -1,0 +1,15 @@
+TT
+RESULT power_up: track=1 error=0 time_us=26.11 band=6 vctrl=0.726 f_MHz=2400.0 fcw=533 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.10 band=6 vctrl=0.904 f_MHz=2400.0 fcw=533 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.12 band=6 vctrl=0.637 f_MHz=2400.0 fcw=533 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=3.08 band=8 vctrl=0.596 f_MHz=2400.0 fcw=533 handovers=4 relocks=3
+FF
+RESULT power_up: track=1 error=0 time_us=26.19 band=2 vctrl=0.712 f_MHz=2400.0 fcw=529 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.20 band=2 vctrl=0.830 f_MHz=2400.0 fcw=529 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.33 band=2 vctrl=0.652 f_MHz=2400.0 fcw=529 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=3.50 band=3 vctrl=0.825 f_MHz=2400.0 fcw=529 handovers=4 relocks=3
+SS
+RESULT power_up: track=1 error=0 time_us=26.26 band=26 vctrl=0.168 f_MHz=2400.0 fcw=523 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=3.38 band=28 vctrl=0.226 f_MHz=2400.0 fcw=523 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=3.40 band=25 vctrl=0.139 f_MHz=2400.0 fcw=523 handovers=3 relocks=2
+RESULT kick_-150MHz: track=0 error=1 time_us=53.95 band=31 vctrl=1.200 f_MHz=2362.3 fcw=523 handovers=3 relocks=3

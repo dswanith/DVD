@@ -1,0 +1,25 @@
+TT code= 0 vc=0.60 f=1.725 GHz ck=1.725 duty=0.509 swing=0.64 I=716 uA
+TT code= 4 vc=0.60 f=1.913 GHz ck=1.913 duty=0.501 swing=0.66 I=745 uA
+TT code= 8 vc=0.60 f=2.090 GHz ck=2.090 duty=0.502 swing=0.68 I=771 uA
+TT code=12 vc=0.60 f=2.256 GHz ck=2.256 duty=0.500 swing=0.71 I=792 uA
+TT code=16 vc=0.60 f=2.413 GHz ck=2.413 duty=0.498 swing=0.72 I=813 uA
+TT code=20 vc=0.60 f=2.561 GHz ck=2.561 duty=0.503 swing=0.74 I=833 uA
+TT code=24 vc=0.60 f=2.701 GHz ck=2.701 duty=0.500 swing=0.76 I=853 uA
+TT code=28 vc=0.60 f=2.835 GHz ck=2.835 duty=0.499 swing=0.78 I=873 uA
+TT code=31 vc=0.60 f=2.931 GHz ck=2.931 duty=0.503 swing=0.79 I=888 uA
+TT code=16 vc=0.00 f=2.387 GHz ck=2.387 duty=0.501 swing=0.72 I=804 uA
+TT code=16 vc=0.30 f=2.395 GHz ck=2.395 duty=0.500 swing=0.72 I=807 uA
+TT code=16 vc=0.45 f=2.403 GHz ck=2.403 duty=0.501 swing=0.72 I=810 uA
+TT code=16 vc=0.75 f=2.423 GHz ck=2.423 duty=0.503 swing=0.73 I=816 uA
+TT code=16 vc=0.90 f=2.433 GHz ck=2.433 duty=0.503 swing=0.73 I=819 uA
+TT code=16 vc=1.20 f=2.452 GHz ck=2.452 duty=0.500 swing=0.73 I=826 uA
+SS code= 0 vc=0.54 f=1.321 GHz ck=1.321 duty=0.492 swing=0.75 I=358 uA
+SS code= 8 vc=0.54 f=1.545 GHz ck=1.545 duty=0.501 swing=0.81 I=398 uA
+SS code=16 vc=0.54 f=1.705 GHz ck=1.705 duty=0.501 swing=0.85 I=435 uA
+SS code=24 vc=0.54 f=1.823 GHz ck=1.823 duty=0.492 swing=0.88 I=466 uA
+SS code=31 vc=0.54 f=1.902 GHz ck=1.902 duty=0.497 swing=0.91 I=489 uA
+FF code= 0 vc=0.66 f=1.980 GHz ck=1.980 duty=0.505 swing=0.60 I=1285 uA
+FF code= 8 vc=0.66 f=2.453 GHz ck=2.453 duty=0.508 swing=0.63 I=1375 uA
+FF code=16 vc=0.66 f=2.869 GHz ck=2.869 duty=0.511 swing=0.66 I=1455 uA
+FF code=24 vc=0.66 f=3.243 GHz ck=3.243 duty=0.508 swing=0.68 I=1527 uA
+FF code=31 vc=0.66 f=3.544 GHz ck=3.544 duty=0.508 swing=0.71 I=1584 uA

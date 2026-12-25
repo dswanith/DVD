@@ -1,0 +1,16 @@
+{
+ "R1_ohm": 1900,
+ "C_total_pF": 76.5,
+ "zero_MHz": 1.1634133266951414,
+ "pole_MHz": 19.778026553817405,
+ "loop_bandwidth_MHz": 4.707474541285209,
+ "phase_margin_deg": 62.72982651029342,
+ "assumed_Kpd_uA_per_rad": 15.48,
+ "assumed_Kvco_MHz_per_V": 168,
+ "preset_ns_TT": 60.1368977138078,
+ "C_measured_pF_TT": 76.63797920974734,
+ "preset_ns_SS": 169.61817215204601,
+ "C_measured_pF_SS": 77.05020522237695,
+ "preset_ns_FF": 26.4646301362501,
+ "C_measured_pF_FF": 76.60871160399651
+}

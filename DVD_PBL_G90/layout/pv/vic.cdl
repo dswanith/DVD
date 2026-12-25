@@ -1,0 +1,13 @@
+.GLOBAL gnd!
+.SUBCKT vic inp inn pul pulb ibias iout vmid vdd gnd!
+MMB0 ibias ibias gnd! gnd! nmos1v w=2u l=0.5u m=1
+MMT tail ibias gnd! gnd! nmos1v w=8u l=0.5u m=1
+MMIP d1 inp tail gnd! nmos1v w=4u l=0.2u m=1
+MMIN gmo inn tail gnd! nmos1v w=4u l=0.2u m=1
+MML1 d1 d1 vdd vdd pmos1v w=4u l=0.5u m=1
+MML2 gmo d1 vdd vdd pmos1v w=4u l=0.5u m=1
+MMSVN gmo pul iout gnd! nmos1v w=1u l=0.1u m=1
+MMSVP gmo pulb iout vdd pmos1v w=2u l=0.1u m=1
+MMSDN gmo pulb vmid gnd! nmos1v w=1u l=0.1u m=1
+MMSDP gmo pul vmid vdd pmos1v w=2u l=0.1u m=1
+.ENDS

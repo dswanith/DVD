@@ -1,0 +1,45 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+file: tb_blocks.v
+	module worklib.tb_blocks:v
+		errors: 0, warnings: 0
+file: tdc_readout.v
+	module worklib.tdc_readout:v
+		errors: 0, warnings: 0
+file: handover_fsm.v
+	module worklib.handover_fsm:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_blocks
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.handover_fsm:v <0x3c0dbd8e>
+			streams:  21, words:  9504
+		worklib.tb_blocks:v <0x781877c7>
+			streams:  33, words: 19303
+		worklib.tdc_readout:v <0x7608887f>
+			streams:  10, words:  3400
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              64      64
+		Scalar wires:           30       -
+		Vectored wires:         13       -
+		Always blocks:          11      11
+		Initial blocks:         23      23
+		Cont. assignments:      12      12
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_blocks:v
+Loading snapshot worklib.tb_blocks:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT tdc_readout checks=3002 errors=0
+RESULT handover handovers=7 relocks=6 worst_latency_ref_cycles=3 invariant_errors=0
+RESULT watchdog track=0 state=2 (track must be 0)
+Simulation complete via $finish(1) at time 47587500 PS + 0
+./tb_blocks.v:69     $finish;
+ncsim> exit

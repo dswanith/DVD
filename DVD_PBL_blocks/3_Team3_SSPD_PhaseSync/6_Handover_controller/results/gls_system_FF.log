@@ -1,0 +1,4 @@
+RESULT power_up: track=1 error=0 time_us=26.06 band=2 vctrl=0.712 f_MHz=2400.0 fcw=0 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.30 band=2 vctrl=0.830 f_MHz=2400.0 fcw=0 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.45 band=2 vctrl=0.652 f_MHz=2400.0 fcw=0 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=7.55 band=3 vctrl=0.825 f_MHz=2400.0 fcw=0 handovers=4 relocks=3

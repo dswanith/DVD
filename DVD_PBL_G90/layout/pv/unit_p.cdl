@@ -1,0 +1,5 @@
+.GLOBAL gnd!
+.SUBCKT unit_p iout vbp gp vdd
+MMCS x vbp vdd vdd pmos1v w=7.5u l=0.5u m=4
+MMSW iout gp x vdd pmos1v w=5u l=0.15u m=4
+.ENDS

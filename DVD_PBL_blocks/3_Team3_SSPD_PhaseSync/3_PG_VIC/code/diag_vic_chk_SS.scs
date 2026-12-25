@@ -1,0 +1,56 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=SS
+parameters vsup=1.08
+simopt options temp=125 save=selected
+parameters cpg=1.6895e-13
+subckt pg_inv (a y vdd)
+MN (y a 0 0) gpdk090_nmos1v w=0.3u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=0.6u l=0.1u m=1
+ends pg_inv
+subckt pg_dly (a y vdd)
+I1 (a m vdd) pg_inv
+C1 (m 0) capacitor c=cpg
+I2 (m y vdd) pg_inv
+ends pg_dly
+subckt pg (ck pul pulb vdd)
+I0 (ck ckn vdd) pg_inv
+D1 (ck d1 vdd) pg_dly
+D2 (d1 d2 vdd) pg_dly
+D3 (d2 d3 vdd) pg_dly
+D4 (d3 d4 vdd) pg_dly
+MPA (nd ckn vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MPB (nd d4 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MNA (nd ckn m 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MNB (m d4 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+I5 (nd pul vdd) pg_inv
+I6 (pul pulb vdd) pg_inv
+ends pg
+subckt vic (inp inn pul pulb ibias iout vmid vdd)
+MB0 (ibias ibias 0 0) gpdk090_nmos1v w=2u l=0.5u m=1
+MT (tail ibias 0 0) gpdk090_nmos1v w=8u l=0.5u m=1
+MIP (d1 inp tail 0) gpdk090_nmos1v w=4u l=0.2u m=1
+MIN (gmo inn tail 0) gpdk090_nmos1v w=4u l=0.2u m=1
+ML1 (d1 d1 vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+ML2 (gmo d1 vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+MSVN (gmo pul iout 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MSVP (gmo pulb iout vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+MSDN (gmo pulb vmid 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MSDP (gmo pul vmid vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+ends vic
+VDD (vdd 0) vsource dc=vsup
+VMID (vmid 0) vsource dc=0.6
+VCK (ck 0) vsource type=pulse val0=vsup val1=0 delay=12.5n period=25n width=12.4n rise=30p fall=30p
+X0 (ck pul pulb vdd) pg
+VP0 (ip0 0) vsource dc=0.54
+VN0 (in0 0) vsource dc=0.56
+IB0 (vdd ib0) isource dc=1.1297e-05
+VO0 (out0 0) vsource dc=0.6
+X1 (ip0 in0 pul pulb ib0 out0 vmid vdd) vic
+VP1 (ip1 0) vsource dc=0.56
+VN1 (in1 0) vsource dc=0.54
+IB1 (vdd ib1) isource dc=1.1297e-05
+VO1 (out1 0) vsource dc=0.6
+X2 (ip1 in1 pul pulb ib1 out1 vmid vdd) vic
+save VO0:p VO1:p
+tr tran stop=87.5n maxstep=20p

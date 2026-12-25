@@ -1,0 +1,210 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence, Virtuoso and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 15412
+Memory  available: 3.7835 GB  physical: 5.8774 GB
+CPU Type: AMD Ryzen 7 260 w/ Radeon 780M Graphics        
+          Processor PhysicalID CoreID Frequency
+              0         0        0     3792.9
+              1         0        1     3792.9
+              2         1        0     3792.9
+              3         1        1     3792.9
+
+
+Simulating `tb.scs' on cadence at 1:37:06 AM, Wed Dec 9, 2026 (process id: 15412).
+Current working directory: /home/buet/dvd_pbl_g90/pnoise_TT.
+Command line:
+    /home/buet/cadence/MMSIM121/tools.lnx86/spectre/bin/32bit/spectre  \
+        tb.scs -format nutascii -raw tb.raw =log spectre.log
+
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libinfineon_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
+Reading file:  /home/buet/dvd_pbl_g90/pnoise_TT/tb.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 184.971 ms, elapsed = 167.445 ms.
+Time accumulated: CPU = 184.971 ms, elapsed = 167.445 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 12.998 ms, elapsed = 13.829 ms.
+Time accumulated: CPU = 197.969 ms, elapsed = 181.341 ms.
+Peak resident memory used = 35 Mbytes.
+
+
+Time for EDB Visiting: CPU = 2 ms, elapsed = 1.29294 ms.
+Time accumulated: CPU = 199.969 ms, elapsed = 182.687 ms.
+Peak resident memory used = 35.7 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): X1.B1p.MP: `Rds' = 7.87879 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.S1.MPLN: `Rds' = 15.9184 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.MPF: `Rds' = 1.95489 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.MSC4: `Rds' = 243.826 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.MPC4: `Rds' = 3.01158 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 40
+            bsim3v3 75    
+          capacitor 3     
+            isource 1     
+           resistor 3     
+            vsource 7     
+
+
+Notice from spectre.
+    27 warnings suppressed.
+
+
+Time for parsing: CPU = 1 ms, elapsed = 1.64413 ms.
+Time accumulated: CPU = 200.969 ms, elapsed = 184.374 ms.
+Peak resident memory used = 36.5 Mbytes.
+
+
+**************************************************************
+Periodic Steady-State Analysis `ps': estimated fund = 2.45 GHz
+**************************************************************
+
+Notice from spectre during IC analysis, during periodic steady state analysis `ps'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during periodic steady state analysis `ps'.
+    Initial condition computed for node X1.p1 is in error by 219.031 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 5.999 ms, elapsed = 6.29401 ms.
+
+================================
+`ps': time = (0 s -> 152.041 ns)
+================================
+Important parameter values in tstab integration:
+    start = 0 s
+    outputstart = 0 s
+    stop = 152.041 ns
+    period = 408.163 ps
+    step = 150.408 ps
+    maxstep = 3 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+The Estimated oscillating frequency from Tstab Tran is = 2.45969 GHz . 
+Conv norm = 11.5e+03, max dV(X1.TB2.MN:int_d) = 1.08545 V, took 12.1 s.
+
+Important parameter values in pss iteration:
+    start = 152.041 ns
+    outputstart = 0 s
+    stop = 152.447 ns
+    period = 406.555 ps
+    steadyratio = 10e-03
+    step = 150.408 ps
+    maxstep = 2.03277 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 100e-06
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = gear2only
+    lteratio = 3.5
+    relref = alllocal
+    cmin = 0 F
+    gmin = 1 pS
+
+
+=======================================
+`ps': time = (152.041 ns -> 152.447 ns)
+=======================================
+......9......8......7......6......5......4......3......2......1......0
+Conv norm = 42.7e+03, max dI(VDD:p) = 1.60226 mA, took 130 ms.
+
+
+=======================================
+`ps': time = (152.041 ns -> 152.447 ns)
+=======================================
+......9......8......7......6......5......4......3......2......1......0
+Conv norm = 3.69, max dI(VDD:p) = 97.0637 nA, took 130 ms.
+
+
+=======================================
+`ps': time = (152.041 ns -> 152.447 ns)
+=======================================
+......9......8......7......6......5......4......3......2......1......0
+Conv norm = 984e-06, max dI(VDD:p) = -25.8983 pA, took 130 ms.
+
+Fundamental frequency is 2.45945 GHz.
+Number of accepted pss steps =             55471
+
+Notice from spectre during periodic steady state analysis `ps'.
+    Trapezoidal ringing is detected during pss analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 5.999 ms, elapsed = 6.30713 ms.
+pss: The steady-state solution was achieved in 4 iterations.
+Number of accepted pss steps =             386
+Total time required for pss analysis `ps': CPU = 12.5831 s, elapsed = 12.5898 s.
+Time accumulated: CPU = 12.7841 s, elapsed = 12.7743 s.
+Peak resident memory used = 47.7 Mbytes.
+
+
+**********************************************************************
+Periodic Noise Analysis `pn': freq = 2.45945 GHz + (10 kHz -> 100 MHz)
+**********************************************************************
+Using the operating-point information generated by PSS analysis `ps'.
+The estimated line width of the oscillator is 232.11 kHz.
+......9......8......7......6......5......4......3......2......1......0
+Total time required for pnoise analysis `pn': CPU = 1.87672 s, elapsed = 1.88589 s.
+Time accumulated: CPU = 14.6628 s, elapsed = 14.661 s.
+Peak resident memory used = 53.2 Mbytes.
+
+
+Aggregate audit (1:37:21 AM, Wed Dec 9, 2026):
+Time used: CPU = 14.7 s, elapsed = 14.7 s, util. = 100%.
+Time spent in licensing: elapsed = 188 ms.
+Peak memory used = 53.2 Mbytes.
+Simulation started at: 1:37:06 AM, Wed Dec 9, 2026, ended at: 1:37:21 AM, Wed Dec 9, 2026, with elapsed time (wall clock): 14.7 s.
+spectre completes with 0 errors, 5 warnings, and 4 notices.

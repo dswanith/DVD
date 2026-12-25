@@ -1,0 +1,31 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+subckt rb_a (a y vdd)
+MN (y a 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+ends rb_a
+subckt rb_b (a y vdd)
+MN (y a 0 0) gpdk090_nmos1v w=4u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+ends rb_b
+subckt rb_c (a y vdd)
+MN (y a 0 0) gpdk090_nmos1v w=8u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=16u l=0.1u m=1
+ends rb_c
+subckt ref_buf (sin ck vdd)
+CC (sin a) capacitor c=2e-12
+RF (a b) resistor r=100000
+I1 (a b vdd) rb_a
+I2 (b c vdd) rb_a
+I3 (c d vdd) rb_b
+I4 (d ck vdd) rb_c
+ends ref_buf
+VDD (vdd 0) vsource dc=vsup
+VS (sin 0) vsource type=sine ampl=0.2 freq=40M
+X1 (sin ck vdd) ref_buf
+CL (ck 0) capacitor c=5e-14
+save sin ck
+tr tran stop=600n maxstep=100p

@@ -1,0 +1,22 @@
+RESULT   window W=16 band_tried=16 count=39
+RESULT   window W=32 band_tried=8 count=63
+RESULT   window W=64 band_tried=4 count=111
+RESULT   window W=128 band_tried=6 count=238
+RESULT   window W=256 band_tried=7 count=492
+RESULT   window W=1024 band_tried=6 count=1903
+RESULT corner=0 band=6 f_MHz=2378.8 error_MHz=-21.2 best_possible_MHz=21.2 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=28
+RESULT   window W=32 band_tried=24 count=59
+RESULT   window W=64 band_tried=28 count=122
+RESULT   window W=128 band_tried=26 count=241
+RESULT   window W=256 band_tried=25 count=479
+RESULT   window W=1024 band_tried=25 count=1917
+RESULT corner=1 band=25 f_MHz=2396.6 error_MHz=-3.4 best_possible_MHz=3.4 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=46
+RESULT   window W=32 band_tried=8 count=76
+RESULT   window W=64 band_tried=4 count=129
+RESULT   window W=128 band_tried=2 count=238
+RESULT   window W=256 band_tried=3 count=496
+RESULT   window W=1024 band_tried=2 count=1898
+RESULT corner=2 band=2 f_MHz=2371.8 error_MHz=-28.2 best_possible_MHz=28.2 ok=1 time_us=40.8
+RESULT coarse_sar corners=3 fails=0

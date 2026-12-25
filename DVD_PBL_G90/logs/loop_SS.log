@@ -1,0 +1,167 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence, Virtuoso and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 3723
+Memory  available: 5.4713 GB  physical: 5.8774 GB
+CPU Type: AMD Ryzen 7 260 w/ Radeon 780M Graphics        
+          Processor PhysicalID CoreID Frequency
+              0         0        0     3792.9
+              1         0        1     3792.9
+              2         1        0     3792.9
+              3         1        1     3792.9
+
+
+Simulating `tb.scs' on cadence at 7:33:37 AM, Wed Dec 9, 2026 (process id: 3723).
+Current working directory: /dev/shm/dvd_pbl_g90/loop_SS.
+Command line:
+    /dev/shm/dvd_pbl_g90/mm/tools.lnx86/spectre/bin/32bit/spectre  \
+        tb.scs -format nutascii -raw tb.raw =log spectre.log
+
+Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libinfineon_sh.so ...
+Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
+Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
+Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
+Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
+Reading file:  /dev/shm/dvd_pbl_g90/loop_SS/tb.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link:  /dev/shm/dvd_pbl_g90/mm/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading link:  /dev/shm/dvd_pbl_g90/mm/tools.lnx86/spectre
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /dev/shm/dvd_pbl_g90/mm/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+Reading file:  /dev/shm/dvd_pbl_g90/fll_beh.va
+
+Time for NDB Parsing: CPU = 260.959 ms, elapsed = 257.277 ms.
+Time accumulated: CPU = 260.959 ms, elapsed = 257.277 ms.
+Peak resident memory used = 32.5 Mbytes.
+
+Created directory tb.ahdlSimDB/ (775)
+Created directory tb.ahdlSimDB//_dev_shm_dvd_pbl_g90_fll_beh.va.fll_beh.ahdlcmi/ (775)
+Created directory tb.ahdlSimDB//_dev_shm_dvd_pbl_g90_fll_beh.va.fll_beh.ahdlcmi/Linux/ (775)
+Compiling ahdlcmi module library.
+Finished compilation in 398 ms (elapsed).
+Installed compiled interface for fll_beh.
+
+Time for Elaboration: CPU = 131.98 ms, elapsed = 529.204 ms.
+Time accumulated: CPU = 393.939 ms, elapsed = 786.611 ms.
+Peak resident memory used = 41.6 Mbytes.
+
+
+Time for EDB Visiting: CPU = 4.999 ms, elapsed = 21.74 ms.
+Time accumulated: CPU = 398.938 ms, elapsed = 808.435 ms.
+Peak resident memory used = 41.9 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): X1.MPF: `Rds' = 1.95538 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): MSDP: `Rds' = 3.92157 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.MSC2: `Rds' = 976.342 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): XLF.MBP: `Rds' = 195.054 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): XDAC.UP4.MSW: `Rds' = 1.56344 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+Notice from spectre during topology check.
+    Only one connection to node `ssl'.
+
+
+Circuit inventory:
+              nodes 150
+            bsim3v3 229   
+          capacitor 11    
+            fll_beh 1     
+            isource 5     
+           resistor 8     
+            vsource 10    
+
+
+Notice from spectre.
+    57 warnings suppressed.
+
+
+Time for parsing: CPU = 3.999 ms, elapsed = 3.4759 ms.
+Time accumulated: CPU = 402.937 ms, elapsed = 811.987 ms.
+Peak resident memory used = 42.6 Mbytes.
+
+
+*********************************************
+Transient Analysis `tr': time = (0 s -> 5 us)
+*********************************************
+
+Notice from spectre during IC analysis, during transient analysis `tr'.
+    There are 4 IC nodes defined.
+
+Trying `homotopy = gmin' for initial conditions.
+
+Notice from spectre during IC analysis, during transient analysis `tr'.
+    Initial condition computed for node X1.p1 is in error by 289.318 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 114.983 ms, elapsed = 116.959 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 5 us
+    step = 5 ns
+    maxstep = 5 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 125 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+..FLL t=1.63239e-07 code=531 up=0 dn=1
+.FLL t=2.16419e-07 code=531 up=0 dn=1
+.FLL t=2.69634e-07 code=531 up=0 dn=1
+.FLL t=3.22883e-07 code=532 up=0 dn=0
+FLL t=3.76147e-07 code=532 up=0 dn=0
+.FLL t=4.29406e-07 code=532 up=0 dn=0
+9FLL t=4.82665e-07 code=532 up=0 dn=0
+HANDOVER t=4.82665e-07
+......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             1057409
+
+Notice from spectre during transient analysis `tr'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 114.983 ms, elapsed = 116.972 ms.
+Intrinsic tran analysis time:    CPU = 804.014 s, elapsed = 804.188 s.
+Total time required for tran analysis `tr': CPU = 804.131 s (13m  24.1s), elapsed = 804.305 s (13m  24.3s).
+Time accumulated: CPU = 804.539 s (13m  24.5s), elapsed = 805.124 s (13m  25.1s).
+Peak resident memory used = 43.5 Mbytes.
+
+
+Aggregate audit (7:47:02 AM, Wed Dec 9, 2026):
+Time used: CPU = 805 s (13m  24.6s), elapsed = 805 s (13m  25.1s), util. = 99.9%.
+Time spent in licensing: elapsed = 174 ms.
+Peak memory used = 43.5 Mbytes.
+Simulation started at: 7:33:37 AM, Wed Dec 9, 2026, ended at: 7:47:02 AM, Wed Dec 9, 2026, with elapsed time (wall clock): 805 s (13m  25.1s).
+spectre completes with 0 errors, 5 warnings, and 5 notices.

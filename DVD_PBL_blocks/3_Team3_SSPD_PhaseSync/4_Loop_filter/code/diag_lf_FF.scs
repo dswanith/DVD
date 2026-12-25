@@ -1,0 +1,25 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=FF
+parameters vsup=1.32
+simopt options temp=-40 save=selected
+subckt loop_filter (vctrl byp bypb pre preb vmid vdd)
+R1 (vctrl a) resistor r=1900
+C1 (a 0) capacitor c=7.2e-11
+C2 (vctrl 0) capacitor c=4.5e-12
+MBN (vctrl byp a 0) gpdk090_nmos1v w=20u l=0.1u m=1
+MBP (vctrl bypb a vdd) gpdk090_pmos1v w=40u l=0.1u m=1
+MPN (vctrl pre vmid 0) gpdk090_nmos1v w=4u l=0.1u m=1
+MPP (vctrl preb vmid vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+ends loop_filter
+VDD (vdd 0) vsource dc=vsup
+VM (vmid 0) vsource dc=0.6
+VB (byp 0) vsource dc=vsup
+VBB (bypb 0) vsource dc=0
+VP (pre 0) vsource type=pulse val0=vsup val1=0 delay=200n rise=100p width=1
+VPB (preb 0) vsource type=pulse val0=0 val1=vsup delay=200n rise=100p width=1
+IINJ (0 vctrl) isource type=pulse val0=0 val1=60u delay=250n rise=100p width=1
+X1 (vctrl byp bypb pre preb vmid vdd) loop_filter
+save vctrl
+ic vctrl=0 X1.a=0
+tr tran stop=600n maxstep=200p

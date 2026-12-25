@@ -1,0 +1,138 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence, Virtuoso and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 27929
+Memory  available: 4.7551 GB  physical: 5.8774 GB
+CPU Type: AMD Ryzen 7 260 w/ Radeon 780M Graphics        
+          Processor PhysicalID CoreID Frequency
+              0         0        0     3792.9
+              1         0        1     3792.9
+              2         1        0     3792.9
+              3         1        1     3792.9
+
+
+Simulating `tb.scs' on cadence at 10:12:03 AM, Wed Dec 9, 2026 (process id: 27929).
+Current working directory: /dev/shm/dvd_pbl_g90/idt_TT_31_to_m31_skew100ps.
+Command line:
+    /home/buet/cadence/MMSIM121/tools.lnx86/spectre/bin/32bit/spectre  \
+        tb.scs -format nutascii -raw tb.raw =log spectre.log
+
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libinfineon_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
+Reading file:  /dev/shm/dvd_pbl_g90/idt_TT_31_to_m31_skew100ps/tb.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 191.97 ms, elapsed = 178.21 ms.
+Time accumulated: CPU = 191.97 ms, elapsed = 178.21 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 17.997 ms, elapsed = 17.957 ms.
+Time accumulated: CPU = 209.967 ms, elapsed = 196.236 ms.
+Peak resident memory used = 35.1 Mbytes.
+
+
+Time for EDB Visiting: CPU = 2 ms, elapsed = 2.06804 ms.
+Time accumulated: CPU = 211.967 ms, elapsed = 198.411 ms.
+Peak resident memory used = 35.8 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): X1.UP4.MSW: `Rds' = 1.56313 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.UP4.MCS: `Rds' = 1.04139 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.UP3.MSW: `Rds' = 1.56313 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.UP3.MCS: `Rds' = 1.04139 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.UP2.MSW: `Rds' = 1.56313 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 56
+            bsim3v3 78    
+          capacitor 2     
+            isource 3     
+           resistor 2     
+            vsource 12    
+
+
+Notice from spectre.
+    23 warnings suppressed.
+
+
+Time for parsing: CPU = 3 ms, elapsed = 1.9331 ms.
+Time accumulated: CPU = 214.967 ms, elapsed = 200.396 ms.
+Peak resident memory used = 36.7 Mbytes.
+
+
+**********************************************
+Transient Analysis `tr': time = (0 s -> 60 ns)
+**********************************************
+DC simulation time: CPU = 1.999 ms, elapsed = 1.70708 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 60 ns
+    step = 60 ps
+    maxstep = 20 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             3035
+
+Notice from spectre during transient analysis `tr'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 1.999 ms, elapsed = 1.72615 ms.
+Intrinsic tran analysis time:    CPU = 691.895 ms, elapsed = 691.98 ms.
+Total time required for tran analysis `tr': CPU = 693.894 ms, elapsed = 694.058 ms.
+Time accumulated: CPU = 908.861 ms, elapsed = 894.631 ms.
+Peak resident memory used = 37.7 Mbytes.
+
+
+Aggregate audit (10:12:04 AM, Wed Dec 9, 2026):
+Time used: CPU = 912 ms, elapsed = 912 ms, util. = 100%.
+Time spent in licensing: elapsed = 149 ms, percentage of total = 16.3%.
+Peak memory used = 37.7 Mbytes.
+Simulation started at: 10:12:03 AM, Wed Dec 9, 2026, ended at: 10:12:04 AM, Wed Dec 9, 2026, with elapsed time (wall clock): 912 ms.
+spectre completes with 0 errors, 5 warnings, and 2 notices.

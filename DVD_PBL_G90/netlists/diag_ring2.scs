@@ -1,0 +1,158 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+VDD (vdd 0) vsource dc=vsup
+subckt st0 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+CP (outp 0) capacitor c=1e-17
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+CN (outn 0) capacitor c=1e-17
+ends st0
+A0 (n2_0 p2_0 p1_0 n1_0 vdd) st0
+B0 (p1_0 n1_0 p2_0 n2_0 vdd) st0
+ic p1_0=0 n1_0=vsup p2_0=0.3 n2_0=0.9
+subckt st1 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+CP (outp 0) capacitor c=2e-14
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+CN (outn 0) capacitor c=2e-14
+ends st1
+A1 (n2_1 p2_1 p1_1 n1_1 vdd) st1
+B1 (p1_1 n1_1 p2_1 n2_1 vdd) st1
+ic p1_1=0 n1_1=vsup p2_1=0.3 n2_1=0.9
+subckt st2 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+CP (outp 0) capacitor c=1e-17
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+CN (outn 0) capacitor c=1e-17
+ends st2
+A2 (n2_2 p2_2 p1_2 n1_2 vdd) st2
+B2 (p1_2 n1_2 p2_2 n2_2 vdd) st2
+ic p1_2=0 n1_2=vsup p2_2=0.3 n2_2=0.9
+subckt st3 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+CP (outp 0) capacitor c=2e-14
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+CN (outn 0) capacitor c=2e-14
+ends st3
+A3 (n2_3 p2_3 p1_3 n1_3 vdd) st3
+B3 (p1_3 n1_3 p2_3 n2_3 vdd) st3
+ic p1_3=0 n1_3=vsup p2_3=0.3 n2_3=0.9
+subckt st4 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=1.5u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=3u l=0.1u m=1
+CP (outp 0) capacitor c=1e-17
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=1.5u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=3u l=0.1u m=1
+CN (outn 0) capacitor c=1e-17
+ends st4
+A4 (n2_4 p2_4 p1_4 n1_4 vdd) st4
+B4 (p1_4 n1_4 p2_4 n2_4 vdd) st4
+ic p1_4=0 n1_4=vsup p2_4=0.3 n2_4=0.9
+subckt st5 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=1.5u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=3u l=0.1u m=1
+CP (outp 0) capacitor c=2e-14
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=1.5u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=3u l=0.1u m=1
+CN (outn 0) capacitor c=2e-14
+ends st5
+A5 (n2_5 p2_5 p1_5 n1_5 vdd) st5
+B5 (p1_5 n1_5 p2_5 n2_5 vdd) st5
+ic p1_5=0 n1_5=vsup p2_5=0.3 n2_5=0.9
+subckt st6 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+CP (outp 0) capacitor c=1e-17
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+CN (outn 0) capacitor c=1e-17
+ends st6
+A6 (n2_6 p2_6 p1_6 n1_6 vdd) st6
+B6 (p1_6 n1_6 p2_6 n2_6 vdd) st6
+ic p1_6=0 n1_6=vsup p2_6=0.3 n2_6=0.9
+subckt st7 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+CP (outp 0) capacitor c=2e-14
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+CN (outn 0) capacitor c=2e-14
+ends st7
+A7 (n2_7 p2_7 p1_7 n1_7 vdd) st7
+B7 (p1_7 n1_7 p2_7 n2_7 vdd) st7
+ic p1_7=0 n1_7=vsup p2_7=0.3 n2_7=0.9
+subckt st8 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=3u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=6u l=0.1u m=1
+CP (outp 0) capacitor c=1e-17
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=3u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=6u l=0.1u m=1
+CN (outn 0) capacitor c=1e-17
+ends st8
+A8 (n2_8 p2_8 p1_8 n1_8 vdd) st8
+B8 (p1_8 n1_8 p2_8 n2_8 vdd) st8
+ic p1_8=0 n1_8=vsup p2_8=0.3 n2_8=0.9
+subckt st9 (inp inn outp outn vdd)
+MNP (outp inp 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPP (outp inp vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLP (outp outn 0 0) gpdk090_nmos1v w=3u l=0.1u m=1
+MPLP (outp outn vdd vdd) gpdk090_pmos1v w=6u l=0.1u m=1
+CP (outp 0) capacitor c=2e-14
+MNN (outn inn 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+MPN (outn inn vdd vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MNLN (outn outp 0 0) gpdk090_nmos1v w=3u l=0.1u m=1
+MPLN (outn outp vdd vdd) gpdk090_pmos1v w=6u l=0.1u m=1
+CN (outn 0) capacitor c=2e-14
+ends st9
+A9 (n2_9 p2_9 p1_9 n1_9 vdd) st9
+B9 (p1_9 n1_9 p2_9 n2_9 vdd) st9
+ic p1_9=0 n1_9=vsup p2_9=0.3 n2_9=0.9
+save p1_0 p1_1 p1_2 p1_3 p1_4 p1_5 p1_6 p1_7 p1_8 p1_9
+tr tran stop=12n maxstep=3p errpreset=moderate

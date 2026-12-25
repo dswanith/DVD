@@ -1,0 +1,63 @@
+// Behavioural (Verilog-A) stand-in for the TDC, fine FLL law, handover and SSPD pulse timing.
+// Everything it drives is transistor level. TDC code = round-down of 533 * (measured F_DIV period / 13.333 ns).
+`include "constants.vams"
+`include "disciplines.vams"
+
+module fll_beh(fdiv, up0, up1, up2, up3, up4, dn0, dn1, dn2, dn3, dn4, byp, bypb, ck, ckb, en, ssl, vdd);
+  input fdiv, vdd;
+  output up0, up1, up2, up3, up4, dn0, dn1, dn2, dn3, dn4, byp, bypb, ck, ckb, en, ssl;
+  electrical fdiv, vdd, up0, up1, up2, up3, up4, dn0, dn1, dn2, dn3, dn4, byp, bypb, ck, ckb, en, ssl;
+  parameter real tfll = 100n;        // start of the frequency loop
+  parameter integer use_ssl = 1;
+  integer edges, up, dn, e, mag, good, locked, handed, code, phase;
+  real t0, tr;
+
+  analog begin
+    @(initial_step) begin edges = 0; up = 0; dn = 0; good = 0; locked = 0; handed = 0; t0 = 0; phase = 0; end
+    // one update every four F_DIV periods
+    @(cross(V(fdiv) - V(vdd) / 2, +1)) begin
+      if (!handed && $abstime > tfll) begin
+        if (edges == 0) t0 = $abstime;
+        if (edges == 4) begin
+          code = floor(533.0 * (($abstime - t0) / 4.0) / 13.3333333n);
+          e = code - 533;
+          mag = (e < 0) ? -e : e;
+          if (mag <= 1) begin good = good + 1; up = 0; dn = 0; end
+          else begin
+            good = 0;
+            mag = (mag + 1) / 2;
+            if (mag > 31) mag = 31;
+            up = (e >= 0) ? mag : 0;
+            dn = (e >= 0) ? 0 : mag;
+          end
+          $strobe("FLL t=%g code=%d up=%d dn=%d", $abstime, code, up, dn);
+          if (good >= 4 && use_ssl == 1) begin handed = 1; $strobe("HANDOVER t=%g", $abstime); end
+          edges = 0;
+          t0 = $abstime;
+        end
+        edges = edges + 1;
+      end
+    end
+    // 40 MHz reference: sampling switch closed 0..12.5 ns, transconductor connected 15..21.5 ns
+    @(timer(0, 12.5n)) begin tr = $abstime; phase = (phase == 0) ? 1 : 0; end
+    @(timer(15n, 25n)) locked = 1;
+    @(timer(21.5n, 25n)) locked = 0;
+
+    V(up0) <+ V(vdd) * transition((up % 2) ? 1.0 : 0.0, 0, 100p);
+    V(up1) <+ V(vdd) * transition(((up / 2) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(up2) <+ V(vdd) * transition(((up / 4) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(up3) <+ V(vdd) * transition(((up / 8) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(up4) <+ V(vdd) * transition(((up / 16) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(dn0) <+ V(vdd) * transition((dn % 2) ? 1.0 : 0.0, 0, 100p);
+    V(dn1) <+ V(vdd) * transition(((dn / 2) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(dn2) <+ V(vdd) * transition(((dn / 4) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(dn3) <+ V(vdd) * transition(((dn / 8) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(dn4) <+ V(vdd) * transition(((dn / 16) % 2) ? 1.0 : 0.0, 0, 100p);
+    V(byp) <+ V(vdd) * transition(handed ? 0.0 : 1.0, 0, 1n);
+    V(bypb) <+ V(vdd) * transition(handed ? 1.0 : 0.0, 0, 1n);
+    V(ssl) <+ V(vdd) * transition(handed ? 1.0 : 0.0, 0, 1n);
+    V(ck) <+ V(vdd) * transition(phase ? 1.0 : 0.0, 0, 50p);
+    V(ckb) <+ V(vdd) * transition(phase ? 0.0 : 1.0, 0, 50p);
+    V(en) <+ V(vdd) * transition((handed && locked) ? 1.0 : 0.0, 0, 100p);
+  end
+endmodule

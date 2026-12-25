@@ -1,0 +1,8 @@
+wide_sources SS code=31 vc=0.54 f=2.482 GHz duty=0.500
+wide_sources FF code=0 vc=0.66 f=2.159 GHz duty=0.509
+wide_sources TT code=8 vc=0.30 f=2.487 GHz duty=0.503
+wide_sources TT code=8 vc=0.90 f=2.588 GHz duty=0.503
+wide_ring SS code=31 vc=0.54 f=2.494 GHz duty=0.502
+wide_ring FF code=0 vc=0.66 f=1.892 GHz duty=0.504
+wide_ring TT code=8 vc=0.30 f=2.254 GHz duty=0.504
+wide_ring TT code=8 vc=0.90 f=2.349 GHz duty=0.505

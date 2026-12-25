@@ -1,0 +1,21 @@
+avParameters(
+  ?inputLayout ( "df2" "SRO_TDC_FLL_G90" )
+  ?cellName "tspc2"
+  ?viewName "layout"
+  ?runName "tspc2_lvs"
+  ?workingDirectory "/dev/shm/dvd_pbl_g90/pv/tspc2_lvs"
+  ?technology "gpdk090"
+  ?techLib "/home/buet/cds_work/assura_tech.lib"
+  ?avrpt t
+  ?overwrite t
+  ?rulesFile "/home/buet/cadence/gpdk090_v4.6/assura/extract.rul"
+)
+load("/home/buet/cadence/gpdk090_v4.6/assura/compare.rul")
+avCompareRules(
+  bind( net("*[*]" "*<*>") )
+  mergeSplitGate( sameOrder )
+  autoPinSwap(t 3000)
+  expandOnError((pins t) (swap t) (reduce t) (swapThres t))
+)
+avCompareRules( schematic( netlist( cdl "/dev/shm/dvd_pbl_g90/pv/tspc2.cdl" ) ) )
+avLVS()

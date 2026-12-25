@@ -1,0 +1,14 @@
+# packaged copies of what is already here
+Zips/
+DVD_PBL_G90/blocks/
+# scratch and caches
+**/raw_tmp/
+**/__pycache__/
+# third-party LaTeX compiler and its download cache
+DVD_PBL_G90/Phase2/latex/tools/
+# private conversation export
+DVD_PBL_G90/CHAT_CONTEXT.md
+# source documents kept on this laptop only
+Source_documents/IDAC_Step1_Runbook.pdf
+Source_documents/DVD_PBL_docs.zip
+Source_documents/TDC-Assisted_FLL_and_SSPLL_Handover_Controller_Project_Summary_Rev2.docx

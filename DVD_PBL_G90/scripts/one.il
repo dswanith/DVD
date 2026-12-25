@@ -1,0 +1,5 @@
+w = geOpen(?lib "SRO_TDC_FLL_G90" ?cell "stage" ?view "schematic" ?mode "r")
+hiResizeWindow(w list(10:40 1100:700))
+schZoomFit(1.0 0.9)
+hiRedraw()
+printf("SHOT%s\n" "READY")

@@ -1,0 +1,81 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+parameters rbias=15000 vout=vsup/2 code=1
+subckt unit_n (iout vbn gn)
+MCS (x vbn 0 0) gpdk090_nmos1v w=3u l=0.5u m=4
+MSW (iout gn x 0) gpdk090_nmos1v w=2u l=0.15u m=4
+ends unit_n
+subckt unit_p (iout vbp gp vdd)
+MCS (x vbp vdd vdd) gpdk090_pmos1v w=7.5u l=0.5u m=4
+MSW (iout gp x vdd) gpdk090_pmos1v w=5u l=0.15u m=4
+ends unit_p
+subckt drv_n (in out vcasn vdd)
+P1 (ib in vdd vdd) gpdk090_pmos1v w=0.48u l=0.1u m=1
+N1 (ib in 0 0) gpdk090_nmos1v w=0.24u l=0.1u m=1
+P2 (out ib vcasn vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N2 (out ib 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends drv_n
+subckt drv_p (in out vcasp vdd)
+P1 (ib in vdd vdd) gpdk090_pmos1v w=0.48u l=0.1u m=1
+N1 (ib in 0 0) gpdk090_nmos1v w=0.24u l=0.1u m=1
+P0 (i2 ib vdd vdd) gpdk090_pmos1v w=0.48u l=0.1u m=1
+N0 (i2 ib 0 0) gpdk090_nmos1v w=0.24u l=0.1u m=1
+P2 (out i2 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N2 (out i2 vcasp 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends drv_p
+subckt idac_core (up4 up3 up2 up1 up0 dn4 dn3 dn2 dn1 dn0 iout vdd)
+IB1 (vdd vbn) isource dc=15u
+BNS (vbn vcasn xn 0) gpdk090_nmos1v w=2u l=0.15u m=1
+BNC (xn vbn 0 0) gpdk090_nmos1v w=3u l=0.5u m=1
+IB2 (vdd vcasn) isource dc=15u
+R1 (vcasn r1) resistor r=rbias
+BND (r1 r1 0 0) gpdk090_nmos1v w=2u l=0.15u m=1
+BNM (vbp vcasn xm 0) gpdk090_nmos1v w=2u l=0.15u m=1
+BNM2 (xm vbn 0 0) gpdk090_nmos1v w=3u l=0.5u m=1
+BPC (xp vbp vdd vdd) gpdk090_pmos1v w=7.5u l=0.5u m=1
+BPS (vbp vcasp xp vdd) gpdk090_pmos1v w=5u l=0.15u m=1
+BPD (r2 r2 vdd vdd) gpdk090_pmos1v w=5u l=0.15u m=1
+R2 (r2 vcasp) resistor r=rbias
+IB3 (vcasp 0) isource dc=15u
+C1 (vcasn 0) capacitor c=20p
+C2 (vcasp vdd) capacitor c=20p
+DN0 (dn0 gn0 vcasn vdd) drv_n
+DP0 (up0 gp0 vcasp vdd) drv_p
+UN0 (iout vbn gn0) unit_n m=1
+UP0 (iout vbp gp0 vdd) unit_p m=1
+DN1 (dn1 gn1 vcasn vdd) drv_n
+DP1 (up1 gp1 vcasp vdd) drv_p
+UN1 (iout vbn gn1) unit_n m=2
+UP1 (iout vbp gp1 vdd) unit_p m=2
+DN2 (dn2 gn2 vcasn vdd) drv_n
+DP2 (up2 gp2 vcasp vdd) drv_p
+UN2 (iout vbn gn2) unit_n m=4
+UP2 (iout vbp gp2 vdd) unit_p m=4
+DN3 (dn3 gn3 vcasn vdd) drv_n
+DP3 (up3 gp3 vcasp vdd) drv_p
+UN3 (iout vbn gn3) unit_n m=8
+UP3 (iout vbp gp3 vdd) unit_p m=8
+DN4 (dn4 gn4 vcasn vdd) drv_n
+DP4 (up4 gp4 vcasp vdd) drv_p
+UN4 (iout vbn gn4) unit_n m=16
+UP4 (iout vbp gp4 vdd) unit_p m=16
+ends idac_core
+VDD (vdd 0) vsource dc=vsup
+VOUT (iout 0) vsource dc=vout
+parameters mag=abs(code) pos=(code>0 ? 1 : 0) neg=(code<0 ? 1 : 0)
+VU0 (up0 0) vsource dc=vsup*pos*(floor(mag/1)-2*floor(mag/2))
+VD0 (dn0 0) vsource dc=vsup*neg*(floor(mag/1)-2*floor(mag/2))
+VU1 (up1 0) vsource dc=vsup*pos*(floor(mag/2)-2*floor(mag/4))
+VD1 (dn1 0) vsource dc=vsup*neg*(floor(mag/2)-2*floor(mag/4))
+VU2 (up2 0) vsource dc=vsup*pos*(floor(mag/4)-2*floor(mag/8))
+VD2 (dn2 0) vsource dc=vsup*neg*(floor(mag/4)-2*floor(mag/8))
+VU3 (up3 0) vsource dc=vsup*pos*(floor(mag/8)-2*floor(mag/16))
+VD3 (dn3 0) vsource dc=vsup*neg*(floor(mag/8)-2*floor(mag/16))
+VU4 (up4 0) vsource dc=vsup*pos*(floor(mag/16)-2*floor(mag/32))
+VD4 (dn4 0) vsource dc=vsup*neg*(floor(mag/16)-2*floor(mag/32))
+X1 (up4 up3 up2 up1 up0 dn4 dn3 dn2 dn1 dn0 iout vdd) idac_core
+save VOUT:p VDD:p
+sw dc param=vout start=0 stop=1.2 step=0.05

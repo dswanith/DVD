@@ -1,0 +1,700 @@
+% Project Based Learning report: IDAC and IDAC controller (Phase 2)
+% Build: pdflatex main.tex   (run twice for the contents and the lists)
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=3cm,right=2.5cm,top=2.8cm,bottom=2.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{enumitem}
+\usepackage[hidelinks,plainpages=false,pdfpagelabels=false]{hyperref}
+
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\newcommand{\reporttitle}{Design and Verification of an IDAC and IDAC Controller for a TDC-Based FLL in a Sub-Sampling PLL}
+\newcommand{\shorttitle}{IDAC and IDAC Controller for a TDC-Based FLL}
+\newcommand{\acyear}{2026-27}
+
+% ---------- chapter style: a separator page, then the chapter page ----------
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering}{\small\color{black}CHAPTER \thechapter}{4pt}{\large\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{14pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+\usepackage{xcolor}
+\makeatletter
+\let\origchapter\chapter
+\newcommand{\sepchapter}[1]{%
+  \clearpage\thispagestyle{empty}%
+  \vspace*{0.30\textheight}\begin{flushright}
+  {\Huge\bfseries\color[gray]{0.45} Chapter \the\numexpr\value{chapter}+1\relax}\\[14pt]
+  {\Large\bfseries #1}\end{flushright}%
+  \origchapter{#1}}
+\renewcommand{\chapter}{\@ifstar{\origchapter*}{\sepchapter}}
+\makeatother
+\renewcommand{\contentsname}{CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\cfttoctitlefont}{\hfill\large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\large\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\large\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+% ---------- header and footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\shorttitle}
+\fancyfoot[L]{\small Project Based Learning Report}
+\fancyfoot[C]{\small \thepage}
+\fancyfoot[R]{\small \acyear}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small Project Based Learning Report}\fancyfoot[C]{\small\thepage}\fancyfoot[R]{\small\acyear}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+
+\begin{document}
+
+% ======================================================================
+% COVER PAGE
+% ======================================================================
+\thispagestyle{empty}
+\begin{titlepage}
+\setstretch{1.1}
+\centering
+\fbox{\parbox[c][0.90\textheight][c]{0.93\textwidth}{\centering
+\vspace{4pt}
+\includegraphics[height=2.2cm]{logo.png}\\[26pt]
+{\LARGE\bfseries Design and Verification of an IDAC and IDAC Controller\\[6pt]
+for a TDC-Based FLL\\[6pt] in a Sub-Sampling PLL}\\[18pt]
+{\large\itshape A Project Based Learning Report}\\[4pt]
+{\itshape Digital VLSI Design}\\[18pt]
+{\large\bfseries Submitted by,}\\[8pt]
+\begin{tabular}{@{}p{0.55\textwidth}r@{}}
+D Swanith & 1RV24EC057\\
+Chalamalasetty Nambi Narayana & 1RV24EC051\\
+Chirantan Hegde & 1RV24EC055\\
+\end{tabular}\\[18pt]
+{\large\bfseries Under the guidance of}\\[6pt]
+{\bfseries P Narasimharaja}\\
+Professor\\
+Dept. of ECE\\
+RV College of Engineering\textsuperscript{\textregistered}\\[16pt]
+{\bfseries In partial fulfillment of the requirements for the degree of\\
+Bachelor of Engineering\\
+in Electronics and Communication Engineering}\\[14pt]
+{\large\bfseries \acyear}\\[4pt]
+}}
+\end{titlepage}
+
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ======================================================================
+% ABSTRACT
+% ======================================================================
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+A sub-sampling phase-locked loop (SS-PLL) gives a very clean clock but can only lock when its oscillator
+already starts close to the target frequency. A frequency-locked loop (FLL) built around a time-to-digital
+converter (TDC) brings the oscillator close first. The part of that loop that physically moves the oscillator
+is a current DAC (IDAC), which pushes or pulls current into the loop-filter capacitor, together with a digital
+controller that decides the direction and size of the current from the measured frequency error.
+
+This report describes the design and verification of that IDAC and its controller. The IDAC is a 5-bit plus
+sign current DAC of 60\,\textmu A per step (up to $\pm$1.86\,mA) built from binary-weighted current-mirror cells
+with cascode switches in the 90\,nm GPDK090 process, simulated at three process corners with Cadence Spectre.
+The controller is synthesizable Verilog with a single output register; it subtracts the target word, applies a
+dead zone and a selectable gain, and drives the IDAC switches directly from flip-flops.
+
+At the typical corner the step is 61.0\,\textmu A (source) and 60.4\,\textmu A (sink), and the worst
+differential and integral non-linearity are 0.002 and 0.008 LSB. A 100-run Monte Carlo of device mismatch gives a
+step spread of about 5\,\% and a worst non-linearity of 0.31 LSB, always monotonic. The controller matches an
+independent reference exactly on 20\,000 random inputs and on a 200\,000-cycle random test, in the Verilog and in the
+post-route netlist. Placed and routed with OpenROAD, it meets timing at 75\,MHz with no routing violations. With
+the transistor-level DAC in the loop, the frequency loop locks and hands over to the phase loop at all three corners.
+Several targets are not met, and the report states them: the output-current drift at the slow corner (15.2\,\%
+against 10\,\%), the off-state leakage (670\,nA against 5\,nA), and the code-change glitch (33\,mV against 4\,mV).
+The bias references are ideal sources and only part of the DAC has a layout.
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ======================================================================
+% CHAPTER 1
+% ======================================================================
+\chapter{Introduction}
+
+This chapter introduces the frequency-locked loop of a sub-sampling PLL, explains why an IDAC and a controller
+are needed, and states the problem, objectives and scope of the work together with the literature it builds on.
+
+\section{Introduction}
+A phase-locked loop (PLL) generates a clean, stable clock from a reference. The sub-sampling PLL (SS-PLL) samples the
+oscillator output directly with the reference clock, so the divider noise disappears from the loop and the phase
+detector noise is not multiplied by the division ratio \cite{gao2009}. This makes it a low-jitter clock generator.
+
+\section{Background and Motivation}
+The sub-sampling detector has a narrow capture range: it can lock the phase only when the oscillator is already
+close to the right frequency. A ring or LC oscillator can start far from it, and the loop can then sit on a wrong
+harmonic or never lock. The design in \cite{hong2023} therefore adds a frequency-locked loop (FLL) that runs first.
+A divider slows the oscillator down, a TDC measures its period as a number, the number is compared with the
+frequency command word (FCW), and the difference drives a current into the loop filter until the error is small.
+After that the FLL is switched off and the sub-sampling loop takes over.
+
+The circuit that turns the digital error into a current on the control line is the subject of this report: the
+current DAC (IDAC) and its controller.
+
+\section{Problem Statement}
+To design and verify a current DAC and its controller for the frequency-locked loop of a sub-sampling PLL. The block
+must turn the measured frequency error into the right amount of charging or discharging current on the oscillator
+control line, so that the loop locks quickly and then hands over cleanly to the sub-sampling loop.
+
+\section{Objectives}
+\begin{itemize}[leftmargin=*]
+\item To design the IDAC so that its step current is accurate, rises evenly with the input code and is almost
+zero when the DAC is switched off.
+\item To build the IDAC controller as simple logic with a single register stage, which decides between pushing and
+pulling current and switches the IDAC off near lock.
+\item To verify the blocks over process, voltage and temperature, with device mismatch, and inside a closed loop,
+and to give clean schematics and layouts for the full PLL.
+\end{itemize}
+
+\section{Scope of the Work}
+This report covers the loop IDAC (\texttt{idac\_core}) and its controller (\texttt{idac\_ctrl} with the combinational
+error decoder \texttt{idac\_err\_dec}). The TDC, divider, oscillator, loop filter, sub-sampling detector and
+handover state machine are designed by other teams of the class project; here they appear only as models or as
+the circuits they supplied, to test the IDAC in the loop. The work was done in the 90\,nm GPDK090 process with
+Cadence Virtuoso, Spectre and Assura, and with the open-source OpenROAD flow for the digital part. The controller
+Verilog was provided with the project documents; our work on it was to verify it, fit it into the chip flow and check
+the whole block in the loop.
+
+\section{Literature Survey}
+Table~\ref{tab:lit} summarises the sources used.
+
+\begin{table}[H]
+\centering
+\caption{Summary of the literature survey}\label{tab:lit}
+\small
+\begin{tabular}{@{}p{0.07\textwidth}p{0.40\textwidth}p{0.43\textwidth}@{}}
+\toprule
+Ref. & Work & Relevance to this project\\
+\midrule
+\cite{hong2023} & SS-PLL with a TDC-based FLL & Base design: the FLL structure, the 60\,\textmu A IDAC step and the 76.5\,pF loop capacitance\\
+\cite{gao2009} & Low-noise sub-sampling PLL & Why the sub-sampling loop is low-noise and why it needs a frequency pre-lock\\
+\cite{razavi2017} & Analog CMOS design textbook & Current mirrors, cascodes, switches and mismatch\\
+\cite{johns1997} & Analog IC design textbook & Matching, current-steering DACs, layout practice\\
+\cite{gpdk090} & GPDK090 manual and Assura rules & Device models, mismatch statistics, design rules\\
+\cite{openroad} & OpenROAD flow scripts, sky130 library & Synthesis and place-and-route of the controller\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ======================================================================
+% CHAPTER 2
+% ======================================================================
+\chapter{Methodology}
+
+This chapter describes how the two blocks fit into the loop, how the controller and the DAC are built, and how each
+was checked.
+
+\section{Overall Framework}
+Figure~\ref{fig:context} shows where the blocks sit. Every update, which is four periods of the divided clock
+(53.3\,ns), the TDC delivers a code. The controller subtracts the target, applies the dead zone and gain, and sets
+the five \texttt{up} or five \texttt{dn} bits. The DAC turns them into a current that charges or discharges the loop
+capacitor, moving the oscillator control voltage. Inside the dead zone the output is zero and the handover state
+machine can switch to the phase loop.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{f1_context.png}
+\caption{Where the IDAC and its controller sit in the frequency-locked loop}\label{fig:context}
+\end{figure}
+
+The work followed this order: model the loop to fix what the DAC has to do; design the circuit in Spectre; take the
+controller through simulation, synthesis and routing; test over corners, mismatch and in a closed loop; draw the
+schematics and layouts in Virtuoso.
+
+\section{System Numbers and Specification}
+Table~\ref{tab:sys} lists the numbers that drive the design, and Table~\ref{tab:spec} the targets.
+
+\begin{table}[H]
+\centering
+\caption{System numbers}\label{tab:sys}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value\\
+\midrule
+Reference / output frequency & 40\,MHz / 2.4\,GHz\\
+Divider ratio, divided clock $F_\mathrm{DIV}$ & 32, 75\,MHz\\
+Update period & 4 divided periods = 53.3\,ns = 128 oscillator cycles\\
+Target code (FCW) at 2.4\,GHz & 533\\
+One TDC code & about 4.5\,MHz of oscillator frequency\\
+IDAC step, range & 60\,\textmu A per LSB, $\pm$31 LSB $=\pm$1.86\,mA\\
+Loop capacitance during the FLL & 76.5\,pF\\
+Control-voltage window & 0.3 to 0.9\,V (25 to 75\,\% of 1.2\,V)\\
+Process and supply & GPDK090 (90\,nm), 1.2\,V\\
+Corners (temperature, supply) & typical (27\,\textdegree C, 1.2\,V), slow (125\,\textdegree C, 1.08\,V), fast ($-$40\,\textdegree C, 1.32\,V)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One step changes the control voltage per update by
+\begin{equation}
+\Delta V_\mathrm{CTRL}=\frac{I_\mathrm{LSB}\,T_\mathrm{upd}}{C_\mathrm{tot}}
+=\frac{60\,\mu\mathrm{A}\times 53.3\,\mathrm{ns}}{76.5\,\mathrm{pF}}\approx 42\ \mathrm{mV},
+\end{equation}
+which at the oscillator gain of about 150\,MHz/V moves the frequency by roughly 6\,MHz, about 1.4 TDC codes.
+
+\begin{table}[H]
+\centering
+\caption{Targets for the IDAC and the controller}\label{tab:spec}
+\small
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Item & Target\\
+\midrule
+Step current & 60\,\textmu A $\pm$ 5\,\%\\
+DNL and INL & below 0.5 LSB, monotonic\\
+Source against sink & within 5\,\% (typical)\\
+Drift of current over 0.3 to 0.9\,V & below 10\,\%\\
+Supply current at code 0 & below 150\,\textmu A\\
+Leakage with all codes off & below 5\,nA\\
+Error of the control voltage on a code change & below 4\,mV on 76.5\,pF\\
+Controller output & exact against a reference calculation\\
+Controller timing & 150\,MHz (75\,MHz in this system)\\
+Closed loop & locks and hands over at all corners\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{IDAC Controller}
+The controller has two parts. The error decoder \texttt{idac\_err\_dec} is purely combinational. With code $c$ and
+frequency command word $f$ the error is
+\begin{equation}
+e=c-f ,\qquad m=|e| .
+\end{equation}
+If $m\le d$, where $d\in\{0,\dots,3\}$ is the dead zone, the output is zero. Otherwise the magnitude is scaled by the
+selected gain,
+\begin{equation}
+m'=\begin{cases}
+m & \text{gain}\ \times1.00\\
+m-\lfloor m/4\rfloor & \text{gain}\ \times0.75\\
+\lfloor (m+1)/2\rfloor & \text{gain}\ \times0.50\\
+m+\lfloor m/4\rfloor & \text{gain}\ \times1.25
+\end{cases}
+\end{equation}
+clipped at 31, and the sign of $e$ chooses \texttt{up} (positive error: the oscillator is slow, so the control voltage
+must rise) or \texttt{dn} (negative error). The gain acts on the magnitude, so positive and negative errors are
+treated alike. Figure~\ref{fig:law} shows this law.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{f5_law.png}
+\caption{Output magnitude against the size of the error, for four gain settings and four dead-zone settings}\label{fig:law}
+\end{figure}
+
+The wrapper \texttt{idac\_ctrl} (Figure~\ref{fig:ctrl}) adds what is needed around it: a reset that asserts
+asynchronously and releases on the clock; two-flop synchronisers for the signals that come from the handover
+machine on another clock; copies of the settings that are frozen while the loop runs; a bias sequencer that powers
+the analog bias and waits 32 updates before any current flows; a skip of the first update after start; a test mode that
+forces a code; a stuck detector that flags eight corrections in the same direction; and status outputs.
+There is \emph{only one register stage}, at the output, so the analog switches are driven straight from flip-flops
+without glitches, and the delay from a valid code to a new current is one update edge (Figure~\ref{fig:timing}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{f2_ctrl.png}
+\caption{Structure of the controller}\label{fig:ctrl}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{f4_timing.png}
+\caption{One update period: the code is measured in the last slot and loaded into the output register at the update edge}\label{fig:timing}
+\end{figure}
+
+In the system the controller runs with gain $\times0.5$, because in the loop tests it settled in 8 to 10 updates
+against up to 51 for gain $\times1$, and with a dead zone of 2 codes, chosen together with the lock counter of the
+handover machine so that the fast corner locks.
+
+\section{Current DAC}
+The DAC (Figure~\ref{fig:core}) is made of identical unit cells. A unit is a long-channel current mirror in series
+with a cascode transistor, and the cascode is also the switch: its gate goes to the cascode bias voltage to turn the
+cell on and to the supply rail to turn it off. A small two-inverter driver does this, so a branch is either on at its
+bias value or off, without an analog multiplexer. Five branches of weights 1, 2, 4, 8 and 16 give the magnitude; one
+PMOS array pushes current (source) and one NMOS array pulls it (sink). A single 15\,\textmu A reference sets all units; a
+60\,\textmu A unit is four fingers of 15\,\textmu A, so ratios depend only on the finger count. A self-biased branch with a
+15\,k$\Omega$ resistor sets the cascode levels, and 20\,pF capacitors decouple both bias lines.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{f3_core.png}
+\caption{Structure of the current DAC}\label{fig:core}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Device sizes (per finger; four fingers form one 60\,\textmu A unit)}\label{tab:sizes}
+\small
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Device & W [\textmu m] & L [\textmu m] & Role\\
+\midrule
+NMOS mirror & 3 & 0.5 & sets the sink current\\
+NMOS cascode switch & 2 & 0.15 & switch and cascode\\
+PMOS mirror & 7.5 & 0.5 & sets the source current\\
+PMOS cascode switch & 5 & 0.15 & switch and cascode\\
+Driver inverters & 0.24 / 0.48 & 0.1 & drive the switch gates\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Binary arrays were chosen because with about 2.5\,\% unit mismatch the worst step error is small and no decoder is
+needed, so the controller drives the bits directly. The cascode resistor was swept from 9 to 17\,k$\Omega$ at the slow
+corner: 15\,k$\Omega$ gave the least change of the output current with output voltage (15.2\,\%, against 16.3\,\% with
+13\,k$\Omega$) while keeping the step near 60\,\textmu A. The schematic was drawn in Virtuoso with real wires and netlisted
+back to confirm that it matches the simulated circuit (Figure~\ref{fig:sch}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{sch_idac_core.png}
+\caption{Schematic of \texttt{idac\_core} in Virtuoso}\label{fig:sch}
+\end{figure}
+
+\section{Verification Set-up}
+\textbf{DAC.} Spectre simulations at three corners with the output held at half the supply by a voltage source: a DC
+sweep over all codes from $-31$ to $+31$ (step current, DNL, INL, monotonicity); a sweep of the output voltage
+(drift, sign); a transient code change with the output held (rise time, glitch); the supply current and the
+off-state leakage. For Monte Carlo the foundry mismatch statistics were used (100 runs, typical corner). The model
+scales mismatch with a device-count parameter rather than with the multiplier, so the real finger count was passed
+to every transistor; otherwise the spread would be overstated.
+
+\textbf{Controller.} (i) The decoder was compared with an independent reference on 20\,000 random inputs. (ii) The
+controller was placed in a closed loop with behavioural TDC, DAC and oscillator models for six start errors and two
+gain settings. (iii) A random test of 200\,000 cycles for each of two clocking styles (update strobe always high,
+and update strobe a random pulse) checked the exact output on every update, that the two outputs are never on
+together, that the output holds between updates, that it is zero when inactive, in the dead zone or with an invalid
+code, that it clears within three clocks of disabling, and that an asynchronous reset clears it with the clock stopped.
+The same tests were run on the post-route netlist.
+
+\textbf{Digital implementation.} The Verilog was synthesised with Yosys and placed and routed with OpenROAD. No
+90\,nm standard-cell library was available, so the 130\,nm sky130 high-density library was used, at a 75\,MHz clock.
+
+\textbf{Layout.} Layouts of transistor-only cells were generated by script and checked with Assura DRC and LVS using
+the GPDK090 rule files; LVS compares each layout against a netlist produced from the same circuit text that was
+simulated.
+
+% ======================================================================
+% CHAPTER 3
+% ======================================================================
+\chapter{Results and Discussion}
+
+This chapter gives the results of the DAC, the controller and the closed loop, and compares them with the targets.
+
+\section{Accuracy of the Current Steps}
+Figure~\ref{fig:transfer} shows the current against code, and the step and straight-line errors. The steps are very
+even and the DAC is monotonic at all corners (Table~\ref{tab:acc}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{f6_transfer.png}
+\caption{DC transfer of the current DAC (output at half supply)}\label{fig:transfer}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Step current and linearity (source / sink)}\label{tab:acc}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Target & Typical & Slow & Fast\\
+\midrule
+One LSB [\textmu A] & $60\pm5\,\%$ & 61.0 / 60.4 & 62.2 / 60.8 & 61.4 / 60.6\\
+Worst DNL [LSB] & $<0.5$ & 0.002 / 0.002 & 0.002 / 0.005 & 0.003 / 0.002\\
+Worst INL [LSB] & $<0.5$ & 0.008 / 0.006 & 0.008 / 0.013 & 0.011 / 0.006\\
+Supply current, code 0 [\textmu A] & $<150$ & 60.8 & 61.6 & 61.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Behaviour over the Output Voltage}
+Figure~\ref{fig:compl} shows the full-scale current against the output voltage. At the typical and fast corners the
+current of any code changes by 0.5 to 2.2\,\% over 0.3 to 0.9\,V. At the slow corner it changes by 15.2\,\% for code
+$\pm1$ and 10.8\,\% for code 31, because at 1.08\,V supply and 125\,\textdegree C the headroom above 0.8\,V is not enough
+for the mirror and the cascode together (Table~\ref{tab:drift}). This is the main analog miss.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{idac_compliance.png}
+\caption{Current against output voltage for code $\pm31$; the shaded band is the required 0.3 to 0.9\,V}\label{fig:compl}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Worst change of the output current over 0.3 to 0.9\,V}\label{tab:drift}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Typical & Slow & Fast\\
+\midrule
+Worst over codes $\pm1$, $\pm31$ & 2.2\,\% & \textbf{15.2\,\%} & 1.2\,\%\\
+Target & $<10\,\%$ & $<10\,\%$ & $<10\,\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Switching, Leakage and Supply Current}
+Figure~\ref{fig:steps} shows the current after a code change. A full-scale step reaches 90\,\% of its final value in
+3.3\,ns (typical) or 8.4\,ns (slow), but then overshoots by 30 to 60\,\% and is still 8 to 17\,\% high after one 53.3\,ns
+update; the slow tail comes from the bias network (15\,k$\Omega$ with 20\,pF), so large first steps deliver slightly
+more charge than ideal. When all bits change at once (code 15 to 16) the current dips to about zero for 2 to 10\,ns
+before the new value is reached. On the 76.5\,pF loop capacitor this charge is a voltage error of 33\,mV
+(typical), 93\,mV (slow) and 15\,mV (fast), compared with 42\,mV for one LSB and a target of 4\,mV.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{f7_steps.png}
+\caption{Output current after a code change (output held at half supply)}\label{fig:steps}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Switching, leakage and supply current}\label{tab:sw}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Target & Typical & Slow & Fast\\
+\midrule
+Error after 15$\to$16 [mV on 76.5\,pF] & $<4$ & 33 & 93 & 15\\
+Time to 90\,\% after 0$\to$31 [ns] & --- & 3.3 & 8.4 & 1.7\\
+Leakage at code 0 [nA] & $<5$ & 670 & 2\,008 & 171\\
+Wrong-sign current at the voltage extremes [\textmu A] & $\approx0$ & 3.8 & 7.4 & 2.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The leakage most likely comes from the 124 off cascode fingers on each side (about 250\,\textmu m of gate width)
+at 90\,nm; this was not separated by simulation. A longer or high-threshold cascode should reduce it.
+
+\section{Monte Carlo}
+Figure~\ref{fig:mc} and Table~\ref{tab:mc} give 100 runs of device mismatch at the typical corner. The step spreads by
+about 5\,\% (one sigma), a little wider than the target band, and the worst non-linearity is 0.31 LSB. The DAC is
+monotonic in every run. The source-to-sink mismatch has a 3-sigma value near 11.5\,\% against a goal of 10\,\%. The
+reference current is ideal in these runs, so its own spread is not included.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{f8_mc.png}
+\caption{Monte Carlo, 100 runs of device mismatch, typical corner}\label{fig:mc}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Monte Carlo statistics (100 runs)}\label{tab:mc}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Mean & Sigma & Range\\
+\midrule
+LSB, source [\textmu A] & 61.3 & 3.1 & 54.9 to 70.9\\
+LSB, sink [\textmu A] & 60.6 & 2.1 & 56.0 to 66.1\\
+Worst DNL, source / sink [LSB] & 0.05 / 0.09 & 0.03 / 0.04 & max 0.13 / 0.31\\
+Worst INL, source / sink [LSB] & 0.04 / 0.06 & 0.01 / 0.03 & max 0.07 / 0.16\\
+Source--sink mismatch [\%] & 1.1 & 3.5 & $-6.6$ to 13.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Controller Verification}
+Table~\ref{tab:ctrl} summarises the checks. All pass on the Verilog and on the post-route netlist, with identical
+counts.
+
+\begin{table}[H]
+\centering
+\caption{Controller verification}\label{tab:ctrl}
+\small
+\begin{tabular}{@{}p{0.52\textwidth}p{0.40\textwidth}@{}}
+\toprule
+Check & Result\\
+\midrule
+Decoder against an independent reference, 20\,000 random inputs & 0 errors\\
+Closed loop, 6 start errors $\times$ 2 gains & all 12 lock; gain $\times0.5$ locks in 8 to 10 updates\\
+Random test, 200\,000 cycles $\times$ 2 clocking styles & exact output on 59\,160 (pulsed update) and 143\,359 (update always high) updates; outputs never both on; hold between updates; zero when inactive, in the dead zone, invalid or disabled\\
+Asynchronous reset with the clock stopped & outputs cleared\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{A corner case found.} The random test found one case that breaks a guarantee of the specification: a one-cycle
+force-test pulse that arrives just as the bias is switching off turns the outputs on for one cycle while the
+bias-ready flag is low. The test mode is not used in the system. A one-line change (the force action also requires
+the bias enable) removes the case in simulation, with zero failures in both clocking styles; the original file was
+not changed, so the decision is left to the team.
+
+\section{Synthesis and Place-and-Route}
+Table~\ref{tab:pnr} gives the result of the OpenROAD flow (Figure~\ref{fig:route}). The controller meets timing at
+75\,MHz with no routing violations; at 150\,MHz, the limit set in the specification, it fails by 1.42\,ns.
+
+\begin{table}[H]
+\centering
+\caption{Controller in sky130 (130\,nm), 75\,MHz clock}\label{tab:pnr}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Value\\
+\midrule
+Cell area & 5\,649\,\textmu m\textsuperscript{2} (39\,\% flip-flops)\\
+Design area, utilisation & 6\,696\,\textmu m\textsuperscript{2}, 56\,\%\\
+Worst slack at 75\,MHz & $+2.75$\,ns (met)\\
+Worst slack at 150\,MHz & $-1.42$\,ns (not met)\\
+Routing violations & 0\\
+Power estimate (default activity) & 1.17\,mW\\
+Gate-level simulation & same results as the Verilog\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{idac_ctrl_routing.png}
+\caption{Routed controller (OpenROAD, sky130)}\label{fig:route}
+\end{figure}
+
+\section{Layout, DRC and LVS}
+Layouts of the unit cells and drivers were generated by script (NMOS row, PMOS row, one metal-3 track per net
+between them, tap strips). Every cell matches its schematic in Assura LVS. Design-rule checks are clean except one
+flag on the PMOS unit cell, which has no ground connection of its own (Table~\ref{tab:lay}, Figure~\ref{fig:lay}).
+The layouts are correct and checkable but not area-optimised or matched, and there is no layout yet of the full DAC
+with its bias resistors and capacitors, or of the top level.
+
+\begin{table}[H]
+\centering
+\caption{Layout checks}\label{tab:lay}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Cells & LVS & DRC\\
+\midrule
+\texttt{unit\_n}, \texttt{drv\_n}, \texttt{drv\_p} and six other cells & match & clean\\
+\texttt{unit\_p} & match & 1 flag: substrate not tied (no ground in the cell)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{lay_unit_n.png}\hfill
+\includegraphics[width=0.48\textwidth]{lay_drv_p.png}
+\caption{Layouts in Virtuoso: NMOS unit cell (left) and PMOS switch driver (right)}\label{fig:lay}
+\end{figure}
+
+\section{Closed Loop}
+Finally the transistor-level DAC was put in the loop with the oscillator, divider and loop filter. The TDC, the
+controller arithmetic and the handover were behavioural models. The frequency loop brings the oscillator to
+2400\,MHz, the handover happens and the sub-sampling loop locks the phase at all three corners
+(Figure~\ref{fig:loop}): the phase spread in the last 0.5\,\textmu s is 0.1\textdegree{} (typical), 1.3\textdegree{} (slow)
+and 0.4\textdegree{} (fast). The slow corner needs about 4\,\textmu s because the oscillator gain there is only about 26\,MHz/V.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{closed_loop.png}
+\caption{Transistor-level closed loop: frequency, handover (dotted) and control voltage at three corners}\label{fig:loop}
+\end{figure}
+
+\section{Summary against the Targets}
+\begin{table}[H]
+\centering
+\caption{Results against the targets}\label{tab:summary}
+\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.17\textwidth}p{0.32\textwidth}p{0.13\textwidth}@{}}
+\toprule
+Item & Target & Result & Met?\\
+\midrule
+Step size & 60\,\textmu A $\pm$5\,\% & 60.4 to 62.2\,\textmu A & yes\\
+DNL, INL & $<0.5$ LSB & $<0.013$ (corners), 0.31 / 0.16 (MC max) & yes\\
+Source against sink & within 5\,\% & 1 to 2.4\,\%; MC 3-sigma about 11\,\% & typical yes\\
+Drift over 0.3 to 0.9\,V & $<10\,\%$ & 2.2 / 15.2 / 1.2\,\% & no (slow)\\
+Leakage when off & $<5$\,nA & 670 / 2\,008 / 171\,nA & no\\
+Error on a code change & $<4$\,mV & 33 / 93 / 15\,mV & no\\
+Controller function & exact & 0 errors in all checks & yes\\
+Controller timing & 150\,MHz & 75\,MHz met; $-1.42$\,ns at 150\,MHz & partly\\
+Closed-loop lock & all corners & locks at all three & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The DAC and the controller do what they are meant to do: even, monotonic steps of the right size, a controller that is
+exact in every test, and a loop that locks and hands over at all corners. The misses have identifiable causes. The
+drift at the slow corner is a headroom limit of the stacked mirror and cascode at low supply. The leakage is the
+off-state current of many wide cascode fingers. The glitch is the break-before-make gap in the switch drivers when
+many bits change together. In the loop these effects are tolerated, because the controller works with a dead zone and
+the current only changes once per update.
+
+% ======================================================================
+% CHAPTER 4
+% ======================================================================
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+A 5-bit plus sign current DAC and its controller were designed and verified for the frequency-locked loop of a
+sub-sampling PLL in the 90\,nm GPDK090 process. The step current is 60.4 to 62.2\,\textmu A at three corners with
+non-linearity below 0.013 LSB, and a 100-run Monte Carlo of mismatch shows a spread of about 5\,\% and a worst
+non-linearity of 0.31 LSB. The controller is exact against a reference calculation in a 200\,000-cycle random test, in the
+Verilog and in the post-route netlist, and meets timing at 75\,MHz with no routing violations. With the transistor-level
+DAC in the loop, the frequency loop locks and hands over at all corners. The targets that are not met (slow-corner drift,
+off-state leakage, code-change glitch, and the controller at 150\,MHz) are stated with their numbers and causes.
+
+\section{Future Scope}
+\begin{itemize}[leftmargin=*]
+\item Add dummy devices or break-before-make timing to the switch drivers to cut the code-change glitch.
+\item Use longer or high-threshold cascodes to reduce the off-state leakage, and revisit the bias network to remove
+the slow tail after large steps.
+\item Replace the ideal 15\,\textmu A references by a real bias circuit and include its spread in the Monte Carlo.
+\item Lay out the full DAC with matched, common-centroid unit rows and bias components, then extract and re-simulate.
+\item Run the loop with the real TDC and phase detector from the other teams, and add process (not only mismatch)
+Monte Carlo.
+\item Apply the one-line change to the controller's test mode after the team agrees, and rerun the random test.
+\end{itemize}
+
+% ======================================================================
+% REFERENCES
+% ======================================================================
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{hong2023} Y.-M. Hong and T.-H. Lin, ``A Sub-Sampling Phase-Locked Loop with a TDC-Based Frequency-Locked Loop,'' VLSI-TSA/VLSI-DAT, 2023.
+\bibitem{gao2009} X. Gao, E. Klumperink, M. Bohsali and B. Nauta, ``A Low Noise Sub-Sampling PLL in Which Divider Noise is Eliminated and PD/CP Noise is Not Multiplied by $N^2$,'' IEEE Journal of Solid-State Circuits, 2009.
+\bibitem{razavi2017} B. Razavi, \emph{Design of Analog CMOS Integrated Circuits}, 2nd ed. McGraw-Hill, 2017.
+\bibitem{johns1997} D. Johns and K. Martin, \emph{Analog Integrated Circuit Design}. Wiley, 1997.
+\bibitem{gpdk090} Cadence Design Systems, Generic Process Design Kit 90\,nm (GPDK090) reference manual and Assura rule files.
+\bibitem{openroad} The OpenROAD Project, OpenROAD-flow-scripts, with the SkyWater sky130 high-density standard-cell library.
+\end{thebibliography}
+
+\end{document}

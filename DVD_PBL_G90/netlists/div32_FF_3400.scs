@@ -1,0 +1,28 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=FF
+parameters vsup=1.32
+simopt options temp=-40 save=selected
+subckt tspc2 (ck out vdd)
+P1 (m1 qb vdd vdd) gpdk090_pmos1v w=2.4u l=0.1u m=1
+P2 (a ck m1 vdd) gpdk090_pmos1v w=2.4u l=0.1u m=1
+N1 (a qb 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1
+P3 (b ck vdd vdd) gpdk090_pmos1v w=1.6u l=0.1u m=1
+N2 (b a m2 0) gpdk090_nmos1v w=1.2u l=0.1u m=1
+N3 (m2 ck 0 0) gpdk090_nmos1v w=1.2u l=0.1u m=1
+P4 (qb b vdd vdd) gpdk090_pmos1v w=1.6u l=0.1u m=1
+N4 (qb ck m3 0) gpdk090_nmos1v w=1.2u l=0.1u m=1
+N5 (m3 b 0 0) gpdk090_nmos1v w=1.2u l=0.1u m=1
+P5 (out qb vdd vdd) gpdk090_pmos1v w=1.6u l=0.1u m=1
+N6 (out qb 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1
+ends tspc2
+VDD (vdd 0) vsource dc=vsup
+VCK (ck 0) vsource type=pulse val0=0 val1=vsup period=2.94118e-10 width=1.27059e-10 rise=20p fall=20p
+D0 (ck c2 vdd) tspc2
+D1 (c2 c4 vdd) tspc2
+D2 (c4 c8 vdd) tspc2
+D3 (c8 c16 vdd) tspc2
+D4 (c16 fdiv vdd) tspc2
+CL (fdiv 0) capacitor c=10f
+save c2 c4 fdiv VDD:p
+tr tran stop=4.76471e-08 maxstep=5p errpreset=moderate

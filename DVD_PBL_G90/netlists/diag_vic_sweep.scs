@@ -1,0 +1,96 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+parameters cpg=1.6895e-13
+subckt pg_inv (a y vdd)
+MN (y a 0 0) gpdk090_nmos1v w=0.3u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=0.6u l=0.1u m=1
+ends pg_inv
+subckt pg_dly (a y vdd)
+I1 (a m vdd) pg_inv
+C1 (m 0) capacitor c=cpg
+I2 (m y vdd) pg_inv
+ends pg_dly
+subckt pg (ck pul pulb vdd)
+I0 (ck ckn vdd) pg_inv
+D1 (ck d1 vdd) pg_dly
+D2 (d1 d2 vdd) pg_dly
+D3 (d2 d3 vdd) pg_dly
+D4 (d3 d4 vdd) pg_dly
+MPA (nd ckn vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MPB (nd d4 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MNA (nd ckn m 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MNB (m d4 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+I5 (nd pul vdd) pg_inv
+I6 (pul pulb vdd) pg_inv
+ends pg
+subckt vic (inp inn pul pulb ibias iout vmid vdd)
+MB0 (ibias ibias 0 0) gpdk090_nmos1v w=2u l=0.5u m=1
+MT (tail ibias 0 0) gpdk090_nmos1v w=8u l=0.5u m=1
+MIP (d1 inp tail 0) gpdk090_nmos1v w=4u l=0.2u m=1
+MIN (gmo inn tail 0) gpdk090_nmos1v w=4u l=0.2u m=1
+ML1 (d1 d1 vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+ML2 (gmo d1 vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+MSVN (gmo pul iout 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MSVP (gmo pulb iout vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+MSDN (gmo pulb vmid 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MSDP (gmo pul vmid vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+ends vic
+VDD (vdd 0) vsource dc=vsup
+VMID (vmid 0) vsource dc=0.6
+VCK (ck 0) vsource type=pulse val0=vsup val1=0 delay=12.5n period=25n width=12.4n rise=30p fall=30p
+X0 (ck pul pulb vdd) pg
+VP0 (ip0 0) vsource dc=0.54
+VN0 (in0 0) vsource dc=0.56
+IB0 (vdd ib0) isource dc=5e-06
+VO0 (out0 0) vsource dc=0.6
+X1 (ip0 in0 pul pulb ib0 out0 vmid vdd) vic
+VP1 (ip1 0) vsource dc=0.56
+VN1 (in1 0) vsource dc=0.54
+IB1 (vdd ib1) isource dc=5e-06
+VO1 (out1 0) vsource dc=0.6
+X2 (ip1 in1 pul pulb ib1 out1 vmid vdd) vic
+VP2 (ip2 0) vsource dc=0.54
+VN2 (in2 0) vsource dc=0.56
+IB2 (vdd ib2) isource dc=1e-05
+VO2 (out2 0) vsource dc=0.6
+X3 (ip2 in2 pul pulb ib2 out2 vmid vdd) vic
+VP3 (ip3 0) vsource dc=0.56
+VN3 (in3 0) vsource dc=0.54
+IB3 (vdd ib3) isource dc=1e-05
+VO3 (out3 0) vsource dc=0.6
+X4 (ip3 in3 pul pulb ib3 out3 vmid vdd) vic
+VP4 (ip4 0) vsource dc=0.54
+VN4 (in4 0) vsource dc=0.56
+IB4 (vdd ib4) isource dc=2e-05
+VO4 (out4 0) vsource dc=0.6
+X5 (ip4 in4 pul pulb ib4 out4 vmid vdd) vic
+VP5 (ip5 0) vsource dc=0.56
+VN5 (in5 0) vsource dc=0.54
+IB5 (vdd ib5) isource dc=2e-05
+VO5 (out5 0) vsource dc=0.6
+X6 (ip5 in5 pul pulb ib5 out5 vmid vdd) vic
+VP6 (ip6 0) vsource dc=0.54
+VN6 (in6 0) vsource dc=0.56
+IB6 (vdd ib6) isource dc=4e-05
+VO6 (out6 0) vsource dc=0.6
+X7 (ip6 in6 pul pulb ib6 out6 vmid vdd) vic
+VP7 (ip7 0) vsource dc=0.56
+VN7 (in7 0) vsource dc=0.54
+IB7 (vdd ib7) isource dc=4e-05
+VO7 (out7 0) vsource dc=0.6
+X8 (ip7 in7 pul pulb ib7 out7 vmid vdd) vic
+VP8 (ip8 0) vsource dc=0.54
+VN8 (in8 0) vsource dc=0.56
+IB8 (vdd ib8) isource dc=8e-05
+VO8 (out8 0) vsource dc=0.6
+X9 (ip8 in8 pul pulb ib8 out8 vmid vdd) vic
+VP9 (ip9 0) vsource dc=0.56
+VN9 (in9 0) vsource dc=0.54
+IB9 (vdd ib9) isource dc=8e-05
+VO9 (out9 0) vsource dc=0.6
+X10 (ip9 in9 pul pulb ib9 out9 vmid vdd) vic
+save VO0:p VO1:p VO2:p VO3:p VO4:p VO5:p VO6:p VO7:p VO8:p VO9:p
+tr tran stop=87.5n maxstep=20p

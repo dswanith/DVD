@@ -1,0 +1,5 @@
+.GLOBAL gnd!
+.SUBCKT unit_n iout vbn gn gnd!
+MMCS x vbn gnd! gnd! nmos1v w=3u l=0.5u m=4
+MMSW iout gn x gnd! nmos1v w=2u l=0.15u m=4
+.ENDS

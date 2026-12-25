@@ -1,0 +1,11 @@
+.GLOBAL gnd!
+.SUBCKT stage inp inn outp outn x vdd vss
+MMNP outp inp vss vss nmos1v w=1u l=0.1u m=1
+MMPP outp inp x vdd pmos1v w=2u l=0.1u m=1
+MMNLP outp outn vss vss nmos1v w=0.25u l=0.1u m=1
+MMPLP outp outn x vdd pmos1v w=0.5u l=0.1u m=1
+MMNN outn inn vss vss nmos1v w=1u l=0.1u m=1
+MMPN outn inn x vdd pmos1v w=2u l=0.1u m=1
+MMNLN outn outp vss vss nmos1v w=0.25u l=0.1u m=1
+MMPLN outn outp x vdd pmos1v w=0.5u l=0.1u m=1
+.ENDS

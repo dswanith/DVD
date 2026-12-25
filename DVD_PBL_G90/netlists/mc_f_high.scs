@@ -1,0 +1,58 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+subckt ring7 (xt t1 t2 t3 t4 t5 t6 t7 vdd)
+MN1 (r1 r7 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1 simM=1
+MP1 (r1 r7 xt vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1 simM=1
+RN1 (u1 r1 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+RP1 (u1 r1 vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1 simM=1
+BN1 (t1 u1 0 0) gpdk090_nmos1v w=0.4u l=0.1u m=1 simM=1
+BP1 (t1 u1 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+MN2 (r2 r1 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1 simM=1
+MP2 (r2 r1 xt vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1 simM=1
+RN2 (u2 r2 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+RP2 (u2 r2 vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1 simM=1
+BN2 (t2 u2 0 0) gpdk090_nmos1v w=0.4u l=0.1u m=1 simM=1
+BP2 (t2 u2 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+MN3 (r3 r2 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1 simM=1
+MP3 (r3 r2 xt vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1 simM=1
+RN3 (u3 r3 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+RP3 (u3 r3 vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1 simM=1
+BN3 (t3 u3 0 0) gpdk090_nmos1v w=0.4u l=0.1u m=1 simM=1
+BP3 (t3 u3 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+MN4 (r4 r3 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1 simM=1
+MP4 (r4 r3 xt vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1 simM=1
+RN4 (u4 r4 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+RP4 (u4 r4 vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1 simM=1
+BN4 (t4 u4 0 0) gpdk090_nmos1v w=0.4u l=0.1u m=1 simM=1
+BP4 (t4 u4 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+MN5 (r5 r4 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1 simM=1
+MP5 (r5 r4 xt vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1 simM=1
+RN5 (u5 r5 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+RP5 (u5 r5 vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1 simM=1
+BN5 (t5 u5 0 0) gpdk090_nmos1v w=0.4u l=0.1u m=1 simM=1
+BP5 (t5 u5 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+MN6 (r6 r5 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1 simM=1
+MP6 (r6 r5 xt vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1 simM=1
+RN6 (u6 r6 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+RP6 (u6 r6 vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1 simM=1
+BN6 (t6 u6 0 0) gpdk090_nmos1v w=0.4u l=0.1u m=1 simM=1
+BP6 (t6 u6 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+MN7 (r7 r6 0 0) gpdk090_nmos1v w=0.6u l=0.1u m=1 simM=1
+MP7 (r7 r6 xt vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1 simM=1
+RN7 (u7 r7 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1 simM=1
+RP7 (u7 r7 vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1 simM=1
+BN7 (t7 u7 0 0) gpdk090_nmos1v w=0.4u l=0.1u m=1 simM=1
+BP7 (t7 u7 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1 simM=1
+CX (xt 0) capacitor c=50f
+ends ring7
+VDD (vdd 0) vsource dc=vsup
+I0 (vdd xt) isource dc=5.68178e-05
+X0 (xt t1 t2 t3 t4 t5 t6 t7 vdd) ring7
+ic X0.r1=0
+save t1
+mc montecarlo numruns=100 seed=2026 variations=mismatch savefamilyplots=yes donominal=no {
+tr tran stop=40n maxstep=5p errpreset=moderate
+}

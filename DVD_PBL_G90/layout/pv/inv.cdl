@@ -1,0 +1,5 @@
+.GLOBAL gnd!
+.SUBCKT inv a y vdd vss
+MMN y a vss vss nmos1v w=0.5u l=0.1u m=1
+MMP y a vdd vdd pmos1v w=1u l=0.1u m=1
+.ENDS

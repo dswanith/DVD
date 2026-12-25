@@ -1,0 +1,19 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=FF
+parameters vsup=1.32
+simopt options temp=-40 save=selected
+parameters vc=0.6
+subckt s_idac (iin vctrl en enb vdd)
+MN (iin en vctrl 0) gpdk090_nmos1v w=10u l=0.1u m=1
+MP (iin enb vctrl vdd) gpdk090_pmos1v w=20u l=0.1u m=1
+ends s_idac
+VDD (vdd 0) vsource dc=vsup
+VC (vctrl 0) vsource dc=vc
+I1 (0 a) isource dc=61u
+X1 (a vctrl vdd 0 vdd) s_idac
+VC2 (v2 0) vsource dc=vc
+VI (b 0) vsource dc=0
+X2 (b v2 0 vdd vdd) s_idac
+save a vctrl VI:p
+sw dc param=vc start=0.3 stop=0.9 step=0.05

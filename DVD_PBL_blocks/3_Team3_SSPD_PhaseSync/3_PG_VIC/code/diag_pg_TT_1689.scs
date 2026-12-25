@@ -1,0 +1,33 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+parameters cpg=1.6895e-13
+subckt pg_inv (a y vdd)
+MN (y a 0 0) gpdk090_nmos1v w=0.3u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=0.6u l=0.1u m=1
+ends pg_inv
+subckt pg_dly (a y vdd)
+I1 (a m vdd) pg_inv
+C1 (m 0) capacitor c=cpg
+I2 (m y vdd) pg_inv
+ends pg_dly
+subckt pg (ck pul pulb vdd)
+I0 (ck ckn vdd) pg_inv
+D1 (ck d1 vdd) pg_dly
+D2 (d1 d2 vdd) pg_dly
+D3 (d2 d3 vdd) pg_dly
+D4 (d3 d4 vdd) pg_dly
+MPA (nd ckn vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MPB (nd d4 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MNA (nd ckn m 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MNB (m d4 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+I5 (nd pul vdd) pg_inv
+I6 (pul pulb vdd) pg_inv
+ends pg
+VDD (vdd 0) vsource dc=vsup
+VCK (ck 0) vsource type=pulse val0=vsup val1=0 delay=12.5n period=25n width=12.4n rise=30p fall=30p
+X1 (ck pul pulb vdd) pg
+save ck pul
+tr tran stop=40n maxstep=10p

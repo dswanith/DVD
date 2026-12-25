@@ -1,0 +1,11 @@
+Console output of 'extra.py blocks' (Spectre, TT). The run hit its time limit before the 360 degree point and before writing JSON.
+loop filter: preset to 1% in 60.1 ns; slope 0.783 V/us with 60 uA -> C = 76.6 pF
+sspd (placeholder): phase deg / sampled differential V / output uA
+0 -0.038 -13.9
+45 0.477 78.1
+90 0.690 79.5
+135 0.495 78.5
+180 0.036 24.4
+225 -0.468 -77.9
+270 -0.680 -79.2
+315 -0.483 -78.1

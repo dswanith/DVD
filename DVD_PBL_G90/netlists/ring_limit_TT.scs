@@ -1,0 +1,30 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+subckt stage (inp inn outp outn x vdd vss)
+MNP (outp inp vss vss) gpdk090_nmos1v w=1u l=0.1u m=1
+MPP (outp inp x vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+MNLP (outp outn vss vss) gpdk090_nmos1v w=0.35u l=0.1u m=1
+MPLP (outp outn x vdd) gpdk090_pmos1v w=0.7u l=0.1u m=1
+MNN (outn inn vss vss) gpdk090_nmos1v w=1u l=0.1u m=1
+MPN (outn inn x vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+MNLN (outn outp vss vss) gpdk090_nmos1v w=0.35u l=0.1u m=1
+MPLN (outn outp x vdd) gpdk090_pmos1v w=0.7u l=0.1u m=1
+ends stage
+subckt invmin (a y vdd vss)
+MN (y a vss vss) gpdk090_nmos1v w=0.2u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=0.4u l=0.1u m=1
+ends invmin
+VDD (vdd 0) vsource dc=vsup
+I1 (o3 o1 vdd 0) invmin
+I2 (o1 o2 vdd 0) invmin
+I3 (o2 o3 vdd 0) invmin
+S1 (n4 p4 p1 n1 vdd vdd 0) stage
+S2 (p1 n1 p2 n2 vdd vdd 0) stage
+S3 (p2 n2 p3 n3 vdd vdd 0) stage
+S4 (p3 n3 p4 n4 vdd vdd 0) stage
+ic o1=0 p1=0 n1=vsup
+save o1 p1
+tr tran stop=10n maxstep=0.5p errpreset=moderate

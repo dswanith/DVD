@@ -1,0 +1,22 @@
+.GLOBAL gnd!
+.SUBCKT saff d db ck q qb vdd gnd!
+MM1 tail ck gnd! gnd! nmos1v w=2u l=0.1u m=1
+MM2 x1 d tail gnd! nmos1v w=1u l=0.1u m=1
+MM3 x2 db tail gnd! nmos1v w=1u l=0.1u m=1
+MM4 o1 o2 x1 gnd! nmos1v w=0.5u l=0.1u m=1
+MM5 o2 o1 x2 gnd! nmos1v w=0.5u l=0.1u m=1
+MM6 o1 o2 vdd vdd pmos1v w=1u l=0.1u m=1
+MM7 o2 o1 vdd vdd pmos1v w=1u l=0.1u m=1
+MMR0 o1 ck vdd vdd pmos1v w=0.5u l=0.1u m=1
+MMR1 o2 ck vdd vdd pmos1v w=0.5u l=0.1u m=1
+MMR2 x1 ck vdd vdd pmos1v w=0.5u l=0.1u m=1
+MMR3 x2 ck vdd vdd pmos1v w=0.5u l=0.1u m=1
+MG1PA q o1 vdd vdd pmos1v w=0.8u l=0.1u m=1
+MG1PB q qb vdd vdd pmos1v w=0.8u l=0.1u m=1
+MG1NA q o1 G1m gnd! nmos1v w=0.8u l=0.1u m=1
+MG1NB G1m qb gnd! gnd! nmos1v w=0.8u l=0.1u m=1
+MG2PA qb o2 vdd vdd pmos1v w=0.8u l=0.1u m=1
+MG2PB qb q vdd vdd pmos1v w=0.8u l=0.1u m=1
+MG2NA qb o2 G2m gnd! nmos1v w=0.8u l=0.1u m=1
+MG2NB G2m q gnd! gnd! nmos1v w=0.8u l=0.1u m=1
+.ENDS

@@ -1,0 +1,56 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+file: tb_idac.v
+	module worklib.tb_idac:v
+		errors: 0, warnings: 0
+file: idac_ctrl.v
+	module worklib.idac_ctrl:v
+		errors: 0, warnings: 0
+file: idac_err_dec.v
+	module worklib.idac_err_dec:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_idac
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.idac_ctrl:v <0x119a22a0>
+			streams:  40, words: 11899
+		worklib.idac_err_dec:v <0x5c6adfe9>
+			streams:  10, words:  2443
+		worklib.tb_idac:v <0x6d857fdd>
+			streams:  18, words: 11922
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 4       3
+		Registers:              62      61
+		Scalar wires:           35       -
+		Vectored wires:         35       -
+		Always blocks:          13      12
+		Initial blocks:          8       8
+		Cont. assignments:      27      25
+		Pseudo assignments:     10      10
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_idac:v
+Loading snapshot worklib.tb_idac:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT err_dec checks=20000 errors=0
+RESULT loop gain_sel=0 df=-75 MHz lock_updates=8 lock_ns=427 final_err=2.5 MHz vctrl=1.116 stuck=0
+RESULT loop gain_sel=0 df=-37 MHz lock_updates=51 lock_ns=2720 final_err=-5.7 MHz vctrl=0.809 stuck=0
+RESULT loop gain_sel=0 df=-20 MHz lock_updates=11 lock_ns=587 final_err=5.1 MHz vctrl=0.767 stuck=0
+RESULT loop gain_sel=0 df=20 MHz lock_updates=8 lock_ns=427 final_err=-5.1 MHz vctrl=0.433 stuck=0
+RESULT loop gain_sel=0 df=37 MHz lock_updates=33 lock_ns=1760 final_err=-6.9 MHz vctrl=0.307 stuck=0
+RESULT loop gain_sel=0 df=75 MHz lock_updates=10 lock_ns=533 final_err=-2.5 MHz vctrl=0.084 stuck=0
+RESULT loop gain_sel=2 df=-75 MHz lock_updates=10 lock_ns=533 final_err=0.2 MHz vctrl=1.102 stuck=0
+RESULT loop gain_sel=2 df=-37 MHz lock_updates=8 lock_ns=427 final_err=0.6 MHz vctrl=0.851 stuck=0
+RESULT loop gain_sel=2 df=-20 MHz lock_updates=8 lock_ns=427 final_err=-1.2 MHz vctrl=0.725 stuck=0
+RESULT loop gain_sel=2 df=20 MHz lock_updates=8 lock_ns=427 final_err=1.2 MHz vctrl=0.475 stuck=0
+RESULT loop gain_sel=2 df=37 MHz lock_updates=8 lock_ns=427 final_err=-0.6 MHz vctrl=0.349 stuck=0
+RESULT loop gain_sel=2 df=75 MHz lock_updates=8 lock_ns=427 final_err=-0.2 MHz vctrl=0.098 stuck=0
+RESULT closed_loop cases=12 fails=0
+Simulation complete via $finish(1) at time 89149781 PS + 0
+./tb_idac.v:62     $finish;
+ncsim> exit

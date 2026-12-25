@@ -1,0 +1,7 @@
+TT code=12 vc=0.30 f=2.692 GHz ck=2.692 duty=0.501 swing=0.71
+TT code=12 vc=0.90 f=2.791 GHz ck=2.791 duty=0.498 swing=0.72
+TT code= 8 vc=0.60 f=2.460 GHz ck=2.460 duty=0.501 swing=0.69
+SS code=31 vc=0.54 f=2.367 GHz ck=2.367 duty=0.501 swing=0.93
+SS code=31 vc=0.81 f=2.377 GHz ck=2.377 duty=0.496 swing=0.93
+FF code= 0 vc=0.66 f=2.071 GHz ck=2.071 duty=0.507 swing=0.59
+FF code= 0 vc=0.39 f=1.989 GHz ck=1.989 duty=0.502 swing=0.58

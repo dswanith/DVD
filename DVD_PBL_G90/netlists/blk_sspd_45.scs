@@ -1,0 +1,31 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+subckt sspd (vp vn ck ckb en ibias iout vdd)
+SNp (sp ck vp 0) gpdk090_nmos1v w=4u l=0.1u m=1
+SPp (sp ckb vp vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+CSp (sp 0) capacitor c=2e-14
+SNn (sn ck vn 0) gpdk090_nmos1v w=4u l=0.1u m=1
+SPn (sn ckb vn vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+CSn (sn 0) capacitor c=2e-14
+MB0 (ibias ibias 0 0) gpdk090_nmos1v w=2u l=0.5u m=1
+MEN (tail en t2 0) gpdk090_nmos1v w=8u l=0.1u m=1
+MT (t2 ibias 0 0) gpdk090_nmos1v w=8u l=0.5u m=1
+MIP (d1 sp tail 0) gpdk090_nmos1v w=4u l=0.2u m=1
+MIN (iout sn tail 0) gpdk090_nmos1v w=4u l=0.2u m=1
+ML1 (d1 d1 vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+ML2 (iout d1 vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+ends sspd
+VDD (vdd 0) vsource dc=vsup
+VP (vp 0) vsource type=sine sinedc=0.45 ampl=0.3 freq=2.4G sinephase=45
+VN (vn 0) vsource type=sine sinedc=0.45 ampl=0.3 freq=2.4G sinephase=225
+VCK (ck 0) vsource type=pulse val0=vsup val1=0 delay=12.5n period=25n width=12.4n rise=20p fall=20p
+VCKB (ckb 0) vsource type=pulse val0=0 val1=vsup delay=12.5n period=25n width=12.4n rise=20p fall=20p
+VEN (en 0) vsource dc=vsup
+IB (vdd ibias) isource dc=20u
+VO (iout 0) vsource dc=0.6
+X1 (vp vn ck ckb en ibias iout vdd) sspd
+save X1.sp X1.sn VO:p
+tr tran stop=50n maxstep=10p

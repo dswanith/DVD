@@ -1,0 +1,3222 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence, Virtuoso and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 26034
+Memory  available: 3.9639 GB  physical: 5.8774 GB
+CPU Type: AMD Ryzen 7 260 w/ Radeon 780M Graphics        
+          Processor PhysicalID CoreID Frequency
+              0         0        0     3792.9
+              1         0        1     3792.9
+              2         1        0     3792.9
+              3         1        1     3792.9
+
+
+Simulating `tb.scs' on cadence at 6:02:45 AM, Wed Dec 9, 2026 (process id: 26034).
+Current working directory: /dev/shm/dvd_pbl_g90/mc_osc.
+Command line:
+    /home/buet/cadence/MMSIM121/tools.lnx86/spectre/bin/32bit/spectre  \
+        tb.scs -format nutascii -raw tb.raw =log spectre.log
+
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libinfineon_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
+Reading file:  /dev/shm/dvd_pbl_g90/mc_osc/tb.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 215.967 ms, elapsed = 199.49 ms.
+Time accumulated: CPU = 215.967 ms, elapsed = 199.49 ms.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 20.996 ms, elapsed = 21.3149 ms.
+Time accumulated: CPU = 236.963 ms, elapsed = 220.851 ms.
+Peak resident memory used = 35.6 Mbytes.
+
+
+Time for EDB Visiting: CPU = 1.999 ms, elapsed = 2.774 ms.
+Time accumulated: CPU = 239.962 ms, elapsed = 223.782 ms.
+Peak resident memory used = 36.7 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.87879 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.87879 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.87879 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.87879 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.87879 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 40
+            bsim3v3 75    
+          capacitor 3     
+            isource 1     
+           resistor 3     
+            vsource 7     
+
+
+Notice from spectre.
+    83 warnings suppressed.
+
+
+Time for parsing: CPU = 3 ms, elapsed = 2.27308 ms.
+Time accumulated: CPU = 242.962 ms, elapsed = 226.133 ms.
+Peak resident memory used = 37.7 Mbytes.
+
+
+************************************************
+Monte Carlo Analysis `mc': iteration = (1 -> 50)
+************************************************
+Important parameter values:
+    seed = 2026
+    numbins = 50
+    sampling = standard
+    variations = mismatch
+    firstrun = 1
+    numruns = 50
+    donominal = no
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    Out of 7 defined mismatch parameters, 4 is not referenced. There are 225 mismatch instances.
+
+
+**** Performing monte carlo loop for `mc'
+
+1              0.00% 
+
+Warning from spectre at iteration = 1 during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.3953 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.31676 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.39237 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.42946 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.16653 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-001_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre at iteration = 1 during IC analysis, during transient analysis `mc-001_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre at iteration = 1 during IC analysis, during transient analysis `mc-001_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 208.577 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 3.55291 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11484
+
+Notice from spectre during transient analysis `mc-001_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 3.57413 ms.
+Intrinsic tran analysis time:    CPU = 2.77458 s, elapsed = 2.77489 s.
+Total time required for tran analysis `mc-001_tr': CPU = 2.77958 s, elapsed = 2.77986 s.
+Time accumulated: CPU = 3.03354 s, elapsed = 3.01732 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-001_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+2              2.04% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.4677 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.67029 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.81194 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.6335 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.97908 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-002_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-002_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-002_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 219.643 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 6.999 ms, elapsed = 6.33407 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11580
+
+Notice from spectre during transient analysis `mc-002_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 6.999 ms, elapsed = 6.36101 ms.
+Intrinsic tran analysis time:    CPU = 2.83757 s, elapsed = 2.83833 s.
+Total time required for tran analysis `mc-002_tr': CPU = 2.84457 s, elapsed = 2.84541 s.
+Time accumulated: CPU = 5.8871 s, elapsed = 5.87094 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-002_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+3              4.08% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.70584 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.31106 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.56856 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.28022 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.55712 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-003_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-003_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-003_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 215.316 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.16699 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11542
+
+Notice from spectre during transient analysis `mc-003_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.17605 ms.
+Intrinsic tran analysis time:    CPU = 2.75858 s, elapsed = 2.75962 s.
+Total time required for tran analysis `mc-003_tr': CPU = 2.76158 s, elapsed = 2.76249 s.
+Time accumulated: CPU = 8.65768 s, elapsed = 8.64217 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-003_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 3           (4.08 %), step = 1            (2.04 %)
+4              6.12% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.41005 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.94069 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.66104 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.71748 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.87207 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-004_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-004_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-004_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 212.351 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2 ms, elapsed = 1.88804 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11593
+
+Notice from spectre during transient analysis `mc-004_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2 ms, elapsed = 1.9021 ms.
+Intrinsic tran analysis time:    CPU = 2.79957 s, elapsed = 2.7995 s.
+Total time required for tran analysis `mc-004_tr': CPU = 2.80257 s, elapsed = 2.803 s.
+Time accumulated: CPU = 11.4703 s, elapsed = 11.4555 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-004_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 4           (6.12 %), step = 1            (2.04 %)
+5              8.16% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.17575 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.94982 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.65911 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.27454 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.77854 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-005_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-005_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-005_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 230.574 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 3.14403 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11575
+
+Notice from spectre during transient analysis `mc-005_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 3.15809 ms.
+Intrinsic tran analysis time:    CPU = 2.72159 s, elapsed = 2.72118 s.
+Total time required for tran analysis `mc-005_tr': CPU = 2.72459 s, elapsed = 2.72498 s.
+Time accumulated: CPU = 14.2028 s, elapsed = 14.1883 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-005_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 5           (8.16 %), step = 1            (2.04 %)
+6             10.20% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.55611 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.03474 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 6.96598 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.49255 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.09734 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-006_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-006_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-006_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 201.999 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.81477 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11401
+
+Notice from spectre during transient analysis `mc-006_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.82407 ms.
+Intrinsic tran analysis time:    CPU = 2.71359 s, elapsed = 2.71509 s.
+Total time required for tran analysis `mc-006_tr': CPU = 2.71759 s, elapsed = 2.7186 s.
+Time accumulated: CPU = 16.9294 s, elapsed = 16.9162 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-006_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 6           (10.2 %), step = 1            (2.04 %)
+7             12.24% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.58457 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.85682 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.22276 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.04602 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.31061 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-007_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-007_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-007_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 215.373 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3 ms, elapsed = 1.97506 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11495
+
+Notice from spectre during transient analysis `mc-007_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3 ms, elapsed = 1.98507 ms.
+Intrinsic tran analysis time:    CPU = 2.71859 s, elapsed = 2.71921 s.
+Total time required for tran analysis `mc-007_tr': CPU = 2.72159 s, elapsed = 2.72199 s.
+Time accumulated: CPU = 19.659 s, elapsed = 19.6462 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-007_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 7           (12.2 %), step = 1            (2.04 %)
+8             14.29% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.45543 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.44492 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.57597 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.13108 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.06526 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-008_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-008_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-008_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 226.156 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4.999 ms, elapsed = 5.23996 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11516
+
+Notice from spectre during transient analysis `mc-008_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4.999 ms, elapsed = 5.24688 ms.
+Intrinsic tran analysis time:    CPU = 2.70559 s, elapsed = 2.70588 s.
+Total time required for tran analysis `mc-008_tr': CPU = 2.71059 s, elapsed = 2.71174 s.
+Time accumulated: CPU = 22.3786 s, elapsed = 22.3662 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-008_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 8           (14.3 %), step = 1            (2.04 %)
+9             16.33% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.07739 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.75325 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.61175 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.9442 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.28429 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-009_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-009_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-009_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 226.028 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3 ms, elapsed = 2.34795 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11460
+
+Notice from spectre during transient analysis `mc-009_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3 ms, elapsed = 2.35796 ms.
+Intrinsic tran analysis time:    CPU = 2.71559 s, elapsed = 2.71603 s.
+Total time required for tran analysis `mc-009_tr': CPU = 2.71859 s, elapsed = 2.71902 s.
+Time accumulated: CPU = 25.1062 s, elapsed = 25.0943 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-009_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 9           (16.3 %), step = 1            (2.04 %)
+10            18.37% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.11596 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.7904 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.7612 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 9.09914 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.72294 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-010_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-010_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-010_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 211.245 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 5.999 ms, elapsed = 5.73516 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11580
+
+Notice from spectre during transient analysis `mc-010_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 5.999 ms, elapsed = 5.74803 ms.
+Intrinsic tran analysis time:    CPU = 2.82457 s, elapsed = 2.82451 s.
+Total time required for tran analysis `mc-010_tr': CPU = 2.83057 s, elapsed = 2.83087 s.
+Time accumulated: CPU = 27.9448 s, elapsed = 27.9333 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-010_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 10          (18.4 %), step = 1            (2.04 %)
+11            20.41% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.22109 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.67384 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.44756 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.50759 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.09049 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-011_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-011_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-011_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 220.542 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2 ms, elapsed = 1.81293 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11603
+
+Notice from spectre during transient analysis `mc-011_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2 ms, elapsed = 1.82199 ms.
+Intrinsic tran analysis time:    CPU = 2.82957 s, elapsed = 2.82983 s.
+Total time required for tran analysis `mc-011_tr': CPU = 2.83257 s, elapsed = 2.83232 s.
+Time accumulated: CPU = 30.7843 s, elapsed = 30.7733 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-011_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 11          (20.4 %), step = 1            (2.04 %)
+12            22.45% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 9.06387 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.25858 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.74411 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.24595 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.27888 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-012_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-012_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-012_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 216.161 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 5 ms, elapsed = 5.12886 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11360
+
+Notice from spectre during transient analysis `mc-012_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 5 ms, elapsed = 5.15914 ms.
+Intrinsic tran analysis time:    CPU = 2.89456 s, elapsed = 2.89506 s.
+Total time required for tran analysis `mc-012_tr': CPU = 2.90056 s, elapsed = 2.9012 s.
+Time accumulated: CPU = 33.6949 s, elapsed = 33.6847 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-012_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 12          (22.4 %), step = 1            (2.04 %)
+13            24.49% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.46566 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.07745 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.12947 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.42095 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.56744 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-013_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-013_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-013_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 223.251 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 1.999 ms, elapsed = 1.86682 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11590
+
+Notice from spectre during transient analysis `mc-013_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 1.999 ms, elapsed = 1.87707 ms.
+Intrinsic tran analysis time:    CPU = 3.04154 s, elapsed = 3.04187 s.
+Total time required for tran analysis `mc-013_tr': CPU = 3.04354 s, elapsed = 3.04445 s.
+Time accumulated: CPU = 36.7494 s, elapsed = 36.7398 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-013_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 13          (24.5 %), step = 1            (2.04 %)
+14            26.53% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 6.81381 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.54561 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.75115 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.48681 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.41164 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-014_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-014_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-014_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 218.219 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4.999 ms, elapsed = 4.40311 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11573
+
+Notice from spectre during transient analysis `mc-014_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4.999 ms, elapsed = 4.42004 ms.
+Intrinsic tran analysis time:    CPU = 2.87856 s, elapsed = 2.87907 s.
+Total time required for tran analysis `mc-014_tr': CPU = 2.88456 s, elapsed = 2.88447 s.
+Time accumulated: CPU = 39.643 s, elapsed = 39.6333 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-014_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 14          (26.5 %), step = 1            (2.04 %)
+15            28.57% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.30137 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.6757 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.06448 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.53232 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.06612 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-015_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-015_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-015_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 214.47 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 1 ms, elapsed = 1.32585 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11436
+
+Notice from spectre during transient analysis `mc-015_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 1 ms, elapsed = 1.3361 ms.
+Intrinsic tran analysis time:    CPU = 2.85457 s, elapsed = 2.85458 s.
+Total time required for tran analysis `mc-015_tr': CPU = 2.85657 s, elapsed = 2.85668 s.
+Time accumulated: CPU = 42.5075 s, elapsed = 42.4983 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-015_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 15          (28.6 %), step = 1            (2.04 %)
+16            30.61% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.46313 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.59364 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.68303 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.04025 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.29033 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-016_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-016_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-016_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 222.995 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.42615 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11431
+
+Notice from spectre during transient analysis `mc-016_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.43783 ms.
+Intrinsic tran analysis time:    CPU = 2.77258 s, elapsed = 2.77233 s.
+Total time required for tran analysis `mc-016_tr': CPU = 2.77558 s, elapsed = 2.77575 s.
+Time accumulated: CPU = 45.2911 s, elapsed = 45.2828 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-016_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 16          (30.6 %), step = 1            (2.04 %)
+17            32.65% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.68406 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.12289 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.84533 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.02601 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.4671 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-017_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-017_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-017_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 221.542 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 4.05502 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11464
+
+Notice from spectre during transient analysis `mc-017_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 4.06504 ms.
+Intrinsic tran analysis time:    CPU = 2.84557 s, elapsed = 2.8464 s.
+Total time required for tran analysis `mc-017_tr': CPU = 2.85057 s, elapsed = 2.85145 s.
+Time accumulated: CPU = 48.1507 s, elapsed = 48.1429 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-017_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 17          (32.7 %), step = 1            (2.04 %)
+18            34.69% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.02318 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.15209 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.56621 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.12731 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.93729 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-018_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-018_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-018_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 216.457 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 3.03221 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11422
+
+Notice from spectre during transient analysis `mc-018_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 3.04103 ms.
+Intrinsic tran analysis time:    CPU = 2.76658 s, elapsed = 2.76722 s.
+Total time required for tran analysis `mc-018_tr': CPU = 2.77158 s, elapsed = 2.77099 s.
+Time accumulated: CPU = 50.9313 s, elapsed = 50.9239 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-018_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 18          (34.7 %), step = 1            (2.04 %)
+19            36.73% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.18 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.81286 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.33661 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.83155 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.64543 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-019_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-019_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-019_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 215.958 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 2.54297 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11471
+
+Notice from spectre during transient analysis `mc-019_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 2.55418 ms.
+Intrinsic tran analysis time:    CPU = 2.81157 s, elapsed = 2.81315 s.
+Total time required for tran analysis `mc-019_tr': CPU = 2.81657 s, elapsed = 2.81673 s.
+Time accumulated: CPU = 53.7568 s, elapsed = 53.75 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-019_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 19          (36.7 %), step = 1            (2.04 %)
+20            38.78% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.17054 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.43074 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.70183 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.54084 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.23866 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-020_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-020_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-020_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 217.584 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 3.35097 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11551
+
+Notice from spectre during transient analysis `mc-020_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 3.36099 ms.
+Intrinsic tran analysis time:    CPU = 2.82857 s, elapsed = 2.82896 s.
+Total time required for tran analysis `mc-020_tr': CPU = 2.83357 s, elapsed = 2.83333 s.
+Time accumulated: CPU = 56.6014 s, elapsed = 56.5955 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-020_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 20          (38.8 %), step = 1            (2.04 %)
+21            40.82% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.4481 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.15906 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.27396 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.90132 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.91481 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-021_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-021_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-021_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 222.569 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3 ms, elapsed = 3.546 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11708
+
+Notice from spectre during transient analysis `mc-021_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3 ms, elapsed = 3.57389 ms.
+Intrinsic tran analysis time:    CPU = 2.91256 s, elapsed = 2.91384 s.
+Total time required for tran analysis `mc-021_tr': CPU = 2.91756 s, elapsed = 2.91857 s.
+Time accumulated: CPU = 59.5309 s, elapsed = 59.5252 s.
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-021_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 21          (40.8 %), step = 1            (2.04 %)
+22            42.86% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.32872 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.56211 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.72746 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.94257 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.69986 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-022_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-022_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-022_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 229.076 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2 ms, elapsed = 2.40493 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11595
+
+Notice from spectre during transient analysis `mc-022_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2 ms, elapsed = 2.41518 ms.
+Intrinsic tran analysis time:    CPU = 2.89556 s, elapsed = 2.89692 s.
+Total time required for tran analysis `mc-022_tr': CPU = 2.89956 s, elapsed = 2.9002 s.
+Time accumulated: CPU = 62.4405 s (1m  2.4s), elapsed = 62.4349 s (1m  2.4s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-022_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 22          (42.9 %), step = 1            (2.04 %)
+23            44.90% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.2301 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.63189 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.70254 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.72516 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.21899 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-023_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-023_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-023_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 219.79 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3 ms, elapsed = 2.73204 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11511
+
+Notice from spectre during transient analysis `mc-023_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3 ms, elapsed = 2.7411 ms.
+Intrinsic tran analysis time:    CPU = 2.82057 s, elapsed = 2.8214 s.
+Total time required for tran analysis `mc-023_tr': CPU = 2.82457 s, elapsed = 2.82487 s.
+Time accumulated: CPU = 65.2721 s (1m  5.3s), elapsed = 65.2678 s (1m  5.3s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-023_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 23          (44.9 %), step = 1            (2.04 %)
+24            46.94% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.71601 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.66092 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.25343 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.88762 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.71988 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-024_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-024_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-024_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 213.646 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3.999 ms, elapsed = 4.40693 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11508
+
+Notice from spectre during transient analysis `mc-024_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3.999 ms, elapsed = 4.4179 ms.
+Intrinsic tran analysis time:    CPU = 2.77658 s, elapsed = 2.77759 s.
+Total time required for tran analysis `mc-024_tr': CPU = 2.78258 s, elapsed = 2.78327 s.
+Time accumulated: CPU = 68.0657 s (1m  8.1s), elapsed = 68.0616 s (1m  8.1s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-024_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 24          (46.9 %), step = 1            (2.04 %)
+25            48.98% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.20797 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.23275 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.63362 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.89125 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.73595 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-025_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-025_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-025_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 225.461 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 1 ms, elapsed = 1.81484 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11584
+
+Notice from spectre during transient analysis `mc-025_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2 ms, elapsed = 1.9021 ms.
+Intrinsic tran analysis time:    CPU = 2.76258 s, elapsed = 2.7625 s.
+Total time required for tran analysis `mc-025_tr': CPU = 2.76458 s, elapsed = 2.76538 s.
+Time accumulated: CPU = 70.8402 s (1m  10.8s), elapsed = 70.8363 s (1m  10.8s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-025_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 25            (49 %), step = 1            (2.04 %)
+26            51.02% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.2831 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.53873 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.12627 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.63765 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.89068 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-026_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-026_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-026_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 216.646 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.3582 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11493
+
+Notice from spectre during transient analysis `mc-026_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.36607 ms.
+Intrinsic tran analysis time:    CPU = 2.73458 s, elapsed = 2.73574 s.
+Total time required for tran analysis `mc-026_tr': CPU = 2.73858 s, elapsed = 2.73875 s.
+Time accumulated: CPU = 73.5858 s (1m  13.6s), elapsed = 73.5829 s (1m  13.6s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-026_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 26            (51 %), step = 1            (2.04 %)
+27            53.06% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.78426 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.03502 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.66387 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.1964 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.49432 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-027_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-027_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-027_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 219.016 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2 ms, elapsed = 2.53606 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11624
+
+Notice from spectre during transient analysis `mc-027_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2 ms, elapsed = 2.54393 ms.
+Intrinsic tran analysis time:    CPU = 2.78258 s, elapsed = 2.78314 s.
+Total time required for tran analysis `mc-027_tr': CPU = 2.78558 s, elapsed = 2.78635 s.
+Time accumulated: CPU = 76.3794 s (1m  16.4s), elapsed = 76.3774 s (1m  16.4s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-027_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 27          (53.1 %), step = 1            (2.04 %)
+28            55.10% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.74359 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.66074 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.96056 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.64064 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.42347 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-028_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-028_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-028_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 217.96 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 6 ms, elapsed = 4.83513 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11609
+
+Notice from spectre during transient analysis `mc-028_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 6 ms, elapsed = 4.86112 ms.
+Intrinsic tran analysis time:    CPU = 2.86456 s, elapsed = 2.8658 s.
+Total time required for tran analysis `mc-028_tr': CPU = 2.87056 s, elapsed = 2.87134 s.
+Time accumulated: CPU = 79.2589 s (1m  19.3s), elapsed = 79.2575 s (1m  19.3s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-028_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 28          (55.1 %), step = 1            (2.04 %)
+29            57.14% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.46073 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.75562 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.97496 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.38362 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.1629 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-029_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-029_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-029_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 217.479 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 5.999 ms, elapsed = 5.71394 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11638
+
+Notice from spectre during transient analysis `mc-029_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 5.999 ms, elapsed = 5.723 ms.
+Intrinsic tran analysis time:    CPU = 2.82357 s, elapsed = 2.82488 s.
+Total time required for tran analysis `mc-029_tr': CPU = 2.83157 s, elapsed = 2.83141 s.
+Time accumulated: CPU = 82.0985 s (1m  22.1s), elapsed = 82.0971 s (1m  22.1s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-029_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 29          (57.1 %), step = 1            (2.04 %)
+30            59.18% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.25587 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.39167 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.14112 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.4111 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.57985 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-030_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-030_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-030_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 222.189 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3 ms, elapsed = 2.21109 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11614
+
+Notice from spectre during transient analysis `mc-030_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3 ms, elapsed = 2.22397 ms.
+Intrinsic tran analysis time:    CPU = 2.80657 s, elapsed = 2.80726 s.
+Total time required for tran analysis `mc-030_tr': CPU = 2.80957 s, elapsed = 2.81008 s.
+Time accumulated: CPU = 84.9161 s (1m  24.9s), elapsed = 84.9155 s (1m  24.9s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-030_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 30          (59.2 %), step = 1            (2.04 %)
+31            61.22% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.15598 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.34976 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.64284 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.91293 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.59298 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-031_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-031_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-031_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 224.976 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3.999 ms, elapsed = 4.41003 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11568
+
+Notice from spectre during transient analysis `mc-031_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3.999 ms, elapsed = 4.4198 ms.
+Intrinsic tran analysis time:    CPU = 2.82757 s, elapsed = 2.82758 s.
+Total time required for tran analysis `mc-031_tr': CPU = 2.83157 s, elapsed = 2.83266 s.
+Time accumulated: CPU = 87.7587 s (1m  27.8s), elapsed = 87.7583 s (1m  27.8s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-031_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 31          (61.2 %), step = 1            (2.04 %)
+32            63.27% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.82879 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.48915 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.68149 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.67121 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.83848 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-032_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-032_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-032_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 214.849 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2 ms, elapsed = 1.51396 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11688
+
+Notice from spectre during transient analysis `mc-032_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2 ms, elapsed = 1.52302 ms.
+Intrinsic tran analysis time:    CPU = 2.83657 s, elapsed = 2.83768 s.
+Total time required for tran analysis `mc-032_tr': CPU = 2.83857 s, elapsed = 2.83982 s.
+Time accumulated: CPU = 90.6092 s (1m  30.6s), elapsed = 90.6092 s (1m  30.6s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-032_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 32          (63.3 %), step = 1            (2.04 %)
+33            65.31% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.15822 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.3996 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.47724 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.80487 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.47595 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-033_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-033_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-033_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 217.203 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 4.41599 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11596
+
+Notice from spectre during transient analysis `mc-033_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 4.42505 ms.
+Intrinsic tran analysis time:    CPU = 2.78658 s, elapsed = 2.7869 s.
+Total time required for tran analysis `mc-033_tr': CPU = 2.79158 s, elapsed = 2.79225 s.
+Time accumulated: CPU = 93.4108 s (1m  33.4s), elapsed = 93.4115 s (1m  33.4s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-033_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 33          (65.3 %), step = 1            (2.04 %)
+34            67.35% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.27166 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.00065 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.00912 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.92241 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.81278 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-034_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-034_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-034_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 217.449 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 3 ms, elapsed = 2.67315 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11351
+
+Notice from spectre during transient analysis `mc-034_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 3 ms, elapsed = 2.68102 ms.
+Intrinsic tran analysis time:    CPU = 2.77958 s, elapsed = 2.77999 s.
+Total time required for tran analysis `mc-034_tr': CPU = 2.78258 s, elapsed = 2.78329 s.
+Time accumulated: CPU = 96.2034 s (1m  36.2s), elapsed = 96.2037 s (1m  36.2s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-034_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 34          (67.3 %), step = 1            (2.04 %)
+35            69.39% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.5994 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.2724 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.43738 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.23499 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.41699 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-035_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-035_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-035_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 215.112 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2 ms, elapsed = 2.08282 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11594
+
+Notice from spectre during transient analysis `mc-035_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2 ms, elapsed = 2.09212 ms.
+Intrinsic tran analysis time:    CPU = 2.75658 s, elapsed = 2.7566 s.
+Total time required for tran analysis `mc-035_tr': CPU = 2.75958 s, elapsed = 2.75947 s.
+Time accumulated: CPU = 98.972 s (1m  39.0s), elapsed = 98.9734 s (1m  39.0s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-035_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 35          (69.4 %), step = 1            (2.04 %)
+36            71.43% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.3276 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.43766 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.49885 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.74516 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.33088 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-036_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-036_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-036_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 221.425 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.73204 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11465
+
+Notice from spectre during transient analysis `mc-036_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.74181 ms.
+Intrinsic tran analysis time:    CPU = 2.70159 s, elapsed = 2.70307 s.
+Total time required for tran analysis `mc-036_tr': CPU = 2.70559 s, elapsed = 2.70673 s.
+Time accumulated: CPU = 101.688 s (1m  41.7s), elapsed = 101.69 s (1m  41.7s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-036_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 36          (71.4 %), step = 1            (2.04 %)
+37            73.47% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.14864 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.66009 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.7638 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.19601 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.63 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-037_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-037_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-037_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 210.1 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 4.44293 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11279
+
+Notice from spectre during transient analysis `mc-037_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 4.4539 ms.
+Intrinsic tran analysis time:    CPU = 2.68559 s, elapsed = 2.68652 s.
+Total time required for tran analysis `mc-037_tr': CPU = 2.69059 s, elapsed = 2.6917 s.
+Time accumulated: CPU = 104.387 s (1m  44.4s), elapsed = 104.39 s (1m  44.4s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-037_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 37          (73.5 %), step = 1            (2.04 %)
+38            75.51% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.45561 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.88804 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.52234 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.88599 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.29429 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-038_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-038_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-038_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 207.946 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 6.999 ms, elapsed = 7.00593 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11474
+
+Notice from spectre during transient analysis `mc-038_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 6.999 ms, elapsed = 7.01809 ms.
+Intrinsic tran analysis time:    CPU = 2.82157 s, elapsed = 2.82191 s.
+Total time required for tran analysis `mc-038_tr': CPU = 2.82957 s, elapsed = 2.82967 s.
+Time accumulated: CPU = 107.226 s (1m  47.2s), elapsed = 107.229 s (1m  47.2s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-038_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 38          (75.5 %), step = 1            (2.04 %)
+39            77.55% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.70195 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.60749 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.4919 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.79781 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.50634 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-039_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-039_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-039_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 226.687 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 5.999 ms, elapsed = 6.36196 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11788
+
+Notice from spectre during transient analysis `mc-039_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 5.999 ms, elapsed = 6.37388 ms.
+Intrinsic tran analysis time:    CPU = 2.91756 s, elapsed = 2.91728 s.
+Total time required for tran analysis `mc-039_tr': CPU = 2.92456 s, elapsed = 2.9244 s.
+Time accumulated: CPU = 110.158 s (1m  50.2s), elapsed = 110.162 s (1m  50.2s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-039_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 39          (77.6 %), step = 1            (2.04 %)
+40            79.59% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.69938 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.88114 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.12621 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.57425 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.78008 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-040_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-040_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-040_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 212.883 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.82693 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11568
+
+Notice from spectre during transient analysis `mc-040_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.83599 ms.
+Intrinsic tran analysis time:    CPU = 2.69159 s, elapsed = 2.69166 s.
+Total time required for tran analysis `mc-040_tr': CPU = 2.69459 s, elapsed = 2.69509 s.
+Time accumulated: CPU = 112.861 s (1m  52.9s), elapsed = 112.865 s (1m  52.9s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-040_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 40          (79.6 %), step = 1            (2.04 %)
+41            81.63% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.40117 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.24637 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.08546 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.70008 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.04895 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-041_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-041_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-041_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 219.101 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 4.2038 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11356
+
+Notice from spectre during transient analysis `mc-041_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 4.22001 ms.
+Intrinsic tran analysis time:    CPU = 2.6296 s, elapsed = 2.62968 s.
+Total time required for tran analysis `mc-041_tr': CPU = 2.6346 s, elapsed = 2.63489 s.
+Time accumulated: CPU = 115.503 s (1m  55.5s), elapsed = 115.508 s (1m  55.5s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-041_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 41          (81.6 %), step = 1            (2.04 %)
+42            83.67% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.55074 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.76981 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.10143 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.69895 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.05228 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-042_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-042_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-042_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 219.349 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 1 ms, elapsed = 1.56903 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11520
+
+Notice from spectre during transient analysis `mc-042_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 1 ms, elapsed = 1.57785 ms.
+Intrinsic tran analysis time:    CPU = 2.73359 s, elapsed = 2.73421 s.
+Total time required for tran analysis `mc-042_tr': CPU = 2.73658 s, elapsed = 2.73659 s.
+Time accumulated: CPU = 118.25 s (1m  58.3s), elapsed = 118.255 s (1m  58.3s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-042_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 42          (83.7 %), step = 1            (2.04 %)
+43            85.71% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.16472 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.66268 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.07648 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.06246 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.46647 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-043_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-043_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-043_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 214.378 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 5 ms, elapsed = 5.33795 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11494
+
+Notice from spectre during transient analysis `mc-043_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 5 ms, elapsed = 5.34797 ms.
+Intrinsic tran analysis time:    CPU = 2.74358 s, elapsed = 2.74349 s.
+Total time required for tran analysis `mc-043_tr': CPU = 2.74958 s, elapsed = 2.74952 s.
+Time accumulated: CPU = 121.008 s (2m  1.0s), elapsed = 121.013 s (2m  1.0s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-043_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 43          (85.7 %), step = 1            (2.04 %)
+44            87.76% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.1131 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.83084 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.70634 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.86697 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.73132 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-044_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-044_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-044_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 211.704 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.43616 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11448
+
+Notice from spectre during transient analysis `mc-044_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.44403 ms.
+Intrinsic tran analysis time:    CPU = 2.84657 s, elapsed = 2.84759 s.
+Total time required for tran analysis `mc-044_tr': CPU = 2.84957 s, elapsed = 2.85066 s.
+Time accumulated: CPU = 123.867 s (2m  3.9s), elapsed = 123.873 s (2m  3.9s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-044_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 44          (87.8 %), step = 1            (2.04 %)
+45            89.80% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.46668 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.78148 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.39563 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.23497 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.02774 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-045_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-045_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-045_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 216.275 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 2.999 ms, elapsed = 2.77495 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11532
+
+Notice from spectre during transient analysis `mc-045_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 2.999 ms, elapsed = 2.78497 ms.
+Intrinsic tran analysis time:    CPU = 2.88156 s, elapsed = 2.88271 s.
+Total time required for tran analysis `mc-045_tr': CPU = 2.88556 s, elapsed = 2.88659 s.
+Time accumulated: CPU = 126.763 s (2m  6.8s), elapsed = 126.77 s (2m  6.8s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-045_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 45          (89.8 %), step = 1            (2.04 %)
+46            91.84% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.61852 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.94102 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.40422 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.30391 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.11333 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-046_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-046_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-046_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 227.12 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 3.77917 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11539
+
+Notice from spectre during transient analysis `mc-046_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 3.78895 ms.
+Intrinsic tran analysis time:    CPU = 2.76858 s, elapsed = 2.76969 s.
+Total time required for tran analysis `mc-046_tr': CPU = 2.77258 s, elapsed = 2.77418 s.
+Time accumulated: CPU = 129.546 s (2m  9.5s), elapsed = 129.554 s (2m  9.6s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-046_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 46          (91.8 %), step = 1            (2.04 %)
+47            93.88% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.69582 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 7.98142 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 6.90165 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.99687 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.63651 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-047_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-047_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-047_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 214.317 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 1.999 ms, elapsed = 2.06804 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11487
+
+Notice from spectre during transient analysis `mc-047_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 1.999 ms, elapsed = 2.07782 ms.
+Intrinsic tran analysis time:    CPU = 2.69359 s, elapsed = 2.69507 s.
+Total time required for tran analysis `mc-047_tr': CPU = 2.69659 s, elapsed = 2.69787 s.
+Time accumulated: CPU = 132.254 s (2m  12.3s), elapsed = 132.263 s (2m  12.3s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-047_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 47          (93.9 %), step = 1            (2.04 %)
+48            95.92% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 8.56762 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.64267 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 7.69842 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 7.74974 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.40511 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-048_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-048_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-048_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 229.241 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 7.999 ms, elapsed = 7.98297 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11508
+
+Notice from spectre during transient analysis `mc-048_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 7.999 ms, elapsed = 7.99394 ms.
+Intrinsic tran analysis time:    CPU = 2.73658 s, elapsed = 2.73691 s.
+Total time required for tran analysis `mc-048_tr': CPU = 2.74458 s, elapsed = 2.74586 s.
+Time accumulated: CPU = 135.01 s (2m  15.0s), elapsed = 135.019 s (2m  15.0s).
+Peak resident memory used = 39 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-048_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 48          (95.9 %), step = 1            (2.04 %)
+49            97.96% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.95986 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.07056 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.63915 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.72059 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 8.26379 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-049_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-049_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+
+Trying `homotopy = gmin' for initial conditions.
+
+Notice from spectre during IC analysis, during transient analysis `mc-049_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 219.066 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 15.997 ms, elapsed = 16.0711 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11550
+
+Notice from spectre during transient analysis `mc-049_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 15.997 ms, elapsed = 16.0849 ms.
+Intrinsic tran analysis time:    CPU = 2.85557 s, elapsed = 2.8546 s.
+Total time required for tran analysis `mc-049_tr': CPU = 2.87156 s, elapsed = 2.87152 s.
+Time accumulated: CPU = 137.892 s (2m  17.9s), elapsed = 137.901 s (2m  17.9s).
+Peak resident memory used = 39.1 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-049_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 49            (98 %), step = 1            (2.04 %)
+50           100.00% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): X1.B3n.MP: `Rds' = 7.78113 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2n.MP: `Rds' = 8.453 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B1n.MP: `Rds' = 8.53226 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B3p.MP: `Rds' = 8.3008 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): X1.B2p.MP: `Rds' = 7.70961 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*****************************************************
+Transient Analysis `mc-050_tr': time = (0 s -> 40 ns)
+*****************************************************
+
+Notice from spectre during IC analysis, during transient analysis `mc-050_tr', during Monte Carlo analysis `mc'.
+    There are 2 IC nodes defined.
+Notice from spectre during IC analysis, during transient analysis `mc-050_tr', during Monte Carlo analysis `mc'.
+    Initial condition computed for node X1.p1 is in error by 225.362 uV.
+        Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
+
+DC simulation time: CPU = 4 ms, elapsed = 4.33183 ms.
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 40 ns
+    step = 40 ps
+    maxstep = 4 ps
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = traponly
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+......9......8......7......6......5......4......3......2......1......0
+Number of accepted tran steps =             11549
+
+Notice from spectre during transient analysis `mc-050_tr', during Monte Carlo analysis `mc'.
+    Trapezoidal ringing is detected during tran analysis.
+        Please use method=trap for better results and performance.
+
+Initial condition solution time: CPU = 4 ms, elapsed = 4.34113 ms.
+Intrinsic tran analysis time:    CPU = 2.89156 s, elapsed = 2.89281 s.
+Total time required for tran analysis `mc-050_tr': CPU = 2.89756 s, elapsed = 2.89796 s.
+Time accumulated: CPU = 140.798 s (2m  20.8s), elapsed = 140.808 s (2m  20.8s).
+Peak resident memory used = 39.1 Mbytes.
+
+
+Notice from spectre during transient analysis `mc-050_tr', during Monte Carlo analysis `mc'.
+    39 warnings suppressed.
+
+    mc: iteration = 50           (100 %), step = 1            (2.04 %)
+Total time required for montecarlo analysis `mc': CPU = 140.565 s (2m  20.6s), elapsed = 140.591 s (2m  20.6s).
+Time accumulated: CPU = 140.808 s (2m  20.8s), elapsed = 140.818 s (2m  20.8s).
+Peak resident memory used = 39.1 Mbytes.
+
+
+Aggregate audit (6:05:06 AM, Wed Dec 9, 2026):
+Time used: CPU = 141 s (2m  20.8s), elapsed = 141 s (2m  20.8s), util. = 100%.
+Time spent in licensing: elapsed = 164 ms.
+Peak memory used = 39.1 Mbytes.
+Simulation started at: 6:02:45 AM, Wed Dec 9, 2026, ended at: 6:05:06 AM, Wed Dec 9, 2026, with elapsed time (wall clock): 141 s (2m  20.8s).
+spectre completes with 0 errors, 255 warnings, and 202 notices.

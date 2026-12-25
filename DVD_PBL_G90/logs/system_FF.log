@@ -1,0 +1,77 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+file: tb_system_FF.v
+	module worklib.tb_system:v
+		errors: 0, warnings: 0
+file: dig_top.v
+	module worklib.dig_top:v
+		errors: 0, warnings: 0
+file: tdc_slot.v
+	module worklib.tdc_slot:v
+		errors: 0, warnings: 0
+file: tdc_cal.v
+	module worklib.tdc_cal:v
+		errors: 0, warnings: 0
+file: tdc_readout.v
+	module worklib.tdc_readout:v
+		errors: 0, warnings: 0
+file: fll_ctrl.v
+	module worklib.fll_ctrl:v
+		errors: 0, warnings: 0
+file: idac_ctrl.v
+	module worklib.idac_ctrl:v
+		errors: 0, warnings: 0
+file: idac_err_dec.v
+	module worklib.idac_err_dec:v
+		errors: 0, warnings: 0
+file: handover_fsm.v
+	module worklib.handover_fsm:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		tb_system
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.dig_top:v <0x2dae6ab0>
+			streams:  11, words:  1996
+		worklib.fll_ctrl:v <0x77cfe92f>
+			streams:  28, words:  9108
+		worklib.handover_fsm:v <0x4a46386a>
+			streams:  21, words:  9910
+		worklib.idac_ctrl:v <0x2d549721>
+			streams:  41, words: 12696
+		worklib.idac_err_dec:v <0x33a1b5a0>
+			streams:  10, words:  2496
+		worklib.tb_system:v <0x448873c3>
+			streams:  34, words: 29370
+		worklib.tdc_cal:v <0x7621499e>
+			streams:  27, words: 10153
+		worklib.tdc_readout:v <0x0a0da10f>
+			streams:  10, words:  3243
+		worklib.tdc_slot:v <0x3fe07204>
+			streams:   6, words:  1134
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 9       9
+		Registers:             121     121
+		Scalar wires:           65       -
+		Vectored wires:         44       -
+		Always blocks:          28      28
+		Initial blocks:         20      20
+		Parallel blocks:         1       1
+		Cont. assignments:      39      48
+		Pseudo assignments:      7       7
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_system:v
+Loading snapshot worklib.tb_system:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT power_up: track=1 error=0 time_us=26.19 band=2 vctrl=0.712 f_MHz=2400.0 fcw=529 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.20 band=2 vctrl=0.830 f_MHz=2400.0 fcw=529 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.33 band=2 vctrl=0.652 f_MHz=2400.0 fcw=529 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=3.50 band=3 vctrl=0.825 f_MHz=2400.0 fcw=529 handovers=4 relocks=3
+Simulation complete via $finish(1) at time 44012500 PS + 3
+./tb_system_FF.v:100     $finish;
+ncsim> exit

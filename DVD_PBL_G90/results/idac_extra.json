@@ -1,0 +1,80 @@
+{
+ "TT": {
+  "leak_nA_mid": 669.817738190344,
+  "leak_nA_max_window": 1644.1920336537,
+  "idd_code0_uA": 60.8431372139714,
+  "idd_code+31_uA": 1952.8240884296,
+  "idd_code-31_uA": 60.5852553055958,
+  "worst_wrong_sign_uA": 3.82185475421894,
+  "step_0_to_31": {
+   "rise90_ns": 3.2880716738239,
+   "peak_overshoot_pct": 47.67913438715013,
+   "err_after_one_update_pct": 12.250889406341177,
+   "dip_charge_mV": null
+  },
+  "step_15_to_16": {
+   "rise90_ns": 0.06488496097130181,
+   "peak_overshoot_pct": null,
+   "err_after_one_update_pct": 0.712828453002576,
+   "dip_charge_mV": 32.96940740728749
+  },
+  "step_31_to_m31": {
+   "rise90_ns": 1.8020332459210024,
+   "peak_overshoot_pct": 0.0,
+   "err_after_one_update_pct": -1.875488617697921,
+   "dip_charge_mV": null
+  }
+ },
+ "SS": {
+  "leak_nA_mid": 2007.4842546612902,
+  "leak_nA_max_window": 4893.21746325411,
+  "idd_code0_uA": 61.55129377651409,
+  "idd_code+31_uA": 1991.82579635695,
+  "idd_code-31_uA": 61.3620488742211,
+  "worst_wrong_sign_uA": 7.41934104785693,
+  "step_0_to_31": {
+   "rise90_ns": 8.394700913308899,
+   "peak_overshoot_pct": 28.49957621147273,
+   "err_after_one_update_pct": 17.09605550345998,
+   "dip_charge_mV": null
+  },
+  "step_15_to_16": {
+   "rise90_ns": 0.11947543378689929,
+   "peak_overshoot_pct": null,
+   "err_after_one_update_pct": 1.1045579660634752,
+   "dip_charge_mV": 92.69966876018218
+  },
+  "step_31_to_m31": {
+   "rise90_ns": 2.5407357356553,
+   "peak_overshoot_pct": 0.0,
+   "err_after_one_update_pct": -6.825137668705038,
+   "dip_charge_mV": null
+  }
+ },
+ "FF": {
+  "leak_nA_mid": 171.20583972233598,
+  "leak_nA_max_window": 392.16591085107,
+  "idd_code0_uA": 61.0268952101708,
+  "idd_code+31_uA": 1963.9490433272601,
+  "idd_code-31_uA": 60.680913085541405,
+  "worst_wrong_sign_uA": 2.01522555931041,
+  "step_0_to_31": {
+   "rise90_ns": 1.6951582415343012,
+   "peak_overshoot_pct": 60.69415092044091,
+   "err_after_one_update_pct": 8.427093759650294,
+   "dip_charge_mV": null
+  },
+  "step_15_to_16": {
+   "rise90_ns": 0.05000000000000071,
+   "peak_overshoot_pct": null,
+   "err_after_one_update_pct": 0.4224451075500385,
+   "dip_charge_mV": 14.698853809587305
+  },
+  "step_31_to_m31": {
+   "rise90_ns": 1.909930077267802,
+   "peak_overshoot_pct": 0.0,
+   "err_after_one_update_pct": -0.6996068397889186,
+   "dip_charge_mV": null
+  }
+ }
+}

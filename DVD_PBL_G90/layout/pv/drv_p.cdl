@@ -1,0 +1,9 @@
+.GLOBAL gnd!
+.SUBCKT drv_p in out vcasp vdd gnd!
+MP1 ib in vdd vdd pmos1v w=0.48u l=0.1u m=1
+MN1 ib in gnd! gnd! nmos1v w=0.24u l=0.1u m=1
+MP0 i2 ib vdd vdd pmos1v w=0.48u l=0.1u m=1
+MN0 i2 ib gnd! gnd! nmos1v w=0.24u l=0.1u m=1
+MP2 out i2 vdd vdd pmos1v w=1u l=0.1u m=1
+MN2 out i2 vcasp gnd! nmos1v w=0.5u l=0.1u m=1
+.ENDS

@@ -1,0 +1,296 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+subckt sspd_iq (ip in qp qn ck ckb sip sin sqp sqn vdd)
+MNIP (sip ck ip 0) gpdk090_nmos1v w=4u l=0.1u m=1
+MPIP (sip ckb ip vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+CIP (sip 0) capacitor c=1e-13
+MNIN (sin ck in 0) gpdk090_nmos1v w=4u l=0.1u m=1
+MPIN (sin ckb in vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+CIN (sin 0) capacitor c=1e-13
+MNQP (sqp ck qp 0) gpdk090_nmos1v w=4u l=0.1u m=1
+MPQP (sqp ckb qp vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+CQP (sqp 0) capacitor c=1e-13
+MNQN (sqn ck qn 0) gpdk090_nmos1v w=4u l=0.1u m=1
+MPQN (sqn ckb qn vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+CQN (sqn 0) capacitor c=1e-13
+ends sspd_iq
+subckt saff (d db ck q qb vdd)
+M1 (tail ck 0 0) gpdk090_nmos1v w=2u l=0.1u m=1
+M2 (x1 d tail 0) gpdk090_nmos1v w=1u l=0.1u m=1
+M3 (x2 db tail 0) gpdk090_nmos1v w=1u l=0.1u m=1
+M4 (o1 o2 x1 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+M5 (o2 o1 x2 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+M6 (o1 o2 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+M7 (o2 o1 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MR0 (o1 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1
+MR1 (o2 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1
+MR2 (x1 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1
+MR3 (x2 ck vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1
+G1PA (q o1 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1
+G1PB (q qb vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1
+G1NA (q o1 G1m 0) gpdk090_nmos1v w=0.8u l=0.1u m=1
+G1NB (G1m qb 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1
+G2PA (qb o2 vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1
+G2PB (qb q vdd vdd) gpdk090_pmos1v w=0.8u l=0.1u m=1
+G2NA (qb o2 G2m 0) gpdk090_nmos1v w=0.8u l=0.1u m=1
+G2NB (G2m q 0 0) gpdk090_nmos1v w=0.8u l=0.1u m=1
+ends saff
+VDD (vdd 0) vsource dc=vsup
+VCK (ck 0) vsource type=pulse val0=vsup val1=0 delay=12.5n period=25n width=12.4n rise=30p fall=30p
+VCKB (ckb 0) vsource type=pulse val0=0 val1=vsup delay=12.5n period=25n width=12.4n rise=30p fall=30p
+VCC (ckc 0) vsource type=pulse val0=0 val1=vsup delay=15n period=25n width=8n rise=30p fall=30p
+Vip0 (vip0 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-180
+Rip0 (vip0 ip0) resistor r=200
+Vin0 (vin0 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=0
+Rin0 (vin0 in0) resistor r=200
+Vqp0 (vqp0 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-90
+Rqp0 (vqp0 qp0) resistor r=200
+Vqn0 (vqn0 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=90
+Rqn0 (vqn0 qn0) resistor r=200
+X0 (ip0 in0 qp0 qn0 ck ckb sip0 sin0 sqp0 sqn0 vdd) sspd_iq
+C0 (sqn0 sqp0 ckc com0 comb0 vdd) saff
+Vip1 (vip1 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-165
+Rip1 (vip1 ip1) resistor r=200
+Vin1 (vin1 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=15
+Rin1 (vin1 in1) resistor r=200
+Vqp1 (vqp1 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-75
+Rqp1 (vqp1 qp1) resistor r=200
+Vqn1 (vqn1 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=105
+Rqn1 (vqn1 qn1) resistor r=200
+X1 (ip1 in1 qp1 qn1 ck ckb sip1 sin1 sqp1 sqn1 vdd) sspd_iq
+C1 (sqn1 sqp1 ckc com1 comb1 vdd) saff
+Vip2 (vip2 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-150
+Rip2 (vip2 ip2) resistor r=200
+Vin2 (vin2 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=30
+Rin2 (vin2 in2) resistor r=200
+Vqp2 (vqp2 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-60
+Rqp2 (vqp2 qp2) resistor r=200
+Vqn2 (vqn2 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=120
+Rqn2 (vqn2 qn2) resistor r=200
+X2 (ip2 in2 qp2 qn2 ck ckb sip2 sin2 sqp2 sqn2 vdd) sspd_iq
+C2 (sqn2 sqp2 ckc com2 comb2 vdd) saff
+Vip3 (vip3 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-135
+Rip3 (vip3 ip3) resistor r=200
+Vin3 (vin3 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=45
+Rin3 (vin3 in3) resistor r=200
+Vqp3 (vqp3 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-45
+Rqp3 (vqp3 qp3) resistor r=200
+Vqn3 (vqn3 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=135
+Rqn3 (vqn3 qn3) resistor r=200
+X3 (ip3 in3 qp3 qn3 ck ckb sip3 sin3 sqp3 sqn3 vdd) sspd_iq
+C3 (sqn3 sqp3 ckc com3 comb3 vdd) saff
+Vip4 (vip4 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-120
+Rip4 (vip4 ip4) resistor r=200
+Vin4 (vin4 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=60
+Rin4 (vin4 in4) resistor r=200
+Vqp4 (vqp4 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-30
+Rqp4 (vqp4 qp4) resistor r=200
+Vqn4 (vqn4 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=150
+Rqn4 (vqn4 qn4) resistor r=200
+X4 (ip4 in4 qp4 qn4 ck ckb sip4 sin4 sqp4 sqn4 vdd) sspd_iq
+C4 (sqn4 sqp4 ckc com4 comb4 vdd) saff
+Vip5 (vip5 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-105
+Rip5 (vip5 ip5) resistor r=200
+Vin5 (vin5 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=75
+Rin5 (vin5 in5) resistor r=200
+Vqp5 (vqp5 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-15
+Rqp5 (vqp5 qp5) resistor r=200
+Vqn5 (vqn5 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=165
+Rqn5 (vqn5 qn5) resistor r=200
+X5 (ip5 in5 qp5 qn5 ck ckb sip5 sin5 sqp5 sqn5 vdd) sspd_iq
+C5 (sqn5 sqp5 ckc com5 comb5 vdd) saff
+Vip6 (vip6 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-90
+Rip6 (vip6 ip6) resistor r=200
+Vin6 (vin6 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=90
+Rin6 (vin6 in6) resistor r=200
+Vqp6 (vqp6 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=0
+Rqp6 (vqp6 qp6) resistor r=200
+Vqn6 (vqn6 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=180
+Rqn6 (vqn6 qn6) resistor r=200
+X6 (ip6 in6 qp6 qn6 ck ckb sip6 sin6 sqp6 sqn6 vdd) sspd_iq
+C6 (sqn6 sqp6 ckc com6 comb6 vdd) saff
+Vip7 (vip7 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-75
+Rip7 (vip7 ip7) resistor r=200
+Vin7 (vin7 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=105
+Rin7 (vin7 in7) resistor r=200
+Vqp7 (vqp7 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=15
+Rqp7 (vqp7 qp7) resistor r=200
+Vqn7 (vqn7 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=195
+Rqn7 (vqn7 qn7) resistor r=200
+X7 (ip7 in7 qp7 qn7 ck ckb sip7 sin7 sqp7 sqn7 vdd) sspd_iq
+C7 (sqn7 sqp7 ckc com7 comb7 vdd) saff
+Vip8 (vip8 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-60
+Rip8 (vip8 ip8) resistor r=200
+Vin8 (vin8 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=120
+Rin8 (vin8 in8) resistor r=200
+Vqp8 (vqp8 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=30
+Rqp8 (vqp8 qp8) resistor r=200
+Vqn8 (vqn8 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=210
+Rqn8 (vqn8 qn8) resistor r=200
+X8 (ip8 in8 qp8 qn8 ck ckb sip8 sin8 sqp8 sqn8 vdd) sspd_iq
+C8 (sqn8 sqp8 ckc com8 comb8 vdd) saff
+Vip9 (vip9 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-45
+Rip9 (vip9 ip9) resistor r=200
+Vin9 (vin9 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=135
+Rin9 (vin9 in9) resistor r=200
+Vqp9 (vqp9 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=45
+Rqp9 (vqp9 qp9) resistor r=200
+Vqn9 (vqn9 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=225
+Rqn9 (vqn9 qn9) resistor r=200
+X9 (ip9 in9 qp9 qn9 ck ckb sip9 sin9 sqp9 sqn9 vdd) sspd_iq
+C9 (sqn9 sqp9 ckc com9 comb9 vdd) saff
+Vip10 (vip10 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-30
+Rip10 (vip10 ip10) resistor r=200
+Vin10 (vin10 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=150
+Rin10 (vin10 in10) resistor r=200
+Vqp10 (vqp10 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=60
+Rqp10 (vqp10 qp10) resistor r=200
+Vqn10 (vqn10 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=240
+Rqn10 (vqn10 qn10) resistor r=200
+X10 (ip10 in10 qp10 qn10 ck ckb sip10 sin10 sqp10 sqn10 vdd) sspd_iq
+C10 (sqn10 sqp10 ckc com10 comb10 vdd) saff
+Vip11 (vip11 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=-15
+Rip11 (vip11 ip11) resistor r=200
+Vin11 (vin11 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=165
+Rin11 (vin11 in11) resistor r=200
+Vqp11 (vqp11 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=75
+Rqp11 (vqp11 qp11) resistor r=200
+Vqn11 (vqn11 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=255
+Rqn11 (vqn11 qn11) resistor r=200
+X11 (ip11 in11 qp11 qn11 ck ckb sip11 sin11 sqp11 sqn11 vdd) sspd_iq
+C11 (sqn11 sqp11 ckc com11 comb11 vdd) saff
+Vip12 (vip12 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=0
+Rip12 (vip12 ip12) resistor r=200
+Vin12 (vin12 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=180
+Rin12 (vin12 in12) resistor r=200
+Vqp12 (vqp12 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=90
+Rqp12 (vqp12 qp12) resistor r=200
+Vqn12 (vqn12 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=270
+Rqn12 (vqn12 qn12) resistor r=200
+X12 (ip12 in12 qp12 qn12 ck ckb sip12 sin12 sqp12 sqn12 vdd) sspd_iq
+C12 (sqn12 sqp12 ckc com12 comb12 vdd) saff
+Vip13 (vip13 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=15
+Rip13 (vip13 ip13) resistor r=200
+Vin13 (vin13 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=195
+Rin13 (vin13 in13) resistor r=200
+Vqp13 (vqp13 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=105
+Rqp13 (vqp13 qp13) resistor r=200
+Vqn13 (vqn13 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=285
+Rqn13 (vqn13 qn13) resistor r=200
+X13 (ip13 in13 qp13 qn13 ck ckb sip13 sin13 sqp13 sqn13 vdd) sspd_iq
+C13 (sqn13 sqp13 ckc com13 comb13 vdd) saff
+Vip14 (vip14 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=30
+Rip14 (vip14 ip14) resistor r=200
+Vin14 (vin14 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=210
+Rin14 (vin14 in14) resistor r=200
+Vqp14 (vqp14 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=120
+Rqp14 (vqp14 qp14) resistor r=200
+Vqn14 (vqn14 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=300
+Rqn14 (vqn14 qn14) resistor r=200
+X14 (ip14 in14 qp14 qn14 ck ckb sip14 sin14 sqp14 sqn14 vdd) sspd_iq
+C14 (sqn14 sqp14 ckc com14 comb14 vdd) saff
+Vip15 (vip15 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=45
+Rip15 (vip15 ip15) resistor r=200
+Vin15 (vin15 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=225
+Rin15 (vin15 in15) resistor r=200
+Vqp15 (vqp15 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=135
+Rqp15 (vqp15 qp15) resistor r=200
+Vqn15 (vqn15 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=315
+Rqn15 (vqn15 qn15) resistor r=200
+X15 (ip15 in15 qp15 qn15 ck ckb sip15 sin15 sqp15 sqn15 vdd) sspd_iq
+C15 (sqn15 sqp15 ckc com15 comb15 vdd) saff
+Vip16 (vip16 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=60
+Rip16 (vip16 ip16) resistor r=200
+Vin16 (vin16 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=240
+Rin16 (vin16 in16) resistor r=200
+Vqp16 (vqp16 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=150
+Rqp16 (vqp16 qp16) resistor r=200
+Vqn16 (vqn16 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=330
+Rqn16 (vqn16 qn16) resistor r=200
+X16 (ip16 in16 qp16 qn16 ck ckb sip16 sin16 sqp16 sqn16 vdd) sspd_iq
+C16 (sqn16 sqp16 ckc com16 comb16 vdd) saff
+Vip17 (vip17 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=75
+Rip17 (vip17 ip17) resistor r=200
+Vin17 (vin17 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=255
+Rin17 (vin17 in17) resistor r=200
+Vqp17 (vqp17 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=165
+Rqp17 (vqp17 qp17) resistor r=200
+Vqn17 (vqn17 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=345
+Rqn17 (vqn17 qn17) resistor r=200
+X17 (ip17 in17 qp17 qn17 ck ckb sip17 sin17 sqp17 sqn17 vdd) sspd_iq
+C17 (sqn17 sqp17 ckc com17 comb17 vdd) saff
+Vip18 (vip18 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=90
+Rip18 (vip18 ip18) resistor r=200
+Vin18 (vin18 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=270
+Rin18 (vin18 in18) resistor r=200
+Vqp18 (vqp18 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=180
+Rqp18 (vqp18 qp18) resistor r=200
+Vqn18 (vqn18 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=360
+Rqn18 (vqn18 qn18) resistor r=200
+X18 (ip18 in18 qp18 qn18 ck ckb sip18 sin18 sqp18 sqn18 vdd) sspd_iq
+C18 (sqn18 sqp18 ckc com18 comb18 vdd) saff
+Vip19 (vip19 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=105
+Rip19 (vip19 ip19) resistor r=200
+Vin19 (vin19 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=285
+Rin19 (vin19 in19) resistor r=200
+Vqp19 (vqp19 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=195
+Rqp19 (vqp19 qp19) resistor r=200
+Vqn19 (vqn19 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=375
+Rqn19 (vqn19 qn19) resistor r=200
+X19 (ip19 in19 qp19 qn19 ck ckb sip19 sin19 sqp19 sqn19 vdd) sspd_iq
+C19 (sqn19 sqp19 ckc com19 comb19 vdd) saff
+Vip20 (vip20 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=120
+Rip20 (vip20 ip20) resistor r=200
+Vin20 (vin20 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=300
+Rin20 (vin20 in20) resistor r=200
+Vqp20 (vqp20 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=210
+Rqp20 (vqp20 qp20) resistor r=200
+Vqn20 (vqn20 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=390
+Rqn20 (vqn20 qn20) resistor r=200
+X20 (ip20 in20 qp20 qn20 ck ckb sip20 sin20 sqp20 sqn20 vdd) sspd_iq
+C20 (sqn20 sqp20 ckc com20 comb20 vdd) saff
+Vip21 (vip21 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=135
+Rip21 (vip21 ip21) resistor r=200
+Vin21 (vin21 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=315
+Rin21 (vin21 in21) resistor r=200
+Vqp21 (vqp21 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=225
+Rqp21 (vqp21 qp21) resistor r=200
+Vqn21 (vqn21 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=405
+Rqn21 (vqn21 qn21) resistor r=200
+X21 (ip21 in21 qp21 qn21 ck ckb sip21 sin21 sqp21 sqn21 vdd) sspd_iq
+C21 (sqn21 sqp21 ckc com21 comb21 vdd) saff
+Vip22 (vip22 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=150
+Rip22 (vip22 ip22) resistor r=200
+Vin22 (vin22 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=330
+Rin22 (vin22 in22) resistor r=200
+Vqp22 (vqp22 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=240
+Rqp22 (vqp22 qp22) resistor r=200
+Vqn22 (vqn22 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=420
+Rqn22 (vqn22 qn22) resistor r=200
+X22 (ip22 in22 qp22 qn22 ck ckb sip22 sin22 sqp22 sqn22 vdd) sspd_iq
+C22 (sqn22 sqp22 ckc com22 comb22 vdd) saff
+Vip23 (vip23 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=165
+Rip23 (vip23 ip23) resistor r=200
+Vin23 (vin23 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=345
+Rin23 (vin23 in23) resistor r=200
+Vqp23 (vqp23 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=255
+Rqp23 (vqp23 qp23) resistor r=200
+Vqn23 (vqn23 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=435
+Rqn23 (vqn23 qn23) resistor r=200
+X23 (ip23 in23 qp23 qn23 ck ckb sip23 sin23 sqp23 sqn23 vdd) sspd_iq
+C23 (sqn23 sqp23 ckc com23 comb23 vdd) saff
+Vip24 (vip24 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=180
+Rip24 (vip24 ip24) resistor r=200
+Vin24 (vin24 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=360
+Rin24 (vin24 in24) resistor r=200
+Vqp24 (vqp24 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=270
+Rqp24 (vqp24 qp24) resistor r=200
+Vqn24 (vqn24 0) vsource type=sine sinedc=0.55 ampl=0.3 freq=2.4G sinephase=450
+Rqn24 (vqn24 qn24) resistor r=200
+X24 (ip24 in24 qp24 qn24 ck ckb sip24 sin24 sqp24 sqn24 vdd) sspd_iq
+C24 (sqn24 sqp24 ckc com24 comb24 vdd) saff
+save sip0 sin0 sqp0 sqn0 com0 sip1 sin1 sqp1 sqn1 com1 sip2 sin2 sqp2 sqn2 com2 sip3 sin3 sqp3 sqn3 com3 sip4 sin4 sqp4 sqn4 com4 sip5 sin5 sqp5 sqn5 com5 sip6 sin6 sqp6 sqn6 com6 sip7 sin7 sqp7 sqn7 com7 sip8 sin8 sqp8 sqn8 com8 sip9 sin9 sqp9 sqn9 com9 sip10 sin10 sqp10 sqn10 com10 sip11 sin11 sqp11 sqn11 com11 sip12 sin12 sqp12 sqn12 com12 sip13 sin13 sqp13 sqn13 com13 sip14 sin14 sqp14 sqn14 com14 sip15 sin15 sqp15 sqn15 com15 sip16 sin16 sqp16 sqn16 com16 sip17 sin17 sqp17 sqn17 com17 sip18 sin18 sqp18 sqn18 com18 sip19 sin19 sqp19 sqn19 com19 sip20 sin20 sqp20 sqn20 com20 sip21 sin21 sqp21 sqn21 com21 sip22 sin22 sqp22 sqn22 com22 sip23 sin23 sqp23 sqn23 com23 sip24 sin24 sqp24 sqn24 com24
+tr tran stop=48n maxstep=10p

@@ -1,0 +1,74 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=SS
+parameters vsup=1.08
+simopt options temp=125 save=selected
+subckt stage (inp inn outp outn x vdd vss)
+MNP (outp inp vss vss) gpdk090_nmos1v w=1u l=0.1u m=1
+MPP (outp inp x vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+MNLP (outp outn vss vss) gpdk090_nmos1v w=0.6u l=0.1u m=1
+MPLP (outp outn x vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1
+MNN (outn inn vss vss) gpdk090_nmos1v w=1u l=0.1u m=1
+MPN (outn inn x vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+MNLN (outn outp vss vss) gpdk090_nmos1v w=0.6u l=0.1u m=1
+MPLN (outn outp x vdd) gpdk090_pmos1v w=1.2u l=0.1u m=1
+ends stage
+subckt inv (a y vdd vss)
+MN (y a vss vss) gpdk090_nmos1v w=0.5u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+ends inv
+subckt tapinv (a y vdd vss)
+MN (y a vss vss) gpdk090_nmos1v w=0.25u l=0.1u m=1
+MP (y a vdd vdd) gpdk090_pmos1v w=0.5u l=0.1u m=1
+ends tapinv
+subckt sro_v (vctrl cb4 cb3 cb2 cb1 cb0 iref ckp ckn p2o p4o x vdd)
+S1 (n2 p2 p1 n1 x vdd 0) stage
+S2 (p1 n1 p2 n2 x vdd 0) stage
+CLp1 (p1 0) capacitor c=1.2e-14
+CLn1 (n1 0) capacitor c=1.2e-14
+CLp2 (p2 0) capacitor c=1.2e-14
+CLn2 (n2 0) capacitor c=1.2e-14
+MBIAS0 (iref iref vdd vdd) gpdk090_pmos1v w=2.4u l=0.5u m=1
+MPB (x iref vdd vdd) gpdk090_pmos1v w=2.4u l=0.5u m=15
+MPC0 (nc0 iref vdd vdd) gpdk090_pmos1v w=2.6u l=0.5u m=1
+MSC0 (x cb0 nc0 vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+MPC1 (nc1 iref vdd vdd) gpdk090_pmos1v w=2.6u l=0.5u m=2
+MSC1 (x cb1 nc1 vdd) gpdk090_pmos1v w=4u l=0.1u m=1
+MPC2 (nc2 iref vdd vdd) gpdk090_pmos1v w=2.6u l=0.5u m=4
+MSC2 (x cb2 nc2 vdd) gpdk090_pmos1v w=8u l=0.1u m=1
+MPC3 (nc3 iref vdd vdd) gpdk090_pmos1v w=2.6u l=0.5u m=8
+MSC3 (x cb3 nc3 vdd) gpdk090_pmos1v w=16u l=0.1u m=1
+MPC4 (nc4 iref vdd vdd) gpdk090_pmos1v w=2.6u l=0.5u m=16
+MSC4 (x cb4 nc4 vdd) gpdk090_pmos1v w=32u l=0.1u m=1
+MNF (nf vctrl nr 0) gpdk090_nmos1v w=4u l=0.5u m=1
+RDEG (nr 0) resistor r=30000
+MPF0 (nf nf vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+MPF (x nf vdd vdd) gpdk090_pmos1v w=4u l=0.5u m=1
+CX (x 0) capacitor c=1e-12
+TB0 (p1 tb0 vdd 0) tapinv
+TB1 (n1 tb1 vdd 0) tapinv
+TB2 (p2 tb2 vdd 0) tapinv
+TB3 (n2 tb3 vdd 0) tapinv
+CCp (p2 ap) capacitor c=20f
+RFp (ap bp) resistor r=50k
+B1p (ap bp vdd 0) inv
+B2p (bp cp vdd 0) inv
+B3p (cp ckp vdd 0) inv
+CCn (n2 an) capacitor c=20f
+RFn (an bn) resistor r=50k
+B1n (an bn vdd 0) inv
+B2n (bn cn vdd 0) inv
+B3n (cn ckn vdd 0) inv
+ends sro_v
+VDD (vdd 0) vsource dc=vsup
+VC (vc 0) vsource dc=0.54
+VB0 (cb0 0) vsource dc=vsup
+VB1 (cb1 0) vsource dc=vsup
+VB2 (cb2 0) vsource dc=vsup
+VB3 (cb3 0) vsource dc=vsup
+VB4 (cb4 0) vsource dc=0
+IREF (iref 0) isource dc=10u
+X1 (vc cb4 cb3 cb2 cb1 cb0 iref ckp ckn q2 q4 x vdd) sro_v
+ic X1.p1=0 X1.n1=0.6 X1.p2=0.1 X1.n2=0.5
+save ckp X1.p1
+tr tran stop=40n maxstep=4p errpreset=moderate

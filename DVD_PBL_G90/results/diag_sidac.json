@@ -1,0 +1,17 @@
+{
+ "TT": {
+  "on_resistance_max_ohm": 64.29340049611565,
+  "drop_at_61uA_max_mV": 3.9218974302630545,
+  "off_leakage_max_nA": 513.746479804687
+ },
+ "SS": {
+  "on_resistance_max_ohm": 178.16114681598287,
+  "drop_at_61uA_max_mV": 10.867829955774955,
+  "off_leakage_max_nA": 912.1265428151551
+ },
+ "FF": {
+  "on_resistance_max_ohm": 30.74101686242664,
+  "drop_at_61uA_max_mV": 1.875202028608025,
+  "off_leakage_max_nA": 241.85212499504803
+ }
+}

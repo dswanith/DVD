@@ -1,0 +1,14 @@
+.GLOBAL gnd!
+.SUBCKT tspc2 ck out vdd gnd!
+MP1 m1 qb vdd vdd pmos1v w=2.4u l=0.1u m=1
+MP2 a ck m1 vdd pmos1v w=2.4u l=0.1u m=1
+MN1 a qb gnd! gnd! nmos1v w=0.6u l=0.1u m=1
+MP3 b ck vdd vdd pmos1v w=1.6u l=0.1u m=1
+MN2 b a m2 gnd! nmos1v w=1.2u l=0.1u m=1
+MN3 m2 ck gnd! gnd! nmos1v w=1.2u l=0.1u m=1
+MP4 qb b vdd vdd pmos1v w=1.6u l=0.1u m=1
+MN4 qb ck m3 gnd! nmos1v w=1.2u l=0.1u m=1
+MN5 m3 b gnd! gnd! nmos1v w=1.2u l=0.1u m=1
+MP5 out qb vdd vdd pmos1v w=1.6u l=0.1u m=1
+MN6 out qb gnd! gnd! nmos1v w=0.8u l=0.1u m=1
+.ENDS
