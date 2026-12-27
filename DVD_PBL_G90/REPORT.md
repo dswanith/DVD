@@ -297,3 +297,17 @@ All schematics were redrawn as transistor-level sheets (library `DVD_PBL_FINAL`,
 ![Closed loop with the final DAC at three corners](figures/closed_loop.png)
 
 All three corners lock. This needed one change outside our blocks: the phase detector bias went from 12 to 30 uA. With 12 uA the slow corner did not lock within 5 us, because the first DAC's 2 uA leakage had been pulling the control voltage towards lock by accident. The first DAC and 12 uA are the values in the older closed-loop table.
+
+## 16. Controller built in Cadence (27 December 2026)
+`idac_ctrl` revision 3 was synthesised with RTL Compiler and placed and routed with Encounter, using Cadence's 45 nm cell library gsclib045. This replaces the OpenROAD version of this block. The other digital blocks are still OpenROAD with sky130.
+
+| Item | Cadence, gsclib045 | OpenROAD, sky130 |
+|---|---|---|
+| 150 MHz, slow corner / typical | met, +0.088 ns (slow corner) | missed by 1.42 ns (typical) |
+| 75 MHz | met, +5.076 ns (separate version) | met, +2.58 ns |
+| Cell area | 1,404 um2 | 5,595 um2 |
+| Layout violations | 0 | 0 |
+
+![Controller in Encounter](screenshots/lay_idac_ctrl_encounter.png)
+
+The routed netlist gives the same results as the Verilog in every test in Incisive. The cell library has no transistor layouts, so there is no complete GDS, and it is 45 nm while the analog blocks are 90 nm. Section 9 says the Cadence machine has no 90 nm cells; that is still true.

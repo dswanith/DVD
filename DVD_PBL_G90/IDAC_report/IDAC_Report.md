@@ -1,8 +1,8 @@
 # Current DAC (IDAC) and IDAC controller: final team report
 
 TDC-assisted frequency-locked loop, Team 1. Final version, 27 December 2026.
-DAC: GPDK090, 1.2 V, Virtuoso, Spectre and Assura. Controller: Verilog, OpenROAD on sky130.
-Every number comes from a run saved in `results/`, `logs/`, `layout/reports_final/` or `openroad/results/`.
+DAC: GPDK090, 1.2 V, Virtuoso, Spectre and Assura. Controller: Verilog, RTL Compiler, Encounter and Incisive with Cadence's 45 nm cell library gsclib045.
+Every number comes from a run saved in `results/`, `logs/`, `layout/reports_final/`, `cadence_digital/results/` or `openroad/results/`.
 
 ## 1. What the two blocks do
 Every 53.3 ns the TDC gives a 10-bit code. The controller subtracts the target (533 at 2.4 GHz), applies a dead zone and a gain, and sets a 5-bit magnitude with a sign: `up[4:0]` or `dn[4:0]`, never both. The DAC turns that into up to +/-31 steps of 60 uA. The current moves the control voltage on the 76.5 pF loop capacitor, and so the oscillator frequency.
@@ -19,6 +19,7 @@ Every 53.3 ns the TDC gives a 10-bit code. The controller subtracts the target (
 | Enable pin, input pull-downs | none | built and simulated | needed |
 | Layout | four small cells | complete DAC, DRC clean, LVS matched | - |
 | Controller guard test | 1 failure | 0 failures | 0 |
+| Controller at 150 MHz, routed | missed by 1.42 ns (sky130) | met, +0.088 ns (Cadence, gsclib045) | 150 MHz |
 
 What made the difference:
 - **High-threshold cascode switches**, with the same device in the bias, cut the leakage about 170 times.
@@ -109,7 +110,7 @@ The two resistors and two 20 pF capacitors are not in the layout; their nets com
 
 ![Inverter](../schematics/sch_g_inv.png)
 
-Each gate was simulated for every input combination at three corners, all correct. They show how the logic is built from transistors in 90 nm. The placed-and-routed controller below uses the ready-made sky130 cells, because no 90 nm cell library is available.
+Each gate was simulated for every input combination at three corners, all correct. They show how the logic is built from transistors in 90 nm. The placed-and-routed controller below uses ready-made library cells instead, because there is no 90 nm cell library on the machine.
 
 ### The fix (revision 3)
 A force-test request that arrived in the same cycle as the bias switching off left a non-zero output for one cycle. The force path now also needs `idac_en`. The Verilog otherwise follows the project runbook.
@@ -120,10 +121,30 @@ A force-test request that arrived in the same cycle as the bias switching off le
 | Error decoder, 20,000 random cases | 0 errors |
 | Closed loop with a model, 6 start errors x 2 gains | 12 of 12 lock |
 | Random guard test, 200,000 cycles in each of 2 clocking styles | 0 failures, Verilog and routed netlist |
-| Place and route, 75 MHz | slack +2.58 ns, 0 routing violations, 5,595 um2 |
-| At 150 MHz (first version) | fails by 1.42 ns |
 
-![Routed controller, sky130](../openroad/results/idac_ctrl/final_routing.webp.png)
+All three tests were run in Cadence Incisive on the Verilog and on the routed netlists. Every count is identical.
+
+### Built in Cadence
+RTL Compiler for synthesis, Encounter for placement, clock tree and routing, with extracted wiring.
+
+| Item | 150 MHz version | 75 MHz version |
+|---|---|---|
+| Setup slack, slow corner (1.08 V, 125 C) | +0.088 ns | +5.076 ns |
+| Hold slack, fast corner (1.32 V, 0 C) | +0.020 ns | +0.021 ns |
+| Cell area / chip area | 1,404 / 3,675 um2 | 1,385 / 3,328 um2 |
+| Geometry, connectivity, antenna violations | 0 | 0 |
+| Power, slow corner, default activity | 0.26 mW | 0.13 mW |
+
+![Controller placed and routed in Encounter, 150 MHz version](../screenshots/lay_idac_ctrl_encounter.png)
+
+The 150 MHz version is the final one; it also covers the 75 MHz used in this loop.
+
+Limits of this result:
+- The cells are 45 nm and the DAC is 90 nm, so the two layouts cannot be put on one chip as they are.
+- The library here has timing and cell outlines but no transistor layouts, so there is no complete GDS and no Assura DRC or LVS of the controller. The checks above are Encounter's own.
+- The netlist simulation uses simple delays; timing is checked by Encounter.
+
+The earlier version used OpenROAD with sky130 (130 nm) cells: +2.58 ns at 75 MHz, 5,595 um2, and a miss of 1.42 ns at 150 MHz (`openroad/results/idac_ctrl`).
 
 ## 5. Both blocks in the loop
 Transistor-level oscillator, divider, this DAC, loop filter and phase detector. The TDC and the loop arithmetic are a behavioural model, and the coarse band is set by hand.
@@ -154,5 +175,6 @@ All three corners lock. This needed one change outside our blocks: the phase det
 | Sizing, checks, plots | `scripts/idac2_size.py`, `idac2_char.py`, `idac2_figs.py` |
 | Drawings | `scripts/sheets_idac.py`, `sheets_gates.py`, `sheets_logic.py` |
 | Layout and its checks | `scripts/layout_idac.py`, `layout/reports_final/` |
+| Controller in Cadence: scripts, netlist, reports | `cadence_digital/` |
 | Controller | `rtl/idac_ctrl.v`, `rtl/idac_err_dec.v`, `rtl/tb_idac.v`, `rtl/tb_idac_guard.v` |
 | First version of this report | `IDAC_report/first_version/` |

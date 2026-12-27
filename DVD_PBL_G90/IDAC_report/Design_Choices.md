@@ -1,6 +1,6 @@
 # Design choices: what was chosen, why, and how
 
-**Note, 27 December 2026.** The current DAC sections and the DAC figures in the list of misses describe the first DAC. It has been replaced: see `IDAC_Report.pdf`, sections 2 and 3, for the final sizes, reasons and results. The controller is now revision 3, and the phase detector bias in the closed loop is 30 uA.
+**Note, 27 December 2026.** The current DAC sections and the DAC figures in the list of misses describe the first DAC. It has been replaced: see `IDAC_Report.pdf`, sections 2 and 3, for the final sizes, reasons and results. The controller is now revision 3 and has also been built with RTL Compiler and Encounter, which are installed on the Cadence machine (section 6 below says they were not available; that was wrong), and the phase detector bias in the closed loop is 30 uA.
 
 Scope: the current DAC (IDAC), its controller, the digital implementation, and how the GDS files were made. Section 7 lists the choices made for the other blocks of the project, in short. Where a number was given to us (the runbook, the plan files) and not chosen by us, this document says so.
 

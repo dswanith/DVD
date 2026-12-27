@@ -74,7 +74,7 @@ We checked the controller three ways: a reference calculation on twenty thousand
 
 ## Slide 19: Synthesis and P&R
 
-The controller was turned into gates and routed with the open-source OpenROAD flow. We used the 130 nanometre sky130 library because there are no 90 nanometre standard cells on this machine. It meets timing at 75 MHz with no routing errors. At 150 MHz it misses by 1.4 nanoseconds.
+The controller was turned into gates with Cadence RTL Compiler and placed and routed with Encounter. It meets the 150 megahertz target at the slow corner, with the wiring extracted. An earlier version in OpenROAD with 130 nanometre cells missed 150 megahertz by 1.4 nanoseconds. There is no 90 nanometre cell library on this machine, so we used the 45 nanometre library that comes with Encounter. That means the controller and the 90 nanometre DAC cannot go on one chip as they are.
 
 ## Slide 20: Layout, DRC and LVS
 
@@ -86,7 +86,7 @@ Finally the new transistor DAC was put in the loop with the oscillator, divider,
 
 ## Slide 22: Results vs Targets
 
-Here is the honest summary; where there are three numbers they are typical, slow and fast. The redesign fixed the slow-corner drift, brought the typical leakage inside its limit and halved the glitch. Still open are the glitch, the supply current, which is about 10 microamps too high at the typical corner, and the 150 megahertz timing of the controller.
+Here is the honest summary; where there are three numbers they are typical, slow and fast. The redesign fixed the slow-corner drift, brought the typical leakage inside its limit and halved the glitch. The controller now meets 150 megahertz. Still open are the glitch and the supply current, which is about 10 microamps too high at the typical corner.
 
 ## Slide 23: Conclusion
 

@@ -121,10 +121,10 @@ B = {
      + '\n'.join('%s: %s' % (c, t_log('logs/gls_system_%s.log' % c)) for c in ('TT', 'SS', 'FF')),
      'rtl/handover_fsm.v rtl/dig_top.v rtl/tb_blocks.v rtl/tb_system_*.v logs/gls_blocks.log logs/gls_system_*.log ' + pr('handover_fsm')),
  T1 + '1_idac_ctrl': ('FINAL', 'Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the '
-     'Verilog and on the routed netlist. Timing met at 75 MHz (+2.58 ns).', lambda: t_log('logs/gls_idac.log') + '\n' + open(os.path.join(SRC, 'logs', 'idac_guard.log')).read(),
+     'Verilog and on the routed netlist. Built in Cadence (RTL Compiler, Encounter, 45 nm cells): 150 MHz met at the slow corner. Earlier OpenROAD version also kept.', lambda: t_log('logs/gls_idac.log') + '\n' + open(os.path.join(SRC, 'logs', 'idac_guard.log')).read(),
      'rtl/idac_ctrl.v rtl/idac_err_dec.v rtl/tb_idac.v rtl/tb_idac_guard.v openroad/guard.sh logs/rtl_irun.log logs/gls_idac.log logs/idac_guard.log '
      'schematics/logic_idac_*.png scripts/sheets_logic.py scripts/sheets_gates.py '
-     + sch('g_dffr', 'g_xor2', 'g_mux2', 'g_nand2', 'g_nor2', 'g_inv') + ' ' + pr('idac_ctrl')),
+     + 'cadence_digital/*.tcl cadence_digital/*.sh cadence_digital/dec_wrap.v cadence_digital/*.py cadence_digital/results/m150/*.* cadence_digital/results/sim.txt screenshots/lay_idac_ctrl_encounter.png ' + sch('g_dffr', 'g_xor2', 'g_mux2', 'g_nand2', 'g_nor2', 'g_inv') + ' ' + pr('idac_ctrl')),
  T1 + '2_IDAC_S_IDAC': ('FINAL', 'Current DAC +/-31 x 60 uA with one 15 uA reference, enable and input pull-downs; S_IDAC switch to VCTRL. Complete '
      'layout (without its resistors and capacitors), DRC clean and LVS matched. Open: 15 to 16 glitch 16 / 44 / 7 mV against 4 mV; supply 160 uA against 150 uA.',
      lambda: open(os.path.join(SRC, 'results', 'idac2_dc.json')).read() + '\n' + open(os.path.join(SRC, 'results', 'idac2_tran.json')).read() + '\nS_IDAC switch:\n' + t_sidac(),
@@ -157,6 +157,8 @@ def place(d, pat, path):
     name, ext = os.path.basename(path), os.path.splitext(path)[1]
     if pat.startswith('openroad'):
         return os.path.join(d, 'place_route', os.path.basename(os.path.dirname(path)))
+    if pat.startswith('cadence_digital'):
+        return os.path.join(d, 'cadence_results' if 'results' in pat else 'cadence_scripts')
     if pat.endswith('.cdl'):
         return os.path.join(d, 'drc_lvs')
     if pat.startswith('layout/reports'):

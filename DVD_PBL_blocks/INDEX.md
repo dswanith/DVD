@@ -11,7 +11,7 @@ All schematics are transistor-level drawings from Virtuoso (library DVD_PBL_FINA
 | 3_Team3_SSPD_PhaseSync/4_Loop_filter | DONE | Value as in the diagram. |
 | 3_Team3_SSPD_PhaseSync/5_VCO_buffer | DONE, two versions | The diagram's 2-stage ring was built and swept. The 4-stage version is the one with phase noise, Monte Carlo, layout and the closed-loop run. |
 | 3_Team3_SSPD_PhaseSync/6_Handover_controller | DONE | Lock after 8 in a row, unlock after N0 = 3. Needs the FLL dead zone at 2 codes (at 1 code the fast corner never locks). |
-| 1_Team1_IDAC/1_idac_ctrl | FINAL | Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the Verilog and on the routed netlist. Timing met at 75 MHz (+2.58 ns). |
+| 1_Team1_IDAC/1_idac_ctrl | FINAL | Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the Verilog and on the routed netlist. Built in Cadence (RTL Compiler, Encounter, 45 nm cells): 150 MHz met at the slow corner. Earlier OpenROAD version also kept. |
 | 1_Team1_IDAC/2_IDAC_S_IDAC | FINAL | Current DAC +/-31 x 60 uA with one 15 uA reference, enable and input pull-downs; S_IDAC switch to VCTRL. Complete layout (without its resistors and capacitors), DRC clean and LVS matched. Open: 15 to 16 glitch 16 / 44 / 7 mV against 4 mV; supply 160 uA against 150 uA. |
 | 2_Team2_TDC_FLL/1_Divider_div32 | DONE | TSPC divide-by-32 with layout. |
 | 2_Team2_TDC_FLL/2_div2_div2_update_clock | DONE | Two TSPC stages, 75 MHz to 18.75 MHz. The digital top still uses the slot counter tdc_slot.v for the same update rate. |

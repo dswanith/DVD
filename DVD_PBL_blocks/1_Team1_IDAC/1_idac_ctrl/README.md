@@ -1,6 +1,6 @@
 # 1_idac_ctrl
 
-**FINAL.** Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the Verilog and on the routed netlist. Timing met at 75 MHz (+2.58 ns).
+**FINAL.** Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the Verilog and on the routed netlist. Built in Cadence (RTL Compiler, Encounter, 45 nm cells): 150 MHz met at the slow corner. Earlier OpenROAD version also kept.
 
 ## Results
 ```

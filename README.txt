@@ -2,7 +2,7 @@
 
 Reports\            finished documents (full report, block report, IDAC report, IDAC phase 2 deck and report)
 DVD_PBL_blocks\     work sorted by the three-team block diagram; start at INDEX.md
-DVD_PBL_G90\        the working project: Verilog, scripts, netlists, results, screenshots, OpenROAD, layout
+DVD_PBL_G90\        the working project: Verilog, scripts, netlists, results, screenshots, OpenROAD, Cadence digital flow, layout
 Source_documents\   copies of the plan documents, runbook and slides (originals are still in Downloads)
 Zips\               packaged copies made earlier
 

@@ -1,0 +1,56 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+TOOL:	irun	10.20-s100: Started on Dec 27, 2026 at 14:57:38 BDT
+irun
+	-sv
+	-timescale 1ns/1ps
+	-nclibdirname lib
+	-top tb_idac_guard
+	-defparam tb_idac_guard.MODE_A=1
+	../../src/tb_idac_guard.v
+	../../src/idac_ctrl.v
+	../../src/idac_err_dec.v
+	-l irun.log
+file: ../../src/tb_idac_guard.v
+	module worklib.tb_idac_guard:v
+		errors: 0, warnings: 0
+file: ../../src/idac_ctrl.v
+	module worklib.idac_ctrl:v
+		errors: 0, warnings: 0
+file: ../../src/idac_err_dec.v
+	module worklib.idac_err_dec:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_idac_guard
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.idac_ctrl:v <0x70ed1627>
+			streams:  34, words: 10609
+		worklib.idac_err_dec:v <0x5782bdcc>
+			streams:  10, words:  2496
+		worklib.tb_idac_guard:v <0x08bf0d8d>
+			streams:  27, words: 22928
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              80      80
+		Scalar wires:           26       -
+		Vectored wires:         22       -
+		Always blocks:          11      11
+		Initial blocks:         22      22
+		Cont. assignments:      18      25
+		Pseudo assignments:      4       4
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_idac_guard:v
+Loading snapshot worklib.tb_idac_guard:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT guard MODE_A=1 cycles=200000 async_resets_applied=8 outputs_nonzero_before_final_reset=1
+RESULT guard checks G1=199957 G2=80440 G3=56054 G5=88650 G6=6247 exact_decode=143359 hold=0 failures=0
+Simulation complete via $finish(1) at time 10677522134 PS + 0
+/dev/shm/dvd_pbl_g90/dig/src/tb_idac_guard.v:112     $finish;
+ncsim> exit
+TOOL:	irun	10.20-s100: Exiting on Dec 27, 2026 at 14:57:39 BDT  (total: 00:00:01)

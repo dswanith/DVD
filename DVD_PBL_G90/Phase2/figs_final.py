@@ -45,6 +45,6 @@ save(f, 'compliance.png')
 for s, d in (('figures/idac2_steps.png', 'steps.png'), ('figures/idac2_mc.png', 'mc.png'), ('figures/closed_loop.png', 'closed_loop.png'),
              ('schematics/sch_idac_bit.png', 'sch_bit.png'), ('schematics/sch_idac_bias.png', 'sch_bias.png'), ('schematics/sch_idac_top.png', 'sch_top.png'),
              ('screenshots/lay_idac_top_wide.png', 'lay_top.png'), ('screenshots/lay_idac_top_zoom.png', 'lay_zoom.png'),
-             ('openroad/results/idac_ctrl/final_routing.webp.png', 'routing.png'),
+             ('screenshots/lay_idac_ctrl_encounter.png', 'routing.png'),
              ('IDAC_report/fig/f1_context.png', 'context.png'), ('IDAC_report/fig/f2_ctrl.png', 'ctrl.png'), ('IDAC_report/fig/f3_core.png', 'core.png')):
     shutil.copyfile(os.path.join(ROOT, s), os.path.join(OUT, d))

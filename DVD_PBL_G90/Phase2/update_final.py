@@ -62,6 +62,8 @@ cell(2, 5, 7, 1, 'Done'); cell(2, 5, 7, 2, 'Full DAC: DRC clean, LVS matched (R 
 for c in range(3):
     for r in shape(2, 5).table.cell(7, c).text_frame.paragraphs[0].runs: r.font.color.rgb = INK
 note(2, 'In Phase 1 we planned ten weeks of work. This table is the plan against what is finished. All seven items are done. After the first version missed several targets we redesigned the DAC, and the full DAC now has a layout. The bias resistors and capacitors are not in that layout.')
+cell(3, 5, 2, 2, 'Spectre, Virtuoso, Assura; RTL Compiler, Encounter, Incisive')
+cell(3, 5, 3, 2, 'RTL Compiler + Encounter, 45 nm cells (no 90 nm cells)')
 cell(3, 5, 4, 2, 'Given Verilog, verified by us; one fault fixed')
 cell(3, 5, 6, 2, 'One 15 uA input pin; bias circuit inside the DAC')
 note(3, 'Two things changed from the Phase 1 plan. The lab computer has the 90 nanometre kit, not the 45 nanometre one, so everything was redone in 90 nanometres at 1.2 volts. The controller code was given; our work was checking it, fixing one fault in its test mode, and fitting it into the chip flow. The DAC now needs only one 15 microamp reference.')
@@ -100,7 +102,12 @@ for r, v in ((1, ('61.5 / 62.4', '2.2 / 2.5', '56.0 - 70.3 / 55.7 - 70.0')), (2,
 note(17, 'We ran 200 random draws of transistor mismatch at the typical corner. The step size spreads by about 4 percent, and the DAC stays monotonic in every run; the worst step error is 0.27 of a step. The reference current is ideal here, so its spread is not included, and the process itself was not varied.')
 text(18, 6, [('Found and fixed:', 'a test-mode pulse arriving just as the bias shuts down left the outputs on for one cycle. Revision 3 of the controller also checks the enable; the random test now gives 0 failures on the Verilog and on the routed netlist.')])
 note(18, 'We checked the controller three ways: a reference calculation on twenty thousand random inputs, a closed loop with a model of the VCO and TDC, and a random test of two hundred thousand cycles in each clocking style. The random test found one real corner case in the test mode. We fixed it with one line and ran the checks again.')
-for r, v in ((1, '5,595 um2 (39 % flip-flops)'), (2, '6,636 um2, 55 %'), (3, '+2.58 ns, met'), (4, '-1.42 ns, not met (before the fix)'), (6, '1.14 mW')): cell(19, 5, r, 1, v)
+for r, k, v in ((1, 'Cell area', '1,404 um2 (45 nm cells)'), (2, 'Chip area, core use', '3,675 um2, 59 %'), (3, 'Setup at 150 MHz', '+0.088 ns, met (slow corner)'), (4, 'Hold', '+0.020 ns, met (fast corner)'),
+                (5, 'Layout violations', '0'), (6, 'Power estimate', '0.26 mW at 150 MHz'), (7, 'Gate-level test', 'Same results as the Verilog')):
+    cell(19, 5, r, 0, k); cell(19, 5, r, 1, v)
+    for q in shape(19, 5).table.cell(r, 1).text_frame.paragraphs[0].runs: q.font.color.rgb = INK
+runs(shape(19, 7).text_frame.paragraphs[0], 'Routed controller in Cadence Encounter')
+note(19, 'The controller was turned into gates with Cadence RTL Compiler and placed and routed with Encounter. It meets the 150 megahertz target at the slow corner, with the wiring extracted. An earlier version in OpenROAD with 130 nanometre cells missed 150 megahertz by 1.4 nanoseconds. There is no 90 nanometre cell library on this machine, so we used the 45 nanometre library that comes with Encounter. That means the controller and the 90 nanometre DAC cannot go on one chip as they are.')
 pic(19, 6, 'routing.png', 6.0, 1.2, 3.6, 3.6)
 for i in (5, 6): drop(20, i)
 pic(20, 0, 'lay_top.png', .3, 1.2, 9.4, 1.14); pic(20, 0, 'lay_zoom.png', .3, 2.7, 4.2, 2.06)
@@ -114,14 +121,16 @@ note(21, 'Finally the new transistor DAC was put in the loop with the oscillator
 rows = [['Item', 'Target', 'First version', 'Final', 'Met?'], ['Step size', '60 uA +/- 5 %, corners 15 %', '60.4 to 62.2 uA', '61.3 to 63.9 uA', 'Yes'], ['DNL / INL, worst (MC)', '< 0.5 LSB', '0.31 / 0.16', '0.27 / 0.14', 'Yes'],
     ['Drift 0.3 to 0.9 V', '< 10 %', '2.2 / 15.2 / 1.2 %', '0.8 / 7.2 / 1.2 %', 'Yes'], ['Leakage when off', '< 5 nA typical', '670 / 2008 / 171 nA', '3.9 / 40 / 0.3 nA', 'Yes (typical)'],
     ['Glitch on a code change', '< 4 mV', '33 / 93 / 15 mV', '16 / 44 / 7 mV', 'No'], ['Supply current', '< 150 uA', '61 to 62 uA', '157 to 168 uA', 'No'], ['Controller test', '0 failures', '1 case failed', '0 failures', 'Yes'],
-    ['Controller timing', '150 MHz', '75 MHz met', '75 MHz met', 'Partly'], ['Closed-loop lock', 'All corners', 'All three', 'All three', 'Yes']]
+    ['Controller timing', '150 MHz', '75 MHz met', '150 MHz met', 'Yes'], ['Closed-loop lock', 'All corners', 'All three', 'All three', 'Yes']]
 table(22, 5, .4, 1.22, rows, [2.1, 2.2, 1.85, 1.85, 1.2], 11, .375, {(5, 4), (6, 4)})
-note(22, 'Here is the honest summary; where there are three numbers they are typical, slow and fast. The redesign fixed the slow-corner drift, brought the typical leakage inside its limit and halved the glitch. Still open are the glitch, the supply current, which is about 10 microamps too high at the typical corner, and the 150 megahertz timing of the controller.')
-text(23, 5, [('Done.', 'A 5-bit + sign current DAC and its controller in 90 nm: redesigned once, verified over three corners and Monte Carlo, fully laid out, and shown to lock the loop at transistor level.'),
-             ('Controller.', 'Exact in every test after one fix; routed with no violations at 75 MHz.'), ('Honest limits.', 'The code-change glitch and the supply current still miss their targets; the resistors and capacitors are not laid out.')])
+note(22, 'Here is the honest summary; where there are three numbers they are typical, slow and fast. The redesign fixed the slow-corner drift, brought the typical leakage inside its limit and halved the glitch. The controller now meets 150 megahertz. Still open are the glitch and the supply current, which is about 10 microamps too high at the typical corner.')
+text(23, 5, [('Done.', 'A 5-bit + sign current DAC in 90 nm, redesigned once, verified over three corners and Monte Carlo, with all its transistors laid out, and shown to lock the loop at transistor level.'),
+             ('Controller.', 'Exact in every test after one fix; routed in Encounter, 150 MHz met.'), ('Honest limits.', 'The code-change glitch and the supply current still miss their targets; the resistors and capacitors are not laid out.')])
 text(23, 6, [('Next steps.', ''), ('1.', 'Overlap timing or dummy devices on the drivers to cut the glitch.'), ('2.', 'Trim the bias current to get under 150 uA.'), ('3.', 'Add the resistors and capacitors to the layout, then extract and re-simulate.'),
              ('4.', 'Monte Carlo with process variation, not only mismatch.'), ('5.', 'Full run with the real TDC and controller instead of models.')])
 note(23, 'To wrap up: the DAC and its controller work and lock the loop in all corners. The redesign fixed drift and leakage, and the whole DAC now has a layout. What remains is the switching glitch, a slightly high supply current, and a simulation with layout parasitics.')
+import copy
+q = shape(24, 5).text_frame.paragraphs[-1]; e = copy.deepcopy(q._p); q._p.addnext(e); runs(shape(24, 5).text_frame.paragraphs[-1], '[7] Cadence Design Systems, gsclib045 standard-cell library, supplied with Encounter Digital Implementation 13.1.')
 import re
 for title, words in re.findall(r"^ '([^']+)' = '((?:[^']|'')*)'", open(os.path.join(HERE, 'add_notes.ps1'), encoding='utf-8-sig').read(), re.M):
     for i in range(1, len(S)):

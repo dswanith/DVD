@@ -1,0 +1,6 @@
+create_clock -name clk -period 13.333 [get_ports clk]
+set_clock_uncertainty 0.1 [get_clocks clk]
+set_input_delay  [expr 0.2*13.333] -clock clk [remove_from_collection [all_inputs] [get_ports clk]]
+set_output_delay [expr 0.2*13.333] -clock clk [all_outputs]
+set_input_transition 0.1 [all_inputs]
+set_load 0.02 [all_outputs]
