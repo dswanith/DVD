@@ -121,17 +121,17 @@ for i, (h, t) in enumerate(items):
     arrow(ax, (1.35 + i * 2.7, 2.6), (1.35 + i * 2.7, 1.9))
 save(fig, 'spec_derivation.png')
 
-# ---- 4. where the sizes come from ----
+# ---- 4. where the sizes come from (final DAC) ----
 fig, ax = canvas(11, 2.3)
 steps = [
     ('60 uA per step\n(given)', '#ffffff'),
     ('4 fingers of 15 uA\n(copies of the bias)', '#e9f6ec'),
-    ('Overdrive 0.13 V\n(mirror), 0.09 V\n(cascode)', '#e9f6ec'),
-    ('W/L from\nId = 0.5 k (W/L) Vov^2', '#e9f6ec'),
-    ('Bias resistor\n0.2 V / 15 uA = 13 k\nswept, kept 15 k', '#fdf1e3'),
+    ('First sizes by hand\n(square-law equation)', '#e9f6ec'),
+    ('Five sizing rounds\nin Spectre, 3 corners', '#e9f6ec'),
+    ('High-Vt switches,\nshorter mirrors,\nstronger bias', '#fdf1e3'),
 ]
 for i, (t_, c) in enumerate(steps):
-    box(ax, 0.1 + i * 2.15, 0.35, 1.9, 1.3, t_, fc=c, fs=10.5)
+    box(ax, 0.1 + i * 2.15, 0.35, 1.9, 1.3, t_, fc=c, fs=9.5)
     if i < 4:
         arrow(ax, (2.0 + i * 2.15, 1.0), (2.25 + i * 2.15, 1.0))
 ax.text(5.5, 2.05, 'From the step current to the transistor sizes', ha='center', fontsize=11, fontweight='bold', color=NAVY)

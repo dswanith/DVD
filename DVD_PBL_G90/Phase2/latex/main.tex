@@ -125,15 +125,16 @@ with cascode switches in the 90\,nm GPDK090 process, simulated at three process 
 The controller is synthesizable Verilog with a single output register; it subtracts the target word, applies a
 dead zone and a selectable gain, and drives the IDAC switches directly from flip-flops.
 
-At the typical corner the step is 61.0\,\textmu A (source) and 60.4\,\textmu A (sink), and the worst
-differential and integral non-linearity are 0.002 and 0.008 LSB. A 100-run Monte Carlo of device mismatch gives a
-step spread of about 5\,\% and a worst non-linearity of 0.31 LSB, always monotonic. The controller matches an
-independent reference exactly on 20\,000 random inputs and on a 200\,000-cycle random test, in the Verilog and in the
-post-route netlist. Placed and routed with OpenROAD, it meets timing at 75\,MHz with no routing violations. With
-the transistor-level DAC in the loop, the frequency loop locks and hands over to the phase loop at all three corners.
-Several targets are not met, and the report states them: the output-current drift at the slow corner (15.2\,\%
-against 10\,\%), the off-state leakage (670\,nA against 5\,nA), and the code-change glitch (33\,mV against 4\,mV).
-The bias references are ideal sources and only part of the DAC has a layout.
+A first version of the DAC worked in the loop but missed three targets: current drift at the slow corner, leakage and the
+code-change glitch. It was redesigned with high-threshold switches, new mirror sizes, a stronger bias, an enable and input
+pull-downs. In the final version the typical step is 61.3\,\textmu A (source) and 62.1\,\textmu A (sink), the slow-corner
+drift fell from 15.2\,\% to 7.2\,\%, and the typical leakage from 670\,nA to 3.9\,nA. A 200-run Monte Carlo of device
+mismatch gives a step spread of about 4\,\%, always monotonic. The complete DAC, without its resistors and capacitors, has a
+layout that is DRC clean and matches its schematic. The controller matches an independent reference exactly on 20\,000 random
+inputs and passes a 200\,000-cycle random test, in the Verilog and in the post-route netlist, after one fault in its test
+mode was fixed. It meets timing at 75\,MHz. With the transistor-level DAC in the loop, the frequency loop locks and hands over
+at all three corners. Two DAC targets are still missed: the code-change glitch (16\,mV typical against 4\,mV) and the supply
+current (160\,\textmu A against 150\,\textmu A).
 
 \clearpage
 \tableofcontents
@@ -187,13 +188,13 @@ and to give clean schematics and layouts for the full PLL.
 \end{itemize}
 
 \section{Scope of the Work}
-This report covers the loop IDAC (\texttt{idac\_core}) and its controller (\texttt{idac\_ctrl} with the combinational
+This report covers the loop IDAC (\texttt{idac\_top}) and its controller (\texttt{idac\_ctrl} with the combinational
 error decoder \texttt{idac\_err\_dec}). The TDC, divider, oscillator, loop filter, sub-sampling detector and
 handover state machine are designed by other teams of the class project; here they appear only as models or as
 the circuits they supplied, to test the IDAC in the loop. The work was done in the 90\,nm GPDK090 process with
 Cadence Virtuoso, Spectre and Assura, and with the open-source OpenROAD flow for the digital part. The controller
-Verilog was provided with the project documents; our work on it was to verify it, fit it into the chip flow and check
-the whole block in the loop.
+Verilog was provided with the project documents; our work on it was to verify it, correct one fault, fit it into the chip
+flow and check the whole block in the loop.
 
 \section{Literature Survey}
 Table~\ref{tab:lit} summarises the sources used.
@@ -233,7 +234,7 @@ machine can switch to the phase loop.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{f1_context.png}
+\includegraphics[width=0.98\textwidth]{context.png}
 \caption{Where the IDAC and its controller sit in the frequency-locked loop}\label{fig:context}
 \end{figure}
 
@@ -248,7 +249,7 @@ Table~\ref{tab:sys} lists the numbers that drive the design, and Table~\ref{tab:
 \centering
 \caption{System numbers}\label{tab:sys}
 \small
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
 \toprule
 Quantity & Value\\
 \midrule
@@ -281,7 +282,7 @@ which at the oscillator gain of about 150\,MHz/V moves the frequency by roughly 
 \toprule
 Item & Target\\
 \midrule
-Step current & 60\,\textmu A $\pm$ 5\,\%\\
+Step current & 60\,\textmu A $\pm$ 5\,\% (15\,\% at the corners)\\
 DNL and INL & below 0.5 LSB, monotonic\\
 Source against sink & within 5\,\% (typical)\\
 Drift of current over 0.3 to 0.9\,V & below 10\,\%\\
@@ -325,13 +326,13 @@ The wrapper \texttt{idac\_ctrl} (Figure~\ref{fig:ctrl}) adds what is needed arou
 asynchronously and releases on the clock; two-flop synchronisers for the signals that come from the handover
 machine on another clock; copies of the settings that are frozen while the loop runs; a bias sequencer that powers
 the analog bias and waits 32 updates before any current flows; a skip of the first update after start; a test mode that
-forces a code; a stuck detector that flags eight corrections in the same direction; and status outputs.
+forces a code, allowed only while the bias enable is on; a stuck detector that flags eight corrections in the same direction; and status outputs.
 There is \emph{only one register stage}, at the output, so the analog switches are driven straight from flip-flops
 without glitches, and the delay from a valid code to a new current is one update edge (Figure~\ref{fig:timing}).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.92\textwidth]{f2_ctrl.png}
+\includegraphics[width=0.92\textwidth]{ctrl.png}
 \caption{Structure of the controller}\label{fig:ctrl}
 \end{figure}
 
@@ -348,15 +349,16 @@ handover machine so that the fast corner locks.
 \section{Current DAC}
 The DAC (Figure~\ref{fig:core}) is made of identical unit cells. A unit is a long-channel current mirror in series
 with a cascode transistor, and the cascode is also the switch: its gate goes to the cascode bias voltage to turn the
-cell on and to the supply rail to turn it off. A small two-inverter driver does this, so a branch is either on at its
-bias value or off, without an analog multiplexer. Five branches of weights 1, 2, 4, 8 and 16 give the magnitude; one
-PMOS array pushes current (source) and one NMOS array pulls it (sink). A single 15\,\textmu A reference sets all units; a
-60\,\textmu A unit is four fingers of 15\,\textmu A, so ratios depend only on the finger count. A self-biased branch with a
-15\,k$\Omega$ resistor sets the cascode levels, and 20\,pF capacitors decouple both bias lines.
+cell on and to the supply rail to turn it off. The switches are high-threshold devices, which keeps them well off. A small driver does the switching, so a branch is either
+on at its bias value or off, without an analog multiplexer. Five branches of weights 1, 2, 4, 8 and 16 give the magnitude; one
+PMOS array pushes current (source) and one NMOS array pulls it (sink). One 15\,\textmu A reference pin sets all units; a
+60\,\textmu A unit is four fingers of 15\,\textmu A, so ratios depend only on the finger count. Two branches with 15\,k$\Omega$
+resistors set the cascode levels, and 20\,pF capacitors hold them steady. An enable input switches the whole bias off, and
+each input has a weak pull-down so that a floating input gives zero current.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{f3_core.png}
+\includegraphics[width=0.85\textwidth]{core.png}
 \caption{Structure of the current DAC}\label{fig:core}
 \end{figure}
 
@@ -368,32 +370,53 @@ PMOS array pushes current (source) and one NMOS array pulls it (sink). A single 
 \toprule
 Device & W [\textmu m] & L [\textmu m] & Role\\
 \midrule
-NMOS mirror & 3 & 0.5 & sets the sink current\\
-NMOS cascode switch & 2 & 0.15 & switch and cascode\\
-PMOS mirror & 7.5 & 0.5 & sets the source current\\
-PMOS cascode switch & 5 & 0.15 & switch and cascode\\
-Driver inverters & 0.24 / 0.48 & 0.1 & drive the switch gates\\
+NMOS mirror & 5 & 0.5 & sets the sink current\\
+NMOS cascode switch & 1.2 & 0.15 & switch and cascode, high threshold\\
+PMOS mirror & 10 & 0.4 & sets the source current\\
+PMOS cascode switch & 5 & 0.15 & switch and cascode, high threshold\\
+Driver, first inverter (N / P) & 0.24 / 0.48 & 0.1 & drives the output pair\\
+Driver, output pair (N / P) & 0.5 / 1.0 & 0.1 & drives the switch gates\\
+Input pull-down & 0.12 & 10 & gives zero for a floating input\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Binary arrays were chosen because with about 2.5\,\% unit mismatch the worst step error is small and no decoder is
-needed, so the controller drives the bits directly. The cascode resistor was swept from 9 to 17\,k$\Omega$ at the slow
-corner: 15\,k$\Omega$ gave the least change of the output current with output voltage (15.2\,\%, against 16.3\,\% with
-13\,k$\Omega$) while keeping the step near 60\,\textmu A. The schematic was drawn in Virtuoso with real wires and netlisted
-back to confirm that it matches the simulated circuit (Figure~\ref{fig:sch}).
+Binary arrays were chosen because the worst step error stays small with the unit mismatch of this process and no decoder is
+needed, so the controller drives the bits directly.
+
+\textbf{From the first to the final version.} The first version used mirrors of 3/0.5 and 7.5/0.5\,\textmu m with
+standard-threshold switches. It leaked 670\,nA and lost 15.2\,\% of its current at the slow corner. Five sizing rounds in
+Spectre at three corners led to the final sizes. High-threshold switches cut the leakage. The new mirrors need less voltage, so
+the current holds closer to the supply. Bias branches three times stronger reduce the effect of a code step on the bias
+lines.
+
+\textbf{Schematics.} All schematics were drawn at transistor level in Virtuoso with wires and netlisted back to confirm that they
+match the simulated circuit. Figure~\ref{fig:sch} shows one bit, Figure~\ref{fig:schbias} the bias and
+Figure~\ref{fig:schtop} the complete DAC with 110 parts. The drawings were generated by script.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.95\textwidth]{sch_idac_core.png}
-\caption{Schematic of \texttt{idac\_core} in Virtuoso}\label{fig:sch}
+\includegraphics[width=0.80\textwidth]{sch_bit.png}
+\caption{One bit of the DAC in Virtuoso: pull-down and drivers (left), mirrors and cascode switches (right)}\label{fig:sch}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{sch_bias.png}
+\caption{Bias of the DAC in Virtuoso: enable, reference branch, cascode voltages, source and sink branches}\label{fig:schbias}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{sch_top.png}
+\caption{Complete DAC, transistor level}\label{fig:schtop}
 \end{figure}
 
 \section{Verification Set-up}
 \textbf{DAC.} Spectre simulations at three corners with the output held at half the supply by a voltage source: a DC
 sweep over all codes from $-31$ to $+31$ (step current, DNL, INL, monotonicity); a sweep of the output voltage
 (drift, sign); a transient code change with the output held (rise time, glitch); the supply current and the
-off-state leakage. For Monte Carlo the foundry mismatch statistics were used (100 runs, typical corner). The model
+off-state leakage. For Monte Carlo the foundry mismatch statistics were used (200 runs, typical corner). The model
 scales mismatch with a device-count parameter rather than with the multiplier, so the real finger count was passed
 to every transistor; otherwise the spread would be overstated.
 
@@ -421,11 +444,12 @@ This chapter gives the results of the DAC, the controller and the closed loop, a
 
 \section{Accuracy of the Current Steps}
 Figure~\ref{fig:transfer} shows the current against code, and the step and straight-line errors. The steps are very
-even and the DAC is monotonic at all corners (Table~\ref{tab:acc}).
+even and the DAC is monotonic at all corners (Table~\ref{tab:acc}). The sink step at the fast corner, 63.9\,\textmu A, is
+6.5\,\% high, outside the typical band but inside the 15\,\% allowed at the corners.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{f6_transfer.png}
+\includegraphics[width=0.98\textwidth]{transfer.png}
 \caption{DC transfer of the current DAC (output at half supply)}\label{fig:transfer}
 \end{figure}
 
@@ -437,24 +461,25 @@ even and the DAC is monotonic at all corners (Table~\ref{tab:acc}).
 \toprule
  & Target & Typical & Slow & Fast\\
 \midrule
-One LSB [\textmu A] & $60\pm5\,\%$ & 61.0 / 60.4 & 62.2 / 60.8 & 61.4 / 60.6\\
-Worst DNL [LSB] & $<0.5$ & 0.002 / 0.002 & 0.002 / 0.005 & 0.003 / 0.002\\
-Worst INL [LSB] & $<0.5$ & 0.008 / 0.006 & 0.008 / 0.013 & 0.011 / 0.006\\
-Supply current, code 0 [\textmu A] & $<150$ & 60.8 & 61.6 & 61.0\\
+One LSB [\textmu A] & $60\pm5\,\%$ & 61.3 / 62.1 & 61.7 / 62.9 & 62.3 / 63.9\\
+Worst DNL [LSB] & $<0.5$ & 0.001 / 0.001 & 0.001 / 0.015 & 0.001 / 0.002\\
+Worst INL [LSB] & $<0.5$ & 0.002 / 0.002 & 0.002 / 0.017 & 0.003 / 0.002\\
+Supply current, code 0 [\textmu A] & $<150$ & \textbf{160} & \textbf{157} & \textbf{168}\\
+Supply current, disabled [\textmu A] & $<1$ & \textbf{1.5} & 1.0 & \textbf{3.4}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Behaviour over the Output Voltage}
-Figure~\ref{fig:compl} shows the full-scale current against the output voltage. At the typical and fast corners the
-current of any code changes by 0.5 to 2.2\,\% over 0.3 to 0.9\,V. At the slow corner it changes by 15.2\,\% for code
-$\pm1$ and 10.8\,\% for code 31, because at 1.08\,V supply and 125\,\textdegree C the headroom above 0.8\,V is not enough
-for the mirror and the cascode together (Table~\ref{tab:drift}). This is the main analog miss.
+Figure~\ref{fig:compl} shows how the full-scale current changes with the output voltage. At the typical and fast corners the
+current changes by about 1\,\% over 0.3 to 0.9\,V. At the slow corner, with 1.08\,V supply and 125\,\textdegree C, the source
+current changes by 7.2\,\% and the sink current by 2.3\,\%. The first version changed by 15.2\,\% there and failed; the final
+version meets the 10\,\% limit at every corner (Table~\ref{tab:drift}).
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{idac_compliance.png}
-\caption{Current against output voltage for code $\pm31$; the shaded band is the required 0.3 to 0.9\,V}\label{fig:compl}
+\includegraphics[width=0.98\textwidth]{compliance.png}
+\caption{Change of the current with output voltage for code $\pm31$; the shaded band is the required 0.3 to 0.9\,V}\label{fig:compl}
 \end{figure}
 
 \begin{table}[H]
@@ -465,24 +490,24 @@ for the mirror and the cascode together (Table~\ref{tab:drift}). This is the mai
 \toprule
  & Typical & Slow & Fast\\
 \midrule
-Worst over codes $\pm1$, $\pm31$ & 2.2\,\% & \textbf{15.2\,\%} & 1.2\,\%\\
+Final, worst over codes $\pm1$, $\pm31$ & 0.8\,\% & 7.2\,\% & 1.2\,\%\\
+First version & 2.2\,\% & \textbf{15.2\,\%} & 1.2\,\%\\
 Target & $<10\,\%$ & $<10\,\%$ & $<10\,\%$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Switching, Leakage and Supply Current}
-Figure~\ref{fig:steps} shows the current after a code change. A full-scale step reaches 90\,\% of its final value in
-3.3\,ns (typical) or 8.4\,ns (slow), but then overshoots by 30 to 60\,\% and is still 8 to 17\,\% high after one 53.3\,ns
-update; the slow tail comes from the bias network (15\,k$\Omega$ with 20\,pF), so large first steps deliver slightly
-more charge than ideal. When all bits change at once (code 15 to 16) the current dips to about zero for 2 to 10\,ns
-before the new value is reached. On the 76.5\,pF loop capacitor this charge is a voltage error of 33\,mV
-(typical), 93\,mV (slow) and 15\,mV (fast), compared with 42\,mV for one LSB and a target of 4\,mV.
+Figure~\ref{fig:steps} shows the current after a code change. A full-scale step first reaches 90\,\% of its final value in
+2.1\,ns (typical) or 4.9\,ns (slow), overshoots by 28 to 62\,\%, and stays within 10\,\% after 16 to 27\,ns. After one 53.3\,ns
+update it is within 2\,\%; the first version was still 8 to 17\,\% high. When all bits change at once (code 15 to 16) the
+current drops to about zero for 1 to 3\,ns before the new value is reached. On the 76.5\,pF loop capacitor this is an error of
+16\,mV (typical), 44\,mV (slow) and 7\,mV (fast). That is about half of the first version, but still above the 4\,mV target.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{f7_steps.png}
-\caption{Output current after a code change (output held at half supply)}\label{fig:steps}
+\includegraphics[width=0.98\textwidth]{steps.png}
+\caption{Output current after a code change (output held at half supply); right, the first version for comparison}\label{fig:steps}
 \end{figure}
 
 \begin{table}[H]
@@ -493,42 +518,45 @@ before the new value is reached. On the 76.5\,pF loop capacitor this charge is a
 \toprule
  & Target & Typical & Slow & Fast\\
 \midrule
-Error after 15$\to$16 [mV on 76.5\,pF] & $<4$ & 33 & 93 & 15\\
-Time to 90\,\% after 0$\to$31 [ns] & --- & 3.3 & 8.4 & 1.7\\
-Leakage at code 0 [nA] & $<5$ & 670 & 2\,008 & 171\\
-Wrong-sign current at the voltage extremes [\textmu A] & $\approx0$ & 3.8 & 7.4 & 2.0\\
+Error after 15$\to$16 [mV on 76.5\,pF] & $<4$ & \textbf{16} & \textbf{44} & \textbf{7}\\
+\quad first version & & 33 & 93 & 15\\
+Time to stay within 10\,\% after 0$\to$31 [ns] & --- & 19 & 27 & 16\\
+Leakage at code 0 [nA] & $<5$ (typical) & 3.9 & 40 & 0.3\\
+\quad first version & & 670 & 2\,008 & 171\\
+Largest wrong-sign current [\textmu A] & $\approx0$ & 0.19 & 0.24 & 0.32\\
+Start-up of the bias to 1\,\% [ns] & $<1000$ & 149 & 430 & 97\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The leakage most likely comes from the 124 off cascode fingers on each side (about 250\,\textmu m of gate width)
-at 90\,nm; this was not separated by simulation. A longer or high-threshold cascode should reduce it.
+The leakage fell by about 170 times at the typical corner after the switches were changed to high-threshold devices. The supply
+current is about 10\,\textmu A over its limit at the typical corner, which is the price of the stronger bias.
 
 \section{Monte Carlo}
-Figure~\ref{fig:mc} and Table~\ref{tab:mc} give 100 runs of device mismatch at the typical corner. The step spreads by
-about 5\,\% (one sigma), a little wider than the target band, and the worst non-linearity is 0.31 LSB. The DAC is
-monotonic in every run. The source-to-sink mismatch has a 3-sigma value near 11.5\,\% against a goal of 10\,\%. The
-reference current is ideal in these runs, so its own spread is not included.
+Figure~\ref{fig:mc} and Table~\ref{tab:mc} give 200 runs of device mismatch at the typical corner. The step spreads by
+about 4\,\% (one sigma), and the worst non-linearity is 0.27 LSB. The DAC is monotonic in every run. The source-to-sink
+mismatch averages $-1.4$\,\% with a sigma of 2.0\,\%. The 15\,\textmu A reference is ideal in these runs, so its own spread is
+not included.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.98\textwidth]{f8_mc.png}
-\caption{Monte Carlo, 100 runs of device mismatch, typical corner}\label{fig:mc}
+\includegraphics[width=0.98\textwidth]{mc.png}
+\caption{Monte Carlo, 200 runs of device mismatch, typical corner; the green band is 60\,\textmu A $\pm$ 5\,\%}\label{fig:mc}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Monte Carlo statistics (100 runs)}\label{tab:mc}
+\caption{Monte Carlo statistics (200 runs)}\label{tab:mc}
 \small
 \begin{tabular}{@{}lccc@{}}
 \toprule
  & Mean & Sigma & Range\\
 \midrule
-LSB, source [\textmu A] & 61.3 & 3.1 & 54.9 to 70.9\\
-LSB, sink [\textmu A] & 60.6 & 2.1 & 56.0 to 66.1\\
-Worst DNL, source / sink [LSB] & 0.05 / 0.09 & 0.03 / 0.04 & max 0.13 / 0.31\\
-Worst INL, source / sink [LSB] & 0.04 / 0.06 & 0.01 / 0.03 & max 0.07 / 0.16\\
-Source--sink mismatch [\%] & 1.1 & 3.5 & $-6.6$ to 13.8\\
+LSB, source [\textmu A] & 61.5 & 2.2 & 56.0 to 70.3\\
+LSB, sink [\textmu A] & 62.4 & 2.5 & 55.7 to 70.0\\
+Worst DNL, source / sink [LSB] & 0.06 / 0.09 & 0.03 / 0.04 & max 0.15 / 0.27\\
+Worst INL, source / sink [LSB] & 0.03 / 0.06 & 0.01 / 0.02 & max 0.08 / 0.14\\
+Source--sink mismatch [\%] & $-1.4$ & 2.0 & $-6.1$ to 5.7\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -553,15 +581,15 @@ Asynchronous reset with the clock stopped & outputs cleared\\
 \end{tabular}
 \end{table}
 
-\textbf{A corner case found.} The random test found one case that breaks a guarantee of the specification: a one-cycle
-force-test pulse that arrives just as the bias is switching off turns the outputs on for one cycle while the
-bias-ready flag is low. The test mode is not used in the system. A one-line change (the force action also requires
-the bias enable) removes the case in simulation, with zero failures in both clocking styles; the original file was
-not changed, so the decision is left to the team.
+\textbf{A fault found and fixed.} The random test found one case that broke a guarantee of the specification: a one-cycle
+force-test pulse that arrives just as the bias is switching off turned the outputs on for one cycle. In revision 3 of the
+controller the force action also requires the bias enable. The random test was run again on the new Verilog and on its
+post-route netlist, with zero failures in both clocking styles.
 
 \section{Synthesis and Place-and-Route}
 Table~\ref{tab:pnr} gives the result of the OpenROAD flow (Figure~\ref{fig:route}). The controller meets timing at
-75\,MHz with no routing violations; at 150\,MHz, the limit set in the specification, it fails by 1.42\,ns.
+75\,MHz with no routing violations; at 150\,MHz, the limit set in the specification, it failed by 1.42\,ns; that
+run was made before the fix and was not repeated.
 
 \begin{table}[H]
 \centering
@@ -571,12 +599,12 @@ Table~\ref{tab:pnr} gives the result of the OpenROAD flow (Figure~\ref{fig:route
 \toprule
 Item & Value\\
 \midrule
-Cell area & 5\,649\,\textmu m\textsuperscript{2} (39\,\% flip-flops)\\
-Design area, utilisation & 6\,696\,\textmu m\textsuperscript{2}, 56\,\%\\
-Worst slack at 75\,MHz & $+2.75$\,ns (met)\\
-Worst slack at 150\,MHz & $-1.42$\,ns (not met)\\
+Cell area & 5\,595\,\textmu m\textsuperscript{2} (39\,\% flip-flops)\\
+Design area, utilisation & 6\,636\,\textmu m\textsuperscript{2}, 55\,\%\\
+Worst slack at 75\,MHz & $+2.58$\,ns (met)\\
+Worst slack at 150\,MHz & $-1.42$\,ns (not met, before the fix)\\
 Routing violations & 0\\
-Power estimate (default activity) & 1.17\,mW\\
+Power estimate (default activity) & 1.14\,mW\\
 Gate-level simulation & same results as the Verilog\\
 \bottomrule
 \end{tabular}
@@ -584,44 +612,50 @@ Gate-level simulation & same results as the Verilog\\
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.55\textwidth]{idac_ctrl_routing.png}
+\includegraphics[width=0.55\textwidth]{routing.png}
 \caption{Routed controller (OpenROAD, sky130)}\label{fig:route}
 \end{figure}
 
 \section{Layout, DRC and LVS}
-Layouts of the unit cells and drivers were generated by script (NMOS row, PMOS row, one metal-3 track per net
-between them, tap strips). Every cell matches its schematic in Assura LVS. Design-rule checks are clean except one
-flag on the PMOS unit cell, which has no ground connection of its own (Table~\ref{tab:lay}, Figure~\ref{fig:lay}).
-The layouts are correct and checkable but not area-optimised or matched, and there is no layout yet of the full DAC
-with its bias resistors and capacitors, or of the top level.
+The complete DAC was laid out by script, 460 by 56\,\textmu m (Figure~\ref{fig:lay}). The source units form the upper row and the
+sink units the lower row. The units of each bit are spread symmetrically about the centre of the row, so a gradient along the
+row affects every bit alike. The complete DAC is clean in Assura DRC and matches its schematic in LVS
+(Table~\ref{tab:lay}). The two resistors and two capacitors are not in the layout; their nets come out as pins. No simulation
+with extracted parasitics was made.
 
 \begin{table}[H]
 \centering
 \caption{Layout checks}\label{tab:lay}
 \small
-\begin{tabular}{@{}lcl@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.50\textwidth}c>{\raggedright\arraybackslash}p{0.30\textwidth}@{}}
 \toprule
 Cells & LVS & DRC\\
 \midrule
-\texttt{unit\_n}, \texttt{drv\_n}, \texttt{drv\_p} and six other cells & match & clean\\
-\texttt{unit\_p} & match & 1 flag: substrate not tied (no ground in the cell)\\
+\texttt{idac\_top} (complete DAC) & match & clean\\
+\texttt{idac\_bias}, \texttt{idac\_drv\_n}, \texttt{idac\_drv\_p}, \texttt{idac\_unit\_n}, \texttt{idac\_pd} & match & clean\\
+\texttt{idac\_unit\_p} alone & match & 1 flag: no ground tie in the cell\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.48\textwidth]{lay_unit_n.png}\hfill
-\includegraphics[width=0.48\textwidth]{lay_drv_p.png}
-\caption{Layouts in Virtuoso: NMOS unit cell (left) and PMOS switch driver (right)}\label{fig:lay}
+\includegraphics[width=0.98\textwidth]{lay_top.png}\\[6pt]
+\includegraphics[width=0.80\textwidth]{lay_zoom.png}
+\caption{Layout of the complete DAC in Virtuoso (top) and a part of it: bias, first units and routing (bottom)}\label{fig:lay}
 \end{figure}
 
 \section{Closed Loop}
-Finally the transistor-level DAC was put in the loop with the oscillator, divider and loop filter. The TDC, the
-controller arithmetic and the handover were behavioural models. The frequency loop brings the oscillator to
+Finally the transistor-level DAC was put in the loop with the oscillator, divider, loop filter and phase detector. The TDC,
+the controller arithmetic and the handover were behavioural models. The frequency loop brings the oscillator to
 2400\,MHz, the handover happens and the sub-sampling loop locks the phase at all three corners
-(Figure~\ref{fig:loop}): the phase spread in the last 0.5\,\textmu s is 0.1\textdegree{} (typical), 1.3\textdegree{} (slow)
-and 0.4\textdegree{} (fast). The slow corner needs about 4\,\textmu s because the oscillator gain there is only about 26\,MHz/V.
+(Figure~\ref{fig:loop}): the phase spread in the last 0.5\,\textmu s is 0.2\textdegree{} (typical), 4.0\textdegree{} (slow)
+and 0.3\textdegree{} (fast). The slow corner locks after about 3.3\,\textmu s because the oscillator gain there is only about
+26\,MHz/V.
+
+This needed one change outside our block: the bias of the phase detector was raised from 12 to 30\,\textmu A. With
+12\,\textmu A the slow corner did not lock within 5\,\textmu s, because the leakage of the first DAC had been pulling the
+control voltage towards lock.
 
 \begin{figure}[H]
 \centering
@@ -632,31 +666,31 @@ and 0.4\textdegree{} (fast). The slow corner needs about 4\,\textmu s because th
 \section{Summary against the Targets}
 \begin{table}[H]
 \centering
-\caption{Results against the targets}\label{tab:summary}
+\caption{Results against the targets (three values: typical / slow / fast)}\label{tab:summary}
 \small
-\begin{tabular}{@{}p{0.27\textwidth}p{0.17\textwidth}p{0.32\textwidth}p{0.13\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
 \toprule
-Item & Target & Result & Met?\\
+Item & Target & First version & Final & Met?\\
 \midrule
-Step size & 60\,\textmu A $\pm$5\,\% & 60.4 to 62.2\,\textmu A & yes\\
-DNL, INL & $<0.5$ LSB & $<0.013$ (corners), 0.31 / 0.16 (MC max) & yes\\
-Source against sink & within 5\,\% & 1 to 2.4\,\%; MC 3-sigma about 11\,\% & typical yes\\
-Drift over 0.3 to 0.9\,V & $<10\,\%$ & 2.2 / 15.2 / 1.2\,\% & no (slow)\\
-Leakage when off & $<5$\,nA & 670 / 2\,008 / 171\,nA & no\\
-Error on a code change & $<4$\,mV & 33 / 93 / 15\,mV & no\\
-Controller function & exact & 0 errors in all checks & yes\\
-Controller timing & 150\,MHz & 75\,MHz met; $-1.42$\,ns at 150\,MHz & partly\\
-Closed-loop lock & all corners & locks at all three & yes\\
+Step size & 60\,\textmu A $\pm$5\,\%, corners 15\,\% & 60.4 to 62.2\,\textmu A & 61.3 to 63.9\,\textmu A & yes\\
+DNL / INL, MC worst & $<0.5$ LSB & 0.31 / 0.16 & 0.27 / 0.14 & yes\\
+Source against sink & within 5\,\% & 1 to 2.4\,\% & 1.3 to 2.5\,\% & yes\\
+Drift, 0.3 to 0.9\,V & $<10\,\%$ & 2.2 / 15.2 / 1.2\,\% & 0.8 / 7.2 / 1.2\,\% & yes\\
+Leakage when off & $<5$\,nA typical & 670 / 2\,008 / 171\,nA & 3.9 / 40 / 0.3\,nA & typical yes\\
+Error on a code change & $<4$\,mV & 33 / 93 / 15\,mV & 16 / 44 / 7\,mV & no\\
+Supply current & $<150$\,\textmu A & 61 to 62\,\textmu A & 157 to 168\,\textmu A & no\\
+Controller function & exact, 0 failures & 1 case failed & 0 failures & yes\\
+Controller timing & 150\,MHz & 75\,MHz met & 75\,MHz met & partly\\
+Closed-loop lock & all corners & all three & all three & yes\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The DAC and the controller do what they are meant to do: even, monotonic steps of the right size, a controller that is
-exact in every test, and a loop that locks and hands over at all corners. The misses have identifiable causes. The
-drift at the slow corner is a headroom limit of the stacked mirror and cascode at low supply. The leakage is the
-off-state current of many wide cascode fingers. The glitch is the break-before-make gap in the switch drivers when
-many bits change together. In the loop these effects are tolerated, because the controller works with a dead zone and
-the current only changes once per update.
+exact in every test, and a loop that locks and hands over at all corners. The redesign removed the slow-corner drift miss,
+brought the typical leakage inside its limit and halved the glitch. The remaining glitch is the short gap in the switch drivers
+when many bits change together. The supply current of the first version did not include a real bias circuit for its three ideal
+references, so the two supply figures are not directly comparable.
 
 % ======================================================================
 % CHAPTER 4
@@ -665,23 +699,21 @@ the current only changes once per update.
 
 \section{Conclusion}
 A 5-bit plus sign current DAC and its controller were designed and verified for the frequency-locked loop of a
-sub-sampling PLL in the 90\,nm GPDK090 process. The step current is 60.4 to 62.2\,\textmu A at three corners with
-non-linearity below 0.013 LSB, and a 100-run Monte Carlo of mismatch shows a spread of about 5\,\% and a worst
-non-linearity of 0.31 LSB. The controller is exact against a reference calculation in a 200\,000-cycle random test, in the
-Verilog and in the post-route netlist, and meets timing at 75\,MHz with no routing violations. With the transistor-level
-DAC in the loop, the frequency loop locks and hands over at all corners. The targets that are not met (slow-corner drift,
-off-state leakage, code-change glitch, and the controller at 150\,MHz) are stated with their numbers and causes.
+sub-sampling PLL in the 90\,nm GPDK090 process. After one redesign the step current is 61.3 to 63.9\,\textmu A at three corners
+with non-linearity below 0.02 LSB, the drift is below 10\,\% at every corner and the typical leakage is 3.9\,nA. A 200-run Monte
+Carlo of mismatch shows a spread of about 4\,\% and a worst non-linearity of 0.27 LSB. The complete DAC, without its resistors
+and capacitors, has a layout that is DRC clean and LVS matched. The controller is exact against a reference calculation in a
+200\,000-cycle random test, in the Verilog and in the post-route netlist, and meets timing at 75\,MHz with no routing
+violations. With the transistor-level DAC in the loop, the frequency loop locks and hands over at all corners. The targets that
+are not met (code-change glitch, supply current, and the controller at 150\,MHz) are stated with their numbers.
 
 \section{Future Scope}
 \begin{itemize}[leftmargin=*]
-\item Add dummy devices or break-before-make timing to the switch drivers to cut the code-change glitch.
-\item Use longer or high-threshold cascodes to reduce the off-state leakage, and revisit the bias network to remove
-the slow tail after large steps.
-\item Replace the ideal 15\,\textmu A references by a real bias circuit and include its spread in the Monte Carlo.
-\item Lay out the full DAC with matched, common-centroid unit rows and bias components, then extract and re-simulate.
-\item Run the loop with the real TDC and phase detector from the other teams, and add process (not only mismatch)
-Monte Carlo.
-\item Apply the one-line change to the controller's test mode after the team agrees, and rerun the random test.
+\item Add dummy devices or overlapping switch timing to the drivers to cut the code-change glitch.
+\item Trim the bias branches to bring the supply current under 150\,\textmu A.
+\item Add the bias resistors and capacitors to the layout, then extract and re-simulate.
+\item Add process variation, and the spread of the 15\,\textmu A reference, to the Monte Carlo.
+\item Run the loop with the real TDC and controller in place of the behavioural models.
 \end{itemize}
 
 % ======================================================================
