@@ -1,0 +1,94 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+TOOL:	irun	10.20-s100: Started on Dec 27, 2026 at 15:28:43 BDT
+irun
+	-sv
+	-timescale 1ns/1ps
+	-nclibdirname lib
+	-top tb_system
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tb_system_FF.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/dig_top.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_slot.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_cal.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_readout.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/fll_ctrl.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/handover_fsm.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/idac_ctrl.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/idac_err_dec.v
+	-l irun.log
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tb_system_FF.v
+	module worklib.tb_system:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/dig_top.v
+	module worklib.dig_top:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_slot.v
+	module worklib.tdc_slot:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_cal.v
+	module worklib.tdc_cal:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_readout.v
+	module worklib.tdc_readout:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/fll_ctrl.v
+	module worklib.fll_ctrl:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/handover_fsm.v
+	module worklib.handover_fsm:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/idac_ctrl.v
+	module worklib.idac_ctrl:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/idac_err_dec.v
+	module worklib.idac_err_dec:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_system
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.dig_top:v <0x1857b72a>
+			streams:  10, words:  1987
+		worklib.fll_ctrl:v <0x59899f4a>
+			streams:  28, words:  9108
+		worklib.handover_fsm:v <0x59400e97>
+			streams:  21, words:  9910
+		worklib.idac_ctrl:v <0x7523755d>
+			streams:  41, words: 12711
+		worklib.idac_err_dec:v <0x5782bdcc>
+			streams:  10, words:  2496
+		worklib.tb_system:v <0x3737830d>
+			streams:  34, words: 29664
+		worklib.tdc_cal:v <0x55a1a4c5>
+			streams:  27, words: 10145
+		worklib.tdc_readout:v <0x6cdc58a6>
+			streams:  10, words:  3243
+		worklib.tdc_slot:v <0x03ce9170>
+			streams:   8, words:  1647
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 9       9
+		Registers:             122     122
+		Scalar wires:           65       -
+		Vectored wires:         44       -
+		Always blocks:          29      29
+		Initial blocks:         20      20
+		Parallel blocks:         1       1
+		Cont. assignments:      40      48
+		Pseudo assignments:      6       6
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_system:v
+Loading snapshot worklib.tb_system:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT power_up: track=1 error=0 time_us=26.09 band=2 vctrl=0.712 f_MHz=2400.0 fcw=529 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.25 band=2 vctrl=0.830 f_MHz=2400.0 fcw=529 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.40 band=2 vctrl=0.652 f_MHz=2400.0 fcw=529 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=7.83 band=3 vctrl=0.825 f_MHz=2400.0 fcw=529 handovers=4 relocks=3
+Simulation complete via $finish(1) at time 48362500 PS + 3
+/dev/shm/dvd_pbl_g90/dig/src/tb_system_FF.v:100     $finish;
+ncsim> exit
+TOOL:	irun	10.20-s100: Exiting on Dec 27, 2026 at 15:28:44 BDT  (total: 00:00:01)

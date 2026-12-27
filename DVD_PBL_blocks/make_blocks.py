@@ -1,5 +1,6 @@
 """One folder per box of the team block diagram, each with code/ schematics/ screenshots/ plots/ results/
 (plus place_route/ and drc_lvs/ where they exist), then a zip. Re-run any time."""
+import re
 import glob, json, os, shutil, zipfile
 
 SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'DVD_PBL_G90')
@@ -30,6 +31,19 @@ def net(*n):
 
 def pr(*d):
     return ' '.join('openroad/results/%s/*' % x for x in d)
+
+
+def cad(*d):
+    """Cadence build of digital blocks: scripts, reports, netlist and layout picture."""
+    q = 'cadence_digital/block_*.tcl cadence_digital/run_block.sh cadence_digital/sim_blocks.sh cadence_digital/cell_models.py cadence_digital/results/simb.txt'
+    return ' '.join([q] + ['cadence_digital/results/%s/*.* screenshots/lay_%s_encounter.png' % (x, x) for x in d])
+
+
+def c_sim(*names):
+    """Incisive results of the routed netlists, next to the Verilog ones."""
+    t = open(os.path.join(SRC, 'cadence_digital', 'results', 'simb.txt')).read()
+    return '\n'.join('%s:\n%s' % (k + ' ' + n, '\n'.join(l for l in re.findall(r'== %s_%s\n(.*?)(?=\n==|\Z)' % (k, n), t, re.S)[0].split('\n') if 'window W' not in l))
+                     for n in names for k in ('rtl', 'net'))
 
 
 def rep(*c):
@@ -117,14 +131,13 @@ B = {
      'results/pnoise.json results/mc_osc.json scripts/vco2.py scripts/sro.py ' + net('vco2_TT_8_60_12') + ' ' +
      rep('stage', 'inv', 'tapinv')),
  T3 + '6_Handover_controller': ('DONE', 'Lock after 8 in a row, unlock after N0 = 3. Needs the FLL dead zone at 2 codes '
-     '(at 1 code the fast corner never locks).', lambda: t_log('logs/gls_blocks.log', 'handover') + '\nSystem test (gate level):\n'
-     + '\n'.join('%s: %s' % (c, t_log('logs/gls_system_%s.log' % c)) for c in ('TT', 'SS', 'FF')),
-     'rtl/handover_fsm.v rtl/dig_top.v rtl/tb_blocks.v rtl/tb_system_*.v logs/gls_blocks.log logs/gls_system_*.log ' + pr('handover_fsm')),
+     '(at 1 code the fast corner never locks). Built in Cadence.', lambda: c_sim('blocks', 'system_TT', 'system_SS', 'system_FF'),
+     'rtl/handover_fsm.v rtl/dig_top.v rtl/tb_blocks.v rtl/tb_system_*.v ' + cad('handover_fsm')),
  T1 + '1_idac_ctrl': ('FINAL', 'Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the '
-     'Verilog and on the routed netlist. Built in Cadence (RTL Compiler, Encounter, 45 nm cells): 150 MHz met at the slow corner. Earlier OpenROAD version also kept.', lambda: t_log('logs/gls_idac.log') + '\n' + open(os.path.join(SRC, 'logs', 'idac_guard.log')).read(),
-     'rtl/idac_ctrl.v rtl/idac_err_dec.v rtl/tb_idac.v rtl/tb_idac_guard.v openroad/guard.sh logs/rtl_irun.log logs/gls_idac.log logs/idac_guard.log '
+     'Verilog and on the routed netlist. Built in Cadence (RTL Compiler, Encounter, 45 nm cells): 150 MHz met at the slow corner.', lambda: open(os.path.join(SRC, 'cadence_digital', 'results', 'sim.txt')).read(),
+     'rtl/idac_ctrl.v rtl/idac_err_dec.v rtl/tb_idac.v rtl/tb_idac_guard.v logs/rtl_irun.log '
      'schematics/logic_idac_*.png scripts/sheets_logic.py scripts/sheets_gates.py '
-     + 'cadence_digital/*.tcl cadence_digital/*.sh cadence_digital/dec_wrap.v cadence_digital/*.py cadence_digital/results/m150/*.* cadence_digital/results/sim.txt screenshots/lay_idac_ctrl_encounter.png ' + sch('g_dffr', 'g_xor2', 'g_mux2', 'g_nand2', 'g_nor2', 'g_inv') + ' ' + pr('idac_ctrl')),
+     + 'cadence_digital/*.tcl cadence_digital/*.sh cadence_digital/dec_wrap.v cadence_digital/*.py cadence_digital/results/m150/*.* cadence_digital/results/sim.txt screenshots/lay_idac_ctrl_encounter.png ' + sch('g_dffr', 'g_xor2', 'g_mux2', 'g_nand2', 'g_nor2', 'g_inv') + ''),
  T1 + '2_IDAC_S_IDAC': ('FINAL', 'Current DAC +/-31 x 60 uA with one 15 uA reference, enable and input pull-downs; S_IDAC switch to VCTRL. Complete '
      'layout (without its resistors and capacitors), DRC clean and LVS matched. Open: 15 to 16 glitch 16 / 44 / 7 mV against 4 mV; supply 160 uA against 150 uA.',
      lambda: open(os.path.join(SRC, 'results', 'idac2_dc.json')).read() + '\n' + open(os.path.join(SRC, 'results', 'idac2_tran.json')).read() + '\nS_IDAC switch:\n' + t_sidac(),
@@ -135,19 +148,19 @@ B = {
  T2 + '1_Divider_div32': ('DONE', 'TSPC divide-by-32 with layout.', lambda: open(os.path.join(SRC, 'results', 'div32.txt')).read().strip(),
      sch('div32', 'tspc2') + ' ' + lay('div32', 'tspc2') + ' screenshots/wave_div32.png results/div32.txt scripts/div.py ' + rep('div32', 'tspc2')),
  T2 + '2_div2_div2_update_clock': ('DONE', 'Two TSPC stages, 75 MHz to 18.75 MHz. The digital top still uses the slot '
-     'counter tdc_slot.v for the same update rate.', t_div4,
+     'counter tdc_slot.v for the same update rate; it was built in Cadence and a false window pulse was fixed.', t_div4,
      sch('tspc2') + ' screenshots/wave_div4.png figures/diag_div4.png results/diag_div4.json scripts/diag.py rtl/tdc_slot.v '
-     + net('diag_div4_*') + ' ' + pr('tdc_slot')),
- T2 + '3_SRO_TDC': ('DONE', '12.5 ps on the F_DIV window, 10-bit code.',
-     lambda: open(os.path.join(SRC, 'results', 'tdc.txt')).read().strip(),
+     + net('diag_div4_*') + ' rtl/tb_slot.v ' + cad('tdc_slot')),
+ T2 + '3_SRO_TDC': ('DONE', '12.5 ps on the F_DIV window, 10-bit code. Read-out (150 MHz met) and calibration built in Cadence.',
+     lambda: open(os.path.join(SRC, 'results', 'tdc.txt')).read().strip() + '\n\n' + c_sim('blocks'),
      sch('ring7', 'saff') + ' ' + lay('saff') + ' screenshots/wave_saff.png figures/tdc_ring.png results/tdc.txt results/tdc_corners.json '
-     'results/mc_tdc.json results/mc_saff.json scripts/tdc.py rtl/tdc_readout.v rtl/tdc_cal.v logs/gls_blocks.log ' + rep('saff') + ' ' + pr('tdc_readout', 'tdc_cal')),
+     'results/mc_tdc.json results/mc_saff.json scripts/tdc.py rtl/tdc_readout.v rtl/tdc_cal.v logs/gls_blocks.log ' + rep('saff') + ' rtl/tb_blocks.v ' + cad('tdc_readout', 'tdc_cal')),
  T2 + '4_Freq_counter': ('DONE', 'W = 16 to 1024 reference cycles; tested together with the coarse SAR. The digital top '
-     'does not use it yet.', lambda: t_log('logs/blk_coarse.log', 'window'),
-     'rtl/freq_counter.v rtl/tb_coarse.v logs/blk_coarse.log ' + pr('freq_counter')),
+     'does not use it yet. Built in Cadence.', lambda: t_log('logs/blk_coarse.log', 'window'),
+     'rtl/freq_counter.v rtl/tb_coarse.v logs/blk_coarse.log ' + cad('freq_counter')),
  T2 + '5_Coarse_SAR': ('DONE', '5 bits in 6 windows using the frequency counter. The digital top still searches the band '
-     'with fll_ctrl.v (TDC code).', lambda: t_log('logs/blk_coarse.log', 'corner'),
-     'rtl/coarse_sar.v rtl/freq_counter.v rtl/tb_coarse.v rtl/fll_ctrl.v logs/blk_coarse.log ' + pr('coarse_sar', 'fll_ctrl')),
+     'with fll_ctrl.v (TDC code).', lambda: c_sim('coarse'),
+     'rtl/coarse_sar.v rtl/freq_counter.v rtl/tb_coarse.v rtl/fll_ctrl.v logs/blk_coarse.log ' + cad('coarse_sar', 'fll_ctrl')),
 }
 
 KIND = {'.v': 'code', '.py': 'code', '.va': 'code', '.sh': 'code', '.scs': 'code'}
@@ -158,7 +171,7 @@ def place(d, pat, path):
     if pat.startswith('openroad'):
         return os.path.join(d, 'place_route', os.path.basename(os.path.dirname(path)))
     if pat.startswith('cadence_digital'):
-        return os.path.join(d, 'cadence_results' if 'results' in pat else 'cadence_scripts')
+        return os.path.join(d, 'cadence_results', '' if 'sim' in pat else os.path.basename(os.path.dirname(path))) if 'results' in pat else os.path.join(d, 'cadence_scripts')
     if pat.endswith('.cdl'):
         return os.path.join(d, 'drc_lvs')
     if pat.startswith('layout/reports'):
@@ -207,9 +220,10 @@ os.makedirs(system, exist_ok=True)
 for f in ('REPORT.pdf', 'figures/closed_loop.png', 'results/system.txt', 'rtl/dig_top.v', 'netlists/loop_TT.scs',
           'scripts/loop.py', 'scripts/fll_beh.va'):
     shutil.copy(os.path.join(SRC, f), system)
+shutil.copytree(os.path.join(SRC, 'openroad', 'results', 'dig_top'), os.path.join(system, 'openroad_dig_top'))
 open(os.path.join(OUT, 'INDEX.md'), 'w', encoding='utf-8').write(
     '# Work sorted by the team block diagram\n\nEach block folder: README.md (state and results), code/, schematics/, '
-    'screenshots/, plots/, results/, and place_route/ or drc_lvs/ where they apply.\n'
+    'screenshots/, plots/, results/, and cadence_results/ or drc_lvs/ where they apply.\nEvery block is done in Cadence. Only the assembled digital top is in OpenROAD: 0_Whole_system/openroad_dig_top.\n'
     'All schematics are transistor-level drawings from Virtuoso (library DVD_PBL_FINAL): sch_ in colour, bw_ in black.\n\n'
     '| Block | State | Note |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
 

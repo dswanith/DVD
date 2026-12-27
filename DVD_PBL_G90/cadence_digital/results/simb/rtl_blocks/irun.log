@@ -1,0 +1,56 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+TOOL:	irun	10.20-s100: Started on Dec 27, 2026 at 15:28:41 BDT
+irun
+	-sv
+	-timescale 1ns/1ps
+	-nclibdirname lib
+	-top tb_blocks
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tb_blocks.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_readout.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/handover_fsm.v
+	-l irun.log
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tb_blocks.v
+	module worklib.tb_blocks:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_readout.v
+	module worklib.tdc_readout:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/handover_fsm.v
+	module worklib.handover_fsm:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_blocks
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.handover_fsm:v <0x7372c15f>
+			streams:  21, words:  9531
+		worklib.tb_blocks:v <0x20a34375>
+			streams:  33, words: 19303
+		worklib.tdc_readout:v <0x58d7400b>
+			streams:  10, words:  3399
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              64      64
+		Scalar wires:           30       -
+		Vectored wires:         13       -
+		Always blocks:          11      11
+		Initial blocks:         23      23
+		Cont. assignments:      12      12
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_blocks:v
+Loading snapshot worklib.tb_blocks:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT tdc_readout checks=3002 errors=0
+RESULT handover handovers=7 relocks=6 worst_latency_ref_cycles=3 invariant_errors=0
+RESULT watchdog track=0 state=2 (track must be 0)
+Simulation complete via $finish(1) at time 47662500 PS + 0
+/dev/shm/dvd_pbl_g90/dig/src/tb_blocks.v:69     $finish;
+ncsim> exit
+TOOL:	irun	10.20-s100: Exiting on Dec 27, 2026 at 15:28:42 BDT  (total: 00:00:01)

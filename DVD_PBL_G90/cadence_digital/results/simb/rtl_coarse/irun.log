@@ -1,0 +1,75 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+TOOL:	irun	10.20-s100: Started on Dec 27, 2026 at 15:28:42 BDT
+irun
+	-sv
+	-timescale 1ns/1ps
+	-nclibdirname lib
+	-top tb_coarse
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tb_coarse.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/freq_counter.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/coarse_sar.v
+	-l irun.log
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tb_coarse.v
+	module worklib.tb_coarse:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/freq_counter.v
+	module worklib.freq_counter:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/coarse_sar.v
+	module worklib.coarse_sar:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_coarse
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.coarse_sar:v <0x0f5a36e9>
+			streams:  13, words:  4839
+		worklib.freq_counter:v <0x64c76618>
+			streams:  16, words:  3905
+		worklib.tb_coarse:v <0x581690e4>
+			streams:  11, words: 16226
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 3       3
+		Registers:              34      34
+		Scalar wires:           22       -
+		Vectored wires:          5       -
+		Always blocks:           9       9
+		Initial blocks:          7       7
+		Cont. assignments:      14       3
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_coarse:v
+Loading snapshot worklib.tb_coarse:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT   window W=16 band_tried=16 count=39
+RESULT   window W=32 band_tried=8 count=63
+RESULT   window W=64 band_tried=4 count=112
+RESULT   window W=128 band_tried=6 count=238
+RESULT   window W=256 band_tried=7 count=492
+RESULT   window W=1024 band_tried=6 count=1903
+RESULT corner=0 band=6 f_MHz=2378.8 error_MHz=-21.2 best_possible_MHz=21.2 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=28
+RESULT   window W=32 band_tried=24 count=59
+RESULT   window W=64 band_tried=28 count=122
+RESULT   window W=128 band_tried=26 count=241
+RESULT   window W=256 band_tried=25 count=479
+RESULT   window W=1024 band_tried=25 count=1917
+RESULT corner=1 band=25 f_MHz=2396.6 error_MHz=-3.4 best_possible_MHz=3.4 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=46
+RESULT   window W=32 band_tried=8 count=76
+RESULT   window W=64 band_tried=4 count=130
+RESULT   window W=128 band_tried=2 count=237
+RESULT   window W=256 band_tried=3 count=496
+RESULT   window W=1024 band_tried=2 count=1898
+RESULT corner=2 band=2 f_MHz=2371.8 error_MHz=-28.2 best_possible_MHz=28.2 ok=1 time_us=40.8
+RESULT coarse_sar corners=3 fails=0
+Simulation complete via $finish(1) at time 123512500 PS + 3
+/dev/shm/dvd_pbl_g90/dig/src/tb_coarse.v:129     $finish;
+ncsim> exit
+TOOL:	irun	10.20-s100: Exiting on Dec 27, 2026 at 15:28:43 BDT  (total: 00:00:01)

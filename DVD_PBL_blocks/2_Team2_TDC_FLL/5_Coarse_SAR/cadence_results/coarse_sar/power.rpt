@@ -1,0 +1,92 @@
+*----------------------------------------------------------------------------------------
+*	Encounter 13.10-p003_1 (32bit) 04/17/2013 15:43 (Linux 2.6)
+*	
+*
+* 	Date & Time:	2026-Dec-27 15:27:25 (2026-Dec-27 09:27:25 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: coarse_sar
+*
+*	Liberty Libraries used: 
+*	        /home/buet/cadence/EDI/share/FoundationFlows/EXAMPLES/EDI/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib
+*
+*	Power Domain used: 
+*		Rail:        VDD 	Voltage:       1.08 
+*
+*       Power View : v_slow
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: N.A.
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile power.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.02176482 	   72.0290%
+Total Switching Power:       0.00843368 	   27.9106%
+Total Leakage Power:         0.00001823 	    0.0603%
+Total Power:                 0.03021673 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                       0.01629    0.003663   8.351e-06     0.01996       66.05 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                    0.00404    0.003469   9.073e-06    0.007519       24.88 
+Clock (Combinational)           0.001438    0.001302   8.113e-07    0.002741       9.071 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                            0.02176    0.008434   1.823e-05     0.03022         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                      1.08    0.02176    0.008434   1.823e-05     0.03022         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+ref                             0.001438    0.001302   8.113e-07    0.002741       9.071 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)    0.001438    0.001302   8.113e-07    0.002741       9.071 
+-----------------------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+* 		Highest Average Power:               band_reg[3] (SDFFRHQX1): 	  0.001222 
+* 		Highest Leakage Power:              trial_reg[4] (SDFFRHQX1): 	 3.722e-07 
+* 		Total Cap: 	6.84609e-13 F
+* 		Total instances in design:   159
+* 		Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+* 		Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

@@ -1,6 +1,6 @@
 # 3_SRO_TDC
 
-**DONE.** 12.5 ps on the F_DIV window, 10-bit code.
+**DONE.** 12.5 ps on the F_DIV window, 10-bit code. Read-out (150 MHz met) and calibration built in Cadence.
 
 ## Results
 ```
@@ -35,4 +35,13 @@ TT trim currents: I_L=23.3 uA, dI=33.6 uA (f range 269..2056 MHz)
 {'tout_ps': 416.667, 'codes': [534, 535, 535, 534, 534], 'mean': 534.4}
 {'tout_ps': 425.0, 'codes': [545, 546, 544, 546, 546], 'mean': 545.4}
 {'tout_ps': 434.0, 'codes': [557, 556, 558, 556, 557], 'mean': 556.8}
+
+rtl blocks:
+RESULT tdc_readout checks=3002 errors=0
+RESULT handover handovers=7 relocks=6 worst_latency_ref_cycles=3 invariant_errors=0
+RESULT watchdog track=0 state=2 (track must be 0)
+net blocks:
+RESULT tdc_readout checks=3002 errors=0
+RESULT handover handovers=7 relocks=6 worst_latency_ref_cycles=3 invariant_errors=0
+RESULT watchdog track=0 state=2 (track must be 0)
 ```

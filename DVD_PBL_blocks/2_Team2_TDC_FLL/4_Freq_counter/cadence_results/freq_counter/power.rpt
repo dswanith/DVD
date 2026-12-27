@@ -1,0 +1,93 @@
+*----------------------------------------------------------------------------------------
+*	Encounter 13.10-p003_1 (32bit) 04/17/2013 15:43 (Linux 2.6)
+*	
+*
+* 	Date & Time:	2026-Dec-27 15:24:40 (2026-Dec-27 09:24:40 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: freq_counter
+*
+*	Liberty Libraries used: 
+*	        /home/buet/cadence/EDI/share/FoundationFlows/EXAMPLES/EDI/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib
+*
+*	Power Domain used: 
+*		Rail:        VDD 	Voltage:       1.08 
+*
+*       Power View : v_slow
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: N.A.
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile power.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.10721459 	   82.4845%
+Total Switching Power:       0.02272149 	   17.4806%
+Total Leakage Power:         0.00004538 	    0.0349%
+Total Power:                 0.12998147 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                        0.0879    0.003472   2.906e-05     0.09141       70.32 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                    0.01456     0.01176   1.457e-05     0.02634       20.27 
+Clock (Combinational)           0.004747    0.007485   1.753e-06     0.01223       9.412 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                             0.1072     0.02272   4.538e-05        0.13         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                      1.08     0.1072     0.02272   4.538e-05        0.13         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+ref                             0.002517    0.003443   1.417e-06    0.005961       4.586 
+fdiv                             0.00223    0.004042   3.358e-07    0.006273       4.826 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)    0.004747    0.007485   1.753e-06     0.01223       9.412 
+-----------------------------------------------------------------------------------------
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+* 		Highest Average Power:               fdiv__L1_I0 (CLKBUFX8): 	  0.006273 
+* 		Highest Leakage Power:             first_reg[11] (SDFFRHQX1): 	 3.722e-07 
+* 		Total Cap: 	1.12461e-12 F
+* 		Total instances in design:   256
+* 		Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+* 		Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

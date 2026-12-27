@@ -1,0 +1,6 @@
+create_clock -name fdiv -period 6.667 [get_ports clk]
+set_clock_uncertainty 0.1 [all_clocks]
+set_input_delay  1.333 -clock fdiv [remove_from_collection [all_inputs] [get_ports {clk}]]
+set_output_delay 1.333 -clock fdiv [all_outputs]
+set_input_transition 0.1 [all_inputs]
+set_load 0.02 [all_outputs]

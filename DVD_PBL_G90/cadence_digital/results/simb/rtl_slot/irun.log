@@ -1,0 +1,48 @@
+irun: 10.20-s100: (c) Copyright 1995-2011 Cadence Design Systems, Inc.
+TOOL:	irun	10.20-s100: Started on Dec 27, 2026 at 15:28:41 BDT
+irun
+	-sv
+	-timescale 1ns/1ps
+	-nclibdirname lib
+	-top tb_slot
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tb_slot.v
+	/dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_slot.v
+	-l irun.log
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tb_slot.v
+	module worklib.tb_slot:v
+		errors: 0, warnings: 0
+file: /dev/shm/dvd_pbl_g90/dig/simb/../src/tdc_slot.v
+	module worklib.tdc_slot:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_slot
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.tb_slot:v <0x38494388>
+			streams:  12, words:  4348
+		worklib.tdc_slot:v <0x192c9f8c>
+			streams:   5, words:   888
+	Loading native compiled code:     .................... Done
+	Building instance specific data structures.
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              12      12
+		Scalar wires:            4       -
+		Vectored wires:          1       -
+		Always blocks:           6       6
+		Initial blocks:          8       8
+		Cont. assignments:       1       2
+		Pseudo assignments:      1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_slot:v
+Loading snapshot worklib.tb_slot:v .................... Done
+ncsim> source /home/buet/cadence/installs/INCISIV102/tools/inca/files/ncsimrc
+ncsim> run
+RESULT tdc_slot windows=1000 short_pulses=0 width_ns=6.67 to 6.67
+Simulation complete via $finish(1) at time 53357001 PS + 0
+/dev/shm/dvd_pbl_g90/dig/src/tb_slot.v:16     $finish;
+ncsim> exit
+TOOL:	irun	10.20-s100: Exiting on Dec 27, 2026 at 15:28:43 BDT  (total: 00:00:02)

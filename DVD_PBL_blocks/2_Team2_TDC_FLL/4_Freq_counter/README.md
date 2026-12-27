@@ -1,6 +1,6 @@
 # 4_Freq_counter
 
-**DONE.** W = 16 to 1024 reference cycles; tested together with the coarse SAR. The digital top does not use it yet.
+**DONE.** W = 16 to 1024 reference cycles; tested together with the coarse SAR. The digital top does not use it yet. Built in Cadence.
 
 ## Results
 ```

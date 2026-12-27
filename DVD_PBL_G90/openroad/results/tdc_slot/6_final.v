@@ -24,6 +24,7 @@ module tdc_slot (fdiv,
  wire net5;
  wire net6;
  wire net7;
+ wire win_en;
  wire net1;
  wire fdiv_regs;
  wire clknet_0_fdiv;
@@ -32,13 +33,13 @@ module tdc_slot (fdiv,
  wire clknet_1_0__leaf_fdiv_regs;
  wire clknet_1_1__leaf_fdiv_regs;
 
- sky130_fd_sc_hd__inv_1 _5_ (.A(net4),
-    .Y(_0_));
- sky130_fd_sc_hd__inv_1 _6_ (.A(net5),
-    .Y(_1_));
- sky130_fd_sc_hd__and2_1 _7_ (.A(clknet_1_0__leaf_fdiv),
-    .B(net3),
+ sky130_fd_sc_hd__and2_1 _5_ (.A(clknet_1_0__leaf_fdiv),
+    .B(win_en),
     .X(net2));
+ sky130_fd_sc_hd__inv_1 _6_ (.A(net4),
+    .Y(_0_));
+ sky130_fd_sc_hd__inv_1 _7_ (.A(net5),
+    .Y(_1_));
  sky130_fd_sc_hd__ha_1 _8_ (.A(_0_),
     .B(_1_),
     .COUT(net7),
@@ -55,12 +56,16 @@ module tdc_slot (fdiv,
     .Q(net4),
     .RESET_B(net1),
     .CLK(clknet_1_0__leaf_fdiv_regs));
- sky130_fd_sc_hd__dfrtp_2 \slot[1]$_DFF_PN0_  (.D(_2_),
+ sky130_fd_sc_hd__dfrtp_1 \slot[1]$_DFF_PN0_  (.D(_2_),
     .Q(net5),
     .RESET_B(net1),
     .CLK(clknet_1_0__leaf_fdiv_regs));
  sky130_fd_sc_hd__dfrtn_1 \strobe$_DFF_NN0_  (.D(net3),
     .Q(net6),
+    .RESET_B(net1),
+    .CLK_N(clknet_1_1__leaf_fdiv_regs));
+ sky130_fd_sc_hd__dfrtn_1 \win_en$_DFF_NN0_  (.D(_3_),
+    .Q(win_en),
     .RESET_B(net1),
     .CLK_N(clknet_1_1__leaf_fdiv_regs));
  sky130_fd_sc_hd__tapvpwrvgnd_1 TAP_TAPCELL_ROW_0_0 ();
@@ -210,7 +215,7 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__tapvpwrvgnd_1 TAP_TAPCELL_ROW_39_144 ();
  sky130_fd_sc_hd__tapvpwrvgnd_1 TAP_TAPCELL_ROW_39_145 ();
  sky130_fd_sc_hd__tapvpwrvgnd_1 TAP_TAPCELL_ROW_39_146 ();
- sky130_fd_sc_hd__dlymetal6s2s_1 input1 (.A(rst_n),
+ sky130_fd_sc_hd__buf_2 input1 (.A(rst_n),
     .X(net1));
  sky130_fd_sc_hd__buf_1 output2 (.A(net2),
     .X(in_win));
@@ -536,11 +541,13 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_1 FILLER_8_89 ();
  sky130_fd_sc_hd__fill_8 FILLER_8_91 ();
  sky130_fd_sc_hd__fill_8 FILLER_8_99 ();
- sky130_fd_sc_hd__fill_2 FILLER_8_107 ();
- sky130_fd_sc_hd__fill_1 FILLER_8_109 ();
- sky130_fd_sc_hd__fill_8 FILLER_8_130 ();
- sky130_fd_sc_hd__fill_8 FILLER_8_138 ();
- sky130_fd_sc_hd__fill_4 FILLER_8_146 ();
+ sky130_fd_sc_hd__fill_8 FILLER_8_107 ();
+ sky130_fd_sc_hd__fill_8 FILLER_8_115 ();
+ sky130_fd_sc_hd__fill_8 FILLER_8_123 ();
+ sky130_fd_sc_hd__fill_8 FILLER_8_131 ();
+ sky130_fd_sc_hd__fill_8 FILLER_8_139 ();
+ sky130_fd_sc_hd__fill_2 FILLER_8_147 ();
+ sky130_fd_sc_hd__fill_1 FILLER_8_149 ();
  sky130_fd_sc_hd__fill_8 FILLER_8_151 ();
  sky130_fd_sc_hd__fill_8 FILLER_8_159 ();
  sky130_fd_sc_hd__fill_8 FILLER_8_167 ();
@@ -563,14 +570,12 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_8 FILLER_9_48 ();
  sky130_fd_sc_hd__fill_4 FILLER_9_56 ();
  sky130_fd_sc_hd__fill_8 FILLER_9_61 ();
- sky130_fd_sc_hd__fill_8 FILLER_9_69 ();
- sky130_fd_sc_hd__fill_8 FILLER_9_77 ();
- sky130_fd_sc_hd__fill_8 FILLER_9_85 ();
- sky130_fd_sc_hd__fill_8 FILLER_9_93 ();
- sky130_fd_sc_hd__fill_8 FILLER_9_101 ();
- sky130_fd_sc_hd__fill_8 FILLER_9_109 ();
- sky130_fd_sc_hd__fill_2 FILLER_9_117 ();
- sky130_fd_sc_hd__fill_1 FILLER_9_119 ();
+ sky130_fd_sc_hd__fill_4 FILLER_9_69 ();
+ sky130_fd_sc_hd__fill_1 FILLER_9_73 ();
+ sky130_fd_sc_hd__fill_8 FILLER_9_94 ();
+ sky130_fd_sc_hd__fill_8 FILLER_9_102 ();
+ sky130_fd_sc_hd__fill_8 FILLER_9_110 ();
+ sky130_fd_sc_hd__fill_2 FILLER_9_118 ();
  sky130_fd_sc_hd__fill_8 FILLER_9_121 ();
  sky130_fd_sc_hd__fill_8 FILLER_9_129 ();
  sky130_fd_sc_hd__fill_8 FILLER_9_137 ();
@@ -831,6 +836,9 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_2 FILLER_16_207 ();
  sky130_fd_sc_hd__fill_1 FILLER_16_209 ();
  sky130_fd_sc_hd__fill_8 FILLER_16_211 ();
+ sky130_fd_sc_hd__fill_8 FILLER_16_219 ();
+ sky130_fd_sc_hd__fill_8 FILLER_16_227 ();
+ sky130_fd_sc_hd__fill_4 FILLER_16_235 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_0 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_8 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_16 ();
@@ -839,14 +847,10 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_8 FILLER_17_40 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_48 ();
  sky130_fd_sc_hd__fill_4 FILLER_17_56 ();
- sky130_fd_sc_hd__fill_8 FILLER_17_61 ();
- sky130_fd_sc_hd__fill_8 FILLER_17_69 ();
- sky130_fd_sc_hd__fill_8 FILLER_17_77 ();
- sky130_fd_sc_hd__fill_8 FILLER_17_85 ();
- sky130_fd_sc_hd__fill_8 FILLER_17_93 ();
- sky130_fd_sc_hd__fill_8 FILLER_17_101 ();
- sky130_fd_sc_hd__fill_8 FILLER_17_109 ();
- sky130_fd_sc_hd__fill_2 FILLER_17_117 ();
+ sky130_fd_sc_hd__fill_4 FILLER_17_61 ();
+ sky130_fd_sc_hd__fill_2 FILLER_17_65 ();
+ sky130_fd_sc_hd__fill_8 FILLER_17_107 ();
+ sky130_fd_sc_hd__fill_4 FILLER_17_115 ();
  sky130_fd_sc_hd__fill_1 FILLER_17_119 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_121 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_129 ();
@@ -861,75 +865,72 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_8 FILLER_17_189 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_197 ();
  sky130_fd_sc_hd__fill_8 FILLER_17_205 ();
- sky130_fd_sc_hd__fill_4 FILLER_17_213 ();
- sky130_fd_sc_hd__fill_1 FILLER_17_217 ();
- sky130_fd_sc_hd__fill_1 FILLER_17_238 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_0 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_8 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_16 ();
- sky130_fd_sc_hd__fill_4 FILLER_18_24 ();
- sky130_fd_sc_hd__fill_2 FILLER_18_28 ();
+ sky130_fd_sc_hd__fill_8 FILLER_17_213 ();
+ sky130_fd_sc_hd__fill_8 FILLER_17_221 ();
+ sky130_fd_sc_hd__fill_8 FILLER_17_229 ();
+ sky130_fd_sc_hd__fill_2 FILLER_17_237 ();
+ sky130_fd_sc_hd__fill_4 FILLER_18_0 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_7 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_15 ();
+ sky130_fd_sc_hd__fill_4 FILLER_18_23 ();
+ sky130_fd_sc_hd__fill_2 FILLER_18_27 ();
+ sky130_fd_sc_hd__fill_1 FILLER_18_29 ();
  sky130_fd_sc_hd__fill_8 FILLER_18_31 ();
  sky130_fd_sc_hd__fill_8 FILLER_18_39 ();
  sky130_fd_sc_hd__fill_8 FILLER_18_47 ();
  sky130_fd_sc_hd__fill_8 FILLER_18_55 ();
  sky130_fd_sc_hd__fill_8 FILLER_18_63 ();
  sky130_fd_sc_hd__fill_8 FILLER_18_71 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_79 ();
- sky130_fd_sc_hd__fill_2 FILLER_18_87 ();
  sky130_fd_sc_hd__fill_1 FILLER_18_89 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_91 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_99 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_107 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_115 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_123 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_131 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_139 ();
- sky130_fd_sc_hd__fill_2 FILLER_18_147 ();
- sky130_fd_sc_hd__fill_1 FILLER_18_149 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_151 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_159 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_167 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_175 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_183 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_191 ();
- sky130_fd_sc_hd__fill_8 FILLER_18_199 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_97 ();
+ sky130_fd_sc_hd__fill_1 FILLER_18_105 ();
+ sky130_fd_sc_hd__fill_4 FILLER_18_146 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_171 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_179 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_187 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_195 ();
+ sky130_fd_sc_hd__fill_4 FILLER_18_203 ();
  sky130_fd_sc_hd__fill_2 FILLER_18_207 ();
  sky130_fd_sc_hd__fill_1 FILLER_18_209 ();
- sky130_fd_sc_hd__fill_2 FILLER_18_231 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_3 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_11 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_19 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_27 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_35 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_43 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_51 ();
- sky130_fd_sc_hd__fill_1 FILLER_19_59 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_211 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_219 ();
+ sky130_fd_sc_hd__fill_8 FILLER_18_227 ();
+ sky130_fd_sc_hd__fill_4 FILLER_18_235 ();
+ sky130_fd_sc_hd__fill_2 FILLER_19_0 ();
+ sky130_fd_sc_hd__fill_1 FILLER_19_2 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_6 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_14 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_22 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_30 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_38 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_46 ();
+ sky130_fd_sc_hd__fill_4 FILLER_19_54 ();
+ sky130_fd_sc_hd__fill_2 FILLER_19_58 ();
  sky130_fd_sc_hd__fill_8 FILLER_19_61 ();
  sky130_fd_sc_hd__fill_8 FILLER_19_69 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_77 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_85 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_93 ();
+ sky130_fd_sc_hd__fill_1 FILLER_19_77 ();
  sky130_fd_sc_hd__fill_8 FILLER_19_101 ();
  sky130_fd_sc_hd__fill_8 FILLER_19_109 ();
  sky130_fd_sc_hd__fill_2 FILLER_19_117 ();
  sky130_fd_sc_hd__fill_1 FILLER_19_119 ();
  sky130_fd_sc_hd__fill_8 FILLER_19_121 ();
  sky130_fd_sc_hd__fill_8 FILLER_19_129 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_137 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_145 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_153 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_161 ();
- sky130_fd_sc_hd__fill_8 FILLER_19_169 ();
- sky130_fd_sc_hd__fill_2 FILLER_19_177 ();
- sky130_fd_sc_hd__fill_1 FILLER_19_179 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_162 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_170 ();
+ sky130_fd_sc_hd__fill_2 FILLER_19_178 ();
  sky130_fd_sc_hd__fill_8 FILLER_19_181 ();
- sky130_fd_sc_hd__fill_4 FILLER_19_189 ();
- sky130_fd_sc_hd__fill_1 FILLER_19_193 ();
- sky130_fd_sc_hd__fill_2 FILLER_19_237 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_3 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_11 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_19 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_189 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_197 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_205 ();
+ sky130_fd_sc_hd__fill_4 FILLER_19_213 ();
+ sky130_fd_sc_hd__fill_2 FILLER_19_217 ();
+ sky130_fd_sc_hd__fill_1 FILLER_19_219 ();
+ sky130_fd_sc_hd__fill_8 FILLER_19_227 ();
+ sky130_fd_sc_hd__fill_4 FILLER_19_235 ();
+ sky130_fd_sc_hd__fill_4 FILLER_20_0 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_7 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_15 ();
+ sky130_fd_sc_hd__fill_4 FILLER_20_23 ();
  sky130_fd_sc_hd__fill_2 FILLER_20_27 ();
  sky130_fd_sc_hd__fill_1 FILLER_20_29 ();
  sky130_fd_sc_hd__fill_8 FILLER_20_31 ();
@@ -941,21 +942,22 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_8 FILLER_20_79 ();
  sky130_fd_sc_hd__fill_2 FILLER_20_87 ();
  sky130_fd_sc_hd__fill_1 FILLER_20_89 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_91 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_99 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_107 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_115 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_123 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_131 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_139 ();
- sky130_fd_sc_hd__fill_2 FILLER_20_147 ();
- sky130_fd_sc_hd__fill_1 FILLER_20_149 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_151 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_159 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_167 ();
- sky130_fd_sc_hd__fill_8 FILLER_20_175 ();
- sky130_fd_sc_hd__fill_4 FILLER_20_183 ();
- sky130_fd_sc_hd__fill_2 FILLER_20_187 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_101 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_109 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_117 ();
+ sky130_fd_sc_hd__fill_1 FILLER_20_125 ();
+ sky130_fd_sc_hd__fill_4 FILLER_20_146 ();
+ sky130_fd_sc_hd__fill_1 FILLER_20_151 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_172 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_180 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_188 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_196 ();
+ sky130_fd_sc_hd__fill_4 FILLER_20_204 ();
+ sky130_fd_sc_hd__fill_2 FILLER_20_208 ();
+ sky130_fd_sc_hd__fill_2 FILLER_20_211 ();
+ sky130_fd_sc_hd__fill_4 FILLER_20_216 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_223 ();
+ sky130_fd_sc_hd__fill_8 FILLER_20_231 ();
  sky130_fd_sc_hd__fill_8 FILLER_21_0 ();
  sky130_fd_sc_hd__fill_8 FILLER_21_8 ();
  sky130_fd_sc_hd__fill_8 FILLER_21_16 ();
@@ -976,13 +978,18 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_8 FILLER_21_121 ();
  sky130_fd_sc_hd__fill_8 FILLER_21_129 ();
  sky130_fd_sc_hd__fill_8 FILLER_21_137 ();
- sky130_fd_sc_hd__fill_8 FILLER_21_145 ();
- sky130_fd_sc_hd__fill_8 FILLER_21_153 ();
- sky130_fd_sc_hd__fill_8 FILLER_21_161 ();
- sky130_fd_sc_hd__fill_8 FILLER_21_169 ();
- sky130_fd_sc_hd__fill_2 FILLER_21_177 ();
- sky130_fd_sc_hd__fill_1 FILLER_21_179 ();
- sky130_fd_sc_hd__fill_2 FILLER_21_214 ();
+ sky130_fd_sc_hd__fill_4 FILLER_21_145 ();
+ sky130_fd_sc_hd__fill_2 FILLER_21_149 ();
+ sky130_fd_sc_hd__fill_1 FILLER_21_151 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_172 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_181 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_189 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_197 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_205 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_213 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_221 ();
+ sky130_fd_sc_hd__fill_8 FILLER_21_229 ();
+ sky130_fd_sc_hd__fill_2 FILLER_21_237 ();
  sky130_fd_sc_hd__fill_8 FILLER_22_0 ();
  sky130_fd_sc_hd__fill_8 FILLER_22_8 ();
  sky130_fd_sc_hd__fill_8 FILLER_22_16 ();
@@ -1011,12 +1018,14 @@ module tdc_slot (fdiv,
  sky130_fd_sc_hd__fill_8 FILLER_22_167 ();
  sky130_fd_sc_hd__fill_8 FILLER_22_175 ();
  sky130_fd_sc_hd__fill_8 FILLER_22_183 ();
- sky130_fd_sc_hd__fill_4 FILLER_22_191 ();
- sky130_fd_sc_hd__fill_2 FILLER_22_195 ();
- sky130_fd_sc_hd__fill_1 FILLER_22_197 ();
- sky130_fd_sc_hd__fill_8 FILLER_22_201 ();
+ sky130_fd_sc_hd__fill_8 FILLER_22_191 ();
+ sky130_fd_sc_hd__fill_8 FILLER_22_199 ();
+ sky130_fd_sc_hd__fill_2 FILLER_22_207 ();
  sky130_fd_sc_hd__fill_1 FILLER_22_209 ();
  sky130_fd_sc_hd__fill_8 FILLER_22_211 ();
+ sky130_fd_sc_hd__fill_8 FILLER_22_219 ();
+ sky130_fd_sc_hd__fill_8 FILLER_22_227 ();
+ sky130_fd_sc_hd__fill_4 FILLER_22_235 ();
  sky130_fd_sc_hd__fill_8 FILLER_23_0 ();
  sky130_fd_sc_hd__fill_8 FILLER_23_8 ();
  sky130_fd_sc_hd__fill_8 FILLER_23_16 ();

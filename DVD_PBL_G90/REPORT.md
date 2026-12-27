@@ -1,9 +1,10 @@
 # DVD_PBL: TDC-assisted FLL and SSPLL handover controller
 
-Analog blocks: GPDK090, Cadence Spectre and Virtuoso on the VM. Digital blocks: Verilog, simulated in Cadence
-Incisive, synthesised and placed-and-routed with OpenROAD in **sky130 (130 nm)**. Date: 9 Dec 2026.
+Analog blocks: GPDK090, Cadence Spectre and Virtuoso on the VM. Digital blocks: Verilog, simulated in
+Cadence Incisive, synthesised with RTL Compiler and placed and routed with Encounter (Cadence gsclib045 cells). The assembled
+digital top is built with OpenROAD in sky130. Date: 27 Dec 2026.
 
-Every number below comes from a run. The files are in `results/`, `logs/` and `openroad/results/`.
+Every number below comes from a run. The files are in `results/`, `logs/`, `cadence_digital/results/` and `openroad/results/`.
 
 ## 1. What is complete and what is not
 
@@ -13,7 +14,7 @@ Every number below comes from a run. The files are in `results/`, `logs/` and `o
 | 2 TDC (SRO ring, flip-flop, readout, calibration) | Designed and simulated; ring bias currents are ideal sources |
 | 3 FLL (divider, current DAC, loop filter, controllers) | Designed and simulated |
 | 4 Handover (FSM) | Verilog done and simulated |
-| Sub-sampling loop (Team 3) | A working version of my own (section 6). It is **not Team 3's design** |
+| Sub-sampling loop (Team 3) | Our own working version (section 6). It is **not Team 3's design** |
 | Whole system | Verilog with behavioural analog; plus a transistor-level closed loop with behavioural digital (section 6) |
 | GDS, gate-level simulation | Done (section 7) |
 | Monte Carlo | Device mismatch, typical corner (section 8) |
@@ -67,30 +68,32 @@ The slow-corner currents need more than the planned +/-40 % trim on dI (+46 %). 
 
 At the slow corner VCTRL settles at 0.14-0.23 V, below the 0.35-0.85 V window the plan asks for.
 
-### Synthesis and place-and-route (sky130hd)
-All meet timing (75 MHz F_DIV, 40 MHz reference) with 0 routing violations.
+### Synthesis and place-and-route
+Every digital block was built in Cadence. Setup is checked at the slow corner and hold at the fast corner, with extracted wiring.
 
-| Design | Cell area (um2) | Worst slack (ns) |
-|---|---|---|
-| dig_top (all digital logic, with controller revision 3) | 19690 | 5.76 |
-| idac_ctrl (revision 3) | 5595 | 2.58 |
-| tdc_readout | 3013 | 0.95 |
-| fll_ctrl | 2534 | 7.66 |
-| tdc_cal | 7378 | 10.56 |
-| handover_fsm | 2979 | 17.53 |
-| freq_counter | 3822 | 10.50 |
-| coarse_sar | 2316 | 16.11 |
-| tdc_slot | 139 | 3.16 |
+| Block | Clock | Setup slack (ns) | Hold slack (ns) | Cell area (um2) | Chip area (um2) | Power (mW) |
+|---|---|---|---|---|---|---|
+| idac_ctrl | 150 MHz | 0.088 | 0.020 | 1,404 | 3,675 | 0.259 |
+| tdc_readout | 150 MHz | 0.126 | 0.024 | 751 | 2,948 | 0.229 |
+| fll_ctrl | 150 MHz | 3.352 | 0.020 | 636 | 1,835 | 0.100 |
+| tdc_slot | 150 MHz | 1.113 | 0.028 | 66 | 786 | 0.014 |
+| freq_counter | 150 and 40 MHz | 4.477 | 0.020 | 1,140 | 2,837 | 0.130 |
+| tdc_cal | 40 MHz | 15.639 | 0.020 | 1,782 | 4,199 | 0.100 |
+| handover_fsm | 40 MHz | 17.541 | 0.020 | 956 | 2,561 | 0.039 |
+| coarse_sar | 40 MHz | 17.277 | 0.025 | 446 | 1,470 | 0.030 |
 
-At the plan's 150 MHz limit, `idac_ctrl` missed by 1.42 ns and `tdc_readout` by 3.02 ns (`openroad/results_150MHz`).
-The readout is given only about 3 ns after its sample pulse in the plan; this library does not meet that.
+All have 0 geometry, connectivity and antenna violations. Power is an estimate at the slow corner with default activity.
+
+The assembled top, `dig_top`, is built with OpenROAD in sky130: 19,685 um2 of cells, worst slack 5.42 ns at 75 MHz, 0 routing
+violations. Earlier sky130 runs of the single blocks are kept in `openroad/results`; there `idac_ctrl` missed 150 MHz by 1.42 ns
+and `tdc_readout` by 3.02 ns.
 
 ## 3. Decisions: what was chosen, why, and how
 
 | Decision | How it was decided | Why |
 |---|---|---|
-| 2.4 GHz, not mm-wave | Simulated the fastest possible rings | 9.6 GHz typical is far below 21.8 GHz; matches your plan's option A |
-| 4-stage pseudo-differential ring | Your plan, file 01 | Even stage count gives quadrature taps |
+| 2.4 GHz, not mm-wave | Simulated the fastest possible rings | 9.6 GHz typical is far below 21.8 GHz; matches the plan's option A |
+| 4-stage pseudo-differential ring | The plan, file 01 | Even stage count gives quadrature taps |
 | Latch ratio 0.25 (plan 0.35) | Compared simulations | Less load, so more speed; ring still started in every run |
 | Tap buffers halved | Compared simulations | Together with the latch change, about +26 % frequency |
 | Fine-gain resistor 30 k (plan 60 k) | 60 k gave 63 MHz/V, 18 k gave 255, 30 k gave about 165 | Target is 150 MHz/V |
@@ -99,11 +102,11 @@ The readout is given only about 3 ns after its sample pulse in the plan; this li
 | IDAC cascode resistor 15 k (plan 13 k) | Swept 9, 11, 13, 15, 17 k at the slow corner | Least drift with the step still close to 60 uA |
 | IDAC topology | Runbook, unchanged | Already specified; only resized |
 | TDC ring currents 23.3 / 33.6 uA | Measured f against current, then interpolated to 634.5 and 1269 MHz | Gives code 533 at 2.4 GHz |
-| Gain x0.5 in the system | Your plan's finding, confirmed: every closed-loop case locked in 8-10 updates at x0.5, up to 51 at x1.0 | Less overshoot at the dead zone |
+| Gain x0.5 in the system | The plan's finding, confirmed: every closed-loop case locked in 8-10 updates at x0.5, up to 51 at x1.0 | Less overshoot at the dead zone |
 | LOCK_M = 4 | Plan recommendation | Faster lock |
 | Clock from F_DIV with an update pulse | Plan decision D3 | Needed for the fast handover |
-| 75 MHz timing constraint | Normal F_DIV | 150 MHz failed in this library; reported above |
-| sky130 for place-and-route | OpenROAD has no 90 nm platform and the VM has no 90 nm standard cells | Same as your OpenROAD guide |
+| 150 MHz target for the F_DIV blocks, 75 MHz for the top | The plan's limit; F_DIV itself runs at 75 MHz | All blocks meet 150 MHz in Cadence |
+| 45 nm cells for the blocks, sky130 for the top | The Cadence machine has no 90 nm standard cells, and OpenROAD has no 90 nm platform | Closest ready library in each tool |
 | Schematics drawn by script | Placement chosen by hand per cell, wires routed by program | Checked by netlisting back: all 15 cells match |
 
 ## 4. What is ideal or assumed
@@ -111,7 +114,7 @@ The readout is given only about 3 ns after its sample pulse in the plan; this li
 - Resistors and capacitors are `analogLib` ideal parts.
 - Calibration and coarse search were verified on models only. In section 6 the TDC, FLL arithmetic and pulse
   timing are a Verilog-A model, and the coarse band is set by hand.
-- `idac_ctrl` and `idac_err_dec` come from your runbook. The other Verilog was written for this project from your plans.
+- `idac_ctrl` and `idac_err_dec` come from the project runbook. The other Verilog was written for this project from the plans.
   Read it before presenting it.
 
 ## 5. Where things are
@@ -151,7 +154,7 @@ The schematic view `sspd` in the library is still the first placeholder; the wor
   so `openroad/def2gds.py` merges the routed DEF with the sky130 cell library. Not DRC-checked.
 - **Gate-level simulation** (`openroad/gls.sh`, post-route netlists, functional with unit delay; timing is covered by
   static analysis): all block tests give the same results as the Verilog, and the system test matches at all corners.
-- **It found a real bug.** To make OpenROAD read the files, my script removed the word `signed`, which made the
+- **It found a real bug.** To make OpenROAD read the files, our script removed the word `signed`, which made the
   "frequency error too large" comparison in `dig_top.v` always true, so the chip would keep leaving lock. The line now
   tests the sign bit; place-and-route, GDS and simulations were redone.
 
@@ -240,7 +243,7 @@ Plotted by `scripts/figures.py` from the saved simulation results.
 
 ![Complete DAC layout, part](screenshots/lay_idac_top_zoom.png)
 
-## 13. Place-and-route pictures (OpenROAD, dig_top)
+## 13. Assembled digital top (OpenROAD, dig_top)
 ![Placement](openroad/results/dig_top/final_placement.webp.png)
 
 ![Routing](openroad/results/dig_top/final_routing.webp.png)
@@ -298,16 +301,42 @@ All schematics were redrawn as transistor-level sheets (library `DVD_PBL_FINAL`,
 
 All three corners lock. This needed one change outside our blocks: the phase detector bias went from 12 to 30 uA. With 12 uA the slow corner did not lock within 5 us, because the first DAC's 2 uA leakage had been pulling the control voltage towards lock by accident. The first DAC and 12 uA are the values in the older closed-loop table.
 
-## 16. Controller built in Cadence (27 December 2026)
-`idac_ctrl` revision 3 was synthesised with RTL Compiler and placed and routed with Encounter, using Cadence's 45 nm cell library gsclib045. This replaces the OpenROAD version of this block. The other digital blocks are still OpenROAD with sky130.
+## 16. Digital blocks built in Cadence (27 December 2026)
+Flow for each block: RTL Compiler, then Encounter, then the same tests on the routed netlist in Incisive. Scripts are in `cadence_digital/`, one command per block: `run_block.sh <block>`. The numbers are in section 2.
 
-| Item | Cadence, gsclib045 | OpenROAD, sky130 |
+### Tests on the routed netlists
+| Test | Verilog | Routed netlists |
 |---|---|---|
-| 150 MHz, slow corner / typical | met, +0.088 ns (slow corner) | missed by 1.42 ns (typical) |
-| 75 MHz | met, +5.076 ns (separate version) | met, +2.58 ns |
-| Cell area | 1,404 um2 | 5,595 um2 |
-| Layout violations | 0 | 0 |
+| idac_ctrl, 200,000 random cycles in 2 clocking styles | 0 failures | 0 failures |
+| tdc_readout, 3,002 samples | 0 errors | 0 errors |
+| handover_fsm, 7 handovers, 6 relocks | 0 errors | 0 errors |
+| freq_counter with coarse_sar, 3 corners | bands 6, 25, 2 | bands 6, 25, 2 |
+| tdc_slot, 1,000 windows | 0 short pulses | 0 short pulses |
+| Whole system, 3 corners, all routed blocks in the top | 11 of 12 cases lock | same 11 of 12 cases |
 
-![Controller in Encounter](screenshots/lay_idac_ctrl_encounter.png)
+The case that does not lock is the -150 MHz disturbance at the slow corner, which is outside the oscillator's range (section 2). Lock times differ by up to 0.25 us between the two columns because signals cross between unrelated clocks. The system test uses the models of the analog part.
 
-The routed netlist gives the same results as the Verilog in every test in Incisive. The cell library has no transistor layouts, so there is no complete GDS, and it is 45 nm while the analog blocks are 90 nm. Section 9 says the Cadence machine has no 90 nm cells; that is still true.
+### A fault found on the way
+Encounter reported a clock-gating violation in `tdc_slot`. The window sent to the TDC was `fdiv & slot3`, and `slot3` falls just after the clock rises, so every window was followed by a false pulse of about 0.1 ns. OpenROAD's report had not shown it. The window enable is now taken on the falling clock edge. A test with 0.1 ns flip-flop delay gives 1,000 short pulses for the old code and none for the new one. `dig_top` was rebuilt with the corrected block and its tests repeated.
+
+### Limits
+- The cells are 45 nm, the analog blocks are 90 nm and the assembled top is 130 nm, so these layouts cannot be joined on one chip as they are.
+- The 45 nm library has timing and outlines but no transistor layouts, so there is no complete GDS and no Assura check of these blocks.
+
+### Layouts
+
+![idac_ctrl, IDAC controller](screenshots/lay_idac_ctrl_encounter.png)
+
+![tdc_readout, TDC back end](screenshots/lay_tdc_readout_encounter.png)
+
+![tdc_cal, TDC calibration](screenshots/lay_tdc_cal_encounter.png)
+
+![tdc_slot, slot counter](screenshots/lay_tdc_slot_encounter.png)
+
+![fll_ctrl, FLL sequencer](screenshots/lay_fll_ctrl_encounter.png)
+
+![handover_fsm, handover controller](screenshots/lay_handover_fsm_encounter.png)
+
+![freq_counter, frequency counter](screenshots/lay_freq_counter_encounter.png)
+
+![coarse_sar, coarse band search](screenshots/lay_coarse_sar_encounter.png)

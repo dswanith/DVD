@@ -1,0 +1,88 @@
+== net_blocks
+RESULT tdc_readout checks=3002 errors=0
+RESULT handover handovers=7 relocks=6 worst_latency_ref_cycles=3 invariant_errors=0
+RESULT watchdog track=0 state=2 (track must be 0)
+== net_coarse
+RESULT   window W=16 band_tried=16 count=39
+RESULT   window W=32 band_tried=8 count=63
+RESULT   window W=64 band_tried=4 count=112
+RESULT   window W=128 band_tried=6 count=238
+RESULT   window W=256 band_tried=7 count=492
+RESULT   window W=1024 band_tried=6 count=1904
+RESULT corner=0 band=6 f_MHz=2378.8 error_MHz=-21.2 best_possible_MHz=21.2 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=28
+RESULT   window W=32 band_tried=24 count=59
+RESULT   window W=64 band_tried=28 count=122
+RESULT   window W=128 band_tried=26 count=241
+RESULT   window W=256 band_tried=25 count=479
+RESULT   window W=1024 band_tried=25 count=1917
+RESULT corner=1 band=25 f_MHz=2396.6 error_MHz=-3.4 best_possible_MHz=3.4 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=46
+RESULT   window W=32 band_tried=8 count=76
+RESULT   window W=64 band_tried=4 count=130
+RESULT   window W=128 band_tried=2 count=237
+RESULT   window W=256 band_tried=3 count=496
+RESULT   window W=1024 band_tried=2 count=1898
+RESULT corner=2 band=2 f_MHz=2371.8 error_MHz=-28.2 best_possible_MHz=28.2 ok=1 time_us=40.8
+RESULT coarse_sar corners=3 fails=0
+== net_slot
+RESULT tdc_slot windows=1000 short_pulses=0 width_ns=6.67 to 6.67
+== net_system_FF
+RESULT power_up: track=1 error=0 time_us=26.09 band=2 vctrl=0.712 f_MHz=2400.0 fcw=529 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.45 band=2 vctrl=0.830 f_MHz=2400.0 fcw=529 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.45 band=2 vctrl=0.652 f_MHz=2400.0 fcw=529 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=7.58 band=3 vctrl=0.825 f_MHz=2400.0 fcw=529 handovers=4 relocks=3
+== net_system_SS
+RESULT power_up: track=1 error=0 time_us=26.36 band=26 vctrl=0.168 f_MHz=2400.0 fcw=523 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=3.37 band=28 vctrl=0.226 f_MHz=2400.0 fcw=523 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=3.58 band=25 vctrl=0.139 f_MHz=2400.0 fcw=523 handovers=3 relocks=2
+RESULT kick_-150MHz: track=0 error=1 time_us=54.08 band=31 vctrl=1.200 f_MHz=2362.3 fcw=523 handovers=3 relocks=3
+== net_system_TT
+RESULT power_up: track=1 error=0 time_us=26.11 band=6 vctrl=0.726 f_MHz=2400.0 fcw=533 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.30 band=6 vctrl=0.904 f_MHz=2400.0 fcw=533 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.35 band=6 vctrl=0.637 f_MHz=2400.0 fcw=533 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=3.33 band=8 vctrl=0.596 f_MHz=2400.0 fcw=533 handovers=4 relocks=3
+== rtl_blocks
+RESULT tdc_readout checks=3002 errors=0
+RESULT handover handovers=7 relocks=6 worst_latency_ref_cycles=3 invariant_errors=0
+RESULT watchdog track=0 state=2 (track must be 0)
+== rtl_coarse
+RESULT   window W=16 band_tried=16 count=39
+RESULT   window W=32 band_tried=8 count=63
+RESULT   window W=64 band_tried=4 count=112
+RESULT   window W=128 band_tried=6 count=238
+RESULT   window W=256 band_tried=7 count=492
+RESULT   window W=1024 band_tried=6 count=1903
+RESULT corner=0 band=6 f_MHz=2378.8 error_MHz=-21.2 best_possible_MHz=21.2 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=28
+RESULT   window W=32 band_tried=24 count=59
+RESULT   window W=64 band_tried=28 count=122
+RESULT   window W=128 band_tried=26 count=241
+RESULT   window W=256 band_tried=25 count=479
+RESULT   window W=1024 band_tried=25 count=1917
+RESULT corner=1 band=25 f_MHz=2396.6 error_MHz=-3.4 best_possible_MHz=3.4 ok=1 time_us=40.8
+RESULT   window W=16 band_tried=16 count=46
+RESULT   window W=32 band_tried=8 count=76
+RESULT   window W=64 band_tried=4 count=130
+RESULT   window W=128 band_tried=2 count=237
+RESULT   window W=256 band_tried=3 count=496
+RESULT   window W=1024 band_tried=2 count=1898
+RESULT corner=2 band=2 f_MHz=2371.8 error_MHz=-28.2 best_possible_MHz=28.2 ok=1 time_us=40.8
+RESULT coarse_sar corners=3 fails=0
+== rtl_slot
+RESULT tdc_slot windows=1000 short_pulses=0 width_ns=6.67 to 6.67
+== rtl_system_FF
+RESULT power_up: track=1 error=0 time_us=26.09 band=2 vctrl=0.712 f_MHz=2400.0 fcw=529 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.25 band=2 vctrl=0.830 f_MHz=2400.0 fcw=529 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.40 band=2 vctrl=0.652 f_MHz=2400.0 fcw=529 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=7.83 band=3 vctrl=0.825 f_MHz=2400.0 fcw=529 handovers=4 relocks=3
+== rtl_system_SS
+RESULT power_up: track=1 error=0 time_us=26.36 band=26 vctrl=0.168 f_MHz=2400.0 fcw=523 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=3.33 band=28 vctrl=0.226 f_MHz=2400.0 fcw=523 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=3.52 band=25 vctrl=0.139 f_MHz=2400.0 fcw=523 handovers=3 relocks=2
+RESULT kick_-150MHz: track=0 error=1 time_us=54.00 band=31 vctrl=1.200 f_MHz=2362.3 fcw=523 handovers=3 relocks=3
+== rtl_system_TT
+RESULT power_up: track=1 error=0 time_us=26.11 band=6 vctrl=0.726 f_MHz=2400.0 fcw=533 handovers=1 relocks=0
+RESULT kick_-30MHz: track=1 error=0 time_us=2.30 band=6 vctrl=0.904 f_MHz=2400.0 fcw=533 handovers=2 relocks=1
+RESULT kick_+45MHz: track=1 error=0 time_us=2.30 band=6 vctrl=0.637 f_MHz=2400.0 fcw=533 handovers=3 relocks=2
+RESULT kick_-150MHz: track=1 error=0 time_us=3.27 band=8 vctrl=0.596 f_MHz=2400.0 fcw=533 handovers=4 relocks=3
