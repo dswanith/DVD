@@ -1,6 +1,6 @@
 # 4_Loop_filter
 
-**DONE.** Value as in the diagram. The schematic view still shows R1 = 2 kohm.
+**DONE.** Value as in the diagram.
 
 ## Results
 ```

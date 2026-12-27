@@ -1,0 +1,5 @@
+.GLOBAL gnd!
+.SUBCKT idac_unit_p gp iout vbp vdd
+M0 vdd vbp x vdd pmos1v w=10u l=0.4u m=4
+M1 iout gp x vdd pmos1v_hvt w=5u l=0.15u m=4
+.ENDS

@@ -1,0 +1,86 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=FF
+parameters vsup=1.32
+simopt options temp=-40 save=selected
+subckt g_inv (a y vdd)
+MP (y a vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MN (y a 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends g_inv
+subckt g_nand2 (a b y vdd)
+PA (y a vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+PB (y b vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+NA (y a m 0) gpdk090_nmos1v w=1u l=0.1u m=1
+NB (m b 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+ends g_nand2
+subckt g_nor2 (a b y vdd)
+PA (m a vdd vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+PB (y b m vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+NB (y b 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+NA (y a 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends g_nor2
+subckt g_xor2 (a b y vdd)
+P1 (ab a vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N1 (ab a 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P2 (bb b vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N2 (bb b 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P3 (y a b vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N3 (b ab y 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P4 (y ab bb vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N4 (bb a y 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends g_xor2
+subckt g_mux2 (d0 d1 s y vdd)
+P1 (sb s vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N1 (sb s 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P2 (y s d0 vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N2 (d0 sb y 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P3 (y sb d1 vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N3 (d1 s y 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends g_mux2
+subckt g_dffr (d ck rn q vdd)
+P3 (m c d vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N3 (d cb m 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+G1PA (x m vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+G1PB (x rn vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+G1NA (x m G1m 0) gpdk090_nmos1v w=1u l=0.1u m=1
+G1NB (G1m rn 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+P4 (mk x vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N4 (mk x 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P5 (m cb mk vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N5 (mk c m 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P6 (s cb x vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N6 (x c s 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P7 (q s vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N7 (q s 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+G2PA (sk q vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+G2PB (sk rn vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+G2NA (sk q G2m 0) gpdk090_nmos1v w=1u l=0.1u m=1
+G2NB (G2m rn 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+P8 (sk c s vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N8 (s cb sk 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P1 (cb ck vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N1 (cb ck 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+P2 (c cb vdd vdd) gpdk090_pmos1v w=2u l=0.1u m=1
+N2 (c cb 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+ends g_dffr
+VDD (vdd 0) vsource dc=vsup
+Vi0 (i0 0) vsource type=pulse val0=0 val1=1.32 period=2n width=0.95n delay=1n rise=50p fall=50p
+Vi1 (i1 0) vsource type=pulse val0=0 val1=1.32 period=4n width=1.95n delay=2n rise=50p fall=50p
+Vi2 (i2 0) vsource type=pulse val0=0 val1=1.32 period=8n width=3.95n delay=4n rise=50p fall=50p
+X_g_inv (i0 o_g_inv vdd) g_inv
+C_g_inv (o_g_inv 0) capacitor c=5f
+X_g_nand2 (i0 i1 o_g_nand2 vdd) g_nand2
+C_g_nand2 (o_g_nand2 0) capacitor c=5f
+X_g_nor2 (i0 i1 o_g_nor2 vdd) g_nor2
+C_g_nor2 (o_g_nor2 0) capacitor c=5f
+X_g_xor2 (i0 i1 o_g_xor2 vdd) g_xor2
+C_g_xor2 (o_g_xor2 0) capacitor c=5f
+X_g_mux2 (i0 i1 i2 o_g_mux2 vdd) g_mux2
+C_g_mux2 (o_g_mux2 0) capacitor c=5f
+Vd (d 0) vsource type=pwl wave=[0 0 0.3n 1.32 1.3n 1.32 1.32n 1.32 2.3n 1.32 2.32n 0 3.3n 0 3.32n 1.32 4.3n 1.32 4.32n 0 5.3n 0 5.32n 0 6.3n 0 6.32n 1.32 7.3n 1.32 7.32n 1.32 8.3n 1.32 8.32n 0 9.3n 0 9.32n 0 10.3n 0 10.32n 1.32 11.3n 1.32 11.32n 0 12.3n 0 12.32n 1.32 13.3n 1.32 13.32n 1.32 14.3n 1.32 14.32n 0 15.3n 0 15.32n 1.32 16.3n 1.32]
+Vr (rn 0) vsource type=pwl wave=[0 0 0.3n 0 1.3n 0 1.32n 0 2.3n 0 2.32n 1.32 3.3n 1.32 3.32n 1.32 4.3n 1.32 4.32n 1.32 5.3n 1.32 5.32n 1.32 6.3n 1.32 6.32n 1.32 7.3n 1.32 7.32n 1.32 8.3n 1.32 8.32n 1.32 9.3n 1.32 9.32n 0 10.3n 0 10.32n 1.32 11.3n 1.32 11.32n 1.32 12.3n 1.32 12.32n 1.32 13.3n 1.32 13.32n 1.32 14.3n 1.32 14.32n 1.32 15.3n 1.32 15.32n 1.32 16.3n 1.32]
+Vk (ck 0) vsource type=pulse val0=0 val1=1.32 period=1n width=0.45n delay=1n rise=50p fall=50p
+X_ff (d ck rn q vdd) g_dffr
+C_ff (q 0) capacitor c=5f
+save o_g_inv o_g_nand2 o_g_nor2 o_g_xor2 o_g_mux2 d rn ck q i0 i1 i2
+tr tran stop=16n maxstep=5p

@@ -1,0 +1,22 @@
+================================================================================
+Rule No. 321 : psubstrate_StampErrorFloat
+
+Real Error Count : 1; Flat Error Count : 1
+================================================================================
+
+--------------------------------------------------------------------------------
+Cell Name : idac_unit_p layout DVD_PBL_FINAL
+
+                   Cell Errors    Real Errors   Cell Placements     Environments
+                             1              1                 1                1
+--------------------------------------------------------------------------------
+Env.  Env. Placements            X1           Y1          X2           Y2
+
+  1        1                 -1.600       -0.190       8.110       13.830
+
+Shape               Environments Status & Error Marker 
+
+          1           X1         Y1         X2         Y2
+
+   1      X       -1.600     -0.190      8.110     13.830
+

@@ -12,8 +12,8 @@ Protected by U.S. Patents:
 
 Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
 
-User: buet   Host: cadence   HostID: 7F0100   PID: 27118
-Memory  available: 3.7676 GB  physical: 5.8774 GB
+User: buet   Host: cadence   HostID: 7F0100   PID: 2017
+Memory  available: 4.5471 GB  physical: 5.8774 GB
 CPU Type: AMD Ryzen 7 260 w/ Radeon 780M Graphics        
           Processor PhysicalID CoreID Frequency
               0         0        0     3792.9
@@ -22,8 +22,8 @@ CPU Type: AMD Ryzen 7 260 w/ Radeon 780M Graphics
               3         1        1     3792.9
 
 
-Simulating `tb.scs' on cadence at 7:07:09 AM, Wed Dec 9, 2026 (process id: 27118).
-Current working directory: /dev/shm/dvd_pbl_g90/loop_FF.
+Simulating `tb.scs' on cadence at 1:17:57 PM, Sun Dec 27, 2026 (process id: 2017).
+Current working directory: /dev/shm/dvd_pbl_g90/loop_FF_i30.
 Command line:
     /dev/shm/dvd_pbl_g90/mm/tools.lnx86/spectre/bin/32bit/spectre  \
         tb.scs -format nutascii -raw tb.raw =log spectre.log
@@ -33,7 +33,7 @@ Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
 Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
 Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
 Loading /dev/shm/dvd_pbl_g90/mm/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
-Reading file:  /dev/shm/dvd_pbl_g90/loop_FF/tb.scs
+Reading file:  /dev/shm/dvd_pbl_g90/loop_FF_i30/tb.scs
 Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
 Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
 Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
@@ -50,24 +50,24 @@ Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
 Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
 Reading file:  /dev/shm/dvd_pbl_g90/fll_beh.va
 
-Time for NDB Parsing: CPU = 189.97 ms, elapsed = 173.469 ms.
-Time accumulated: CPU = 189.97 ms, elapsed = 173.469 ms.
+Time for NDB Parsing: CPU = 255.96 ms, elapsed = 241.459 ms.
+Time accumulated: CPU = 255.96 ms, elapsed = 241.459 ms.
 Peak resident memory used = 32.4 Mbytes.
 
 Created directory tb.ahdlSimDB/ (775)
 Created directory tb.ahdlSimDB//_dev_shm_dvd_pbl_g90_fll_beh.va.fll_beh.ahdlcmi/ (775)
 Created directory tb.ahdlSimDB//_dev_shm_dvd_pbl_g90_fll_beh.va.fll_beh.ahdlcmi/Linux/ (775)
 Compiling ahdlcmi module library.
-Finished compilation in 313 ms (elapsed).
+Finished compilation in 733 ms (elapsed).
 Installed compiled interface for fll_beh.
 
-Time for Elaboration: CPU = 73.989 ms, elapsed = 385.668 ms.
-Time accumulated: CPU = 263.959 ms, elapsed = 559.186 ms.
+Time for Elaboration: CPU = 114.982 ms, elapsed = 849.256 ms.
+Time accumulated: CPU = 370.942 ms, elapsed = 1.0908 s.
 Peak resident memory used = 41.6 Mbytes.
 
 
-Time for EDB Visiting: CPU = 3.999 ms, elapsed = 4.02999 ms.
-Time accumulated: CPU = 267.958 ms, elapsed = 563.312 ms.
+Time for EDB Visiting: CPU = 7.999 ms, elapsed = 6.96278 ms.
+Time accumulated: CPU = 378.941 ms, elapsed = 1.09784 s.
 Peak resident memory used = 41.9 Mbytes.
 
 
@@ -82,34 +82,34 @@ Warning from spectre during initial setup.
         Further occurrences of this warning will be suppressed.
     WARNING (CMI-2477): X1.MSC2: `Rds' = 976.098 nOhm is less than 0.001. Set to 0.
     WARNING (CMI-2477): XLF.MBP: `Rds' = 195.044 nOhm is less than 0.001. Set to 0.
-    WARNING (CMI-2477): XDAC.UP4.MSW: `Rds' = 1.56281 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): XDAC.UN4.MSW: `Rds' = 3.27952 uOhm is less than 0.001. Set to 0.
         Further occurrences of this warning will be suppressed.
 Notice from spectre during topology check.
     Only one connection to node `ssl'.
 
 
 Circuit inventory:
-              nodes 150
-            bsim3v3 229   
+              nodes 156
+            bsim3v3 257   
           capacitor 11    
             fll_beh 1     
-            isource 5     
+            isource 3     
            resistor 8     
             vsource 10    
 
 
 Notice from spectre.
-    104 warnings suppressed.
+    118 warnings suppressed.
 
 
-Time for parsing: CPU = 4 ms, elapsed = 4.28104 ms.
-Time accumulated: CPU = 271.958 ms, elapsed = 567.642 ms.
-Peak resident memory used = 42.6 Mbytes.
+Time for parsing: CPU = 4 ms, elapsed = 3.97801 ms.
+Time accumulated: CPU = 382.941 ms, elapsed = 1.10191 s.
+Peak resident memory used = 42.7 Mbytes.
 
 
-*********************************************
-Transient Analysis `tr': time = (0 s -> 2 us)
-*********************************************
+***********************************************
+Transient Analysis `tr': time = (0 s -> 1.8 us)
+***********************************************
 
 Notice from spectre during IC analysis, during transient analysis `tr'.
     There are 4 IC nodes defined.
@@ -117,12 +117,12 @@ Notice from spectre during IC analysis, during transient analysis `tr'.
     Initial condition computed for node X1.p1 is in error by 189.079 uV.
         Decrease `rforce' to reduce error in computed initial conditions.  However, setting rforce too small may result in convergence difficulties or in the matrix becoming singular.
 
-DC simulation time: CPU = 15.997 ms, elapsed = 17.107 ms.
+DC simulation time: CPU = 34.994 ms, elapsed = 34.692 ms.
 Important parameter values:
     start = 0 s
     outputstart = 0 s
-    stop = 2 us
-    step = 2 ns
+    stop = 1.8 us
+    step = 1.8 ns
     maxstep = 5 ps
     ic = all
     useprevic = no
@@ -140,42 +140,35 @@ Important parameter values:
     cmin = 0 F
     gmin = 1 pS
 
-......FLL t=1.65742e-07 code=538 up=3 dn=0
-9.FLL t=2.19278e-07 code=535 up=1 dn=0
-..FLL t=2.72294e-07 code=529 up=0 dn=2
-.FLL t=3.25427e-07 code=531 up=0 dn=1
-..FLL t=3.78937e-07 code=534 up=0 dn=0
-8.FLL t=4.32579e-07 code=536 up=2 dn=0
-..FLL t=4.85967e-07 code=533 up=0 dn=0
-..FLL t=5.39094e-07 code=530 up=0 dn=2
-.7FLL t=5.92469e-07 code=533 up=0 dn=0
-..FLL t=6.46106e-07 code=536 up=2 dn=0
-.FLL t=6.9949e-07 code=533 up=0 dn=0
-..FLL t=7.52608e-07 code=530 up=0 dn=2
-.6FLL t=8.05972e-07 code=533 up=0 dn=0
-..FLL t=8.59597e-07 code=535 up=1 dn=0
-..FLL t=9.13098e-07 code=534 up=0 dn=0
-..FLL t=9.6647e-07 code=533 up=0 dn=0
-5.FLL t=1.01984e-06 code=533 up=0 dn=0
-..FLL t=1.07322e-06 code=533 up=0 dn=0
-HANDOVER t=1.07322e-06
-...4......3......2......1......0
-Number of accepted tran steps =             670303
+......FLL t=1.65736e-07 code=538 up=3 dn=0
+9..FLL t=2.19267e-07 code=534 up=0 dn=0
+..FLL t=2.72396e-07 code=530 up=0 dn=2
+..FLL t=3.25786e-07 code=533 up=0 dn=0
+8.FLL t=3.79448e-07 code=536 up=2 dn=0
+..FLL t=4.32853e-07 code=533 up=0 dn=0
+..FLL t=4.85991e-07 code=531 up=0 dn=1
+.7FLL t=5.39261e-07 code=532 up=0 dn=0
+..FLL t=5.92669e-07 code=533 up=0 dn=0
+..FLL t=6.46078e-07 code=533 up=0 dn=0
+..FLL t=6.99486e-07 code=533 up=0 dn=0
+HANDOVER t=6.99486e-07
+6......5......4......3......2......1......0
+Number of accepted tran steps =             603289
 
 Notice from spectre during transient analysis `tr'.
     Trapezoidal ringing is detected during tran analysis.
         Please use method=trap for better results and performance.
 
-Initial condition solution time: CPU = 17.997 ms, elapsed = 17.2639 ms.
-Intrinsic tran analysis time:    CPU = 590.023 s, elapsed = 590.12 s.
-Total time required for tran analysis `tr': CPU = 590.041 s (9m  50.0s), elapsed = 590.138 s (9m  50.1s).
-Time accumulated: CPU = 590.313 s (9m  50.3s), elapsed = 590.706 s (9m  50.7s).
-Peak resident memory used = 43.5 Mbytes.
+Initial condition solution time: CPU = 34.994 ms, elapsed = 34.7109 ms.
+Intrinsic tran analysis time:    CPU = 922.995 s, elapsed = 930.203 s.
+Total time required for tran analysis `tr': CPU = 923.031 s (15m  23.0s), elapsed = 930.239 s (15m  30.2s).
+Time accumulated: CPU = 923.414 s (15m  23.4s), elapsed = 931.341 s (15m  31.3s).
+Peak resident memory used = 43.7 Mbytes.
 
 
-Aggregate audit (7:17:00 AM, Wed Dec 9, 2026):
-Time used: CPU = 590 s (9m  50.3s), elapsed = 591 s (9m  50.7s), util. = 99.9%.
-Time spent in licensing: elapsed = 137 ms.
-Peak memory used = 43.5 Mbytes.
-Simulation started at: 7:07:09 AM, Wed Dec 9, 2026, ended at: 7:17:00 AM, Wed Dec 9, 2026, with elapsed time (wall clock): 591 s (9m  50.7s).
+Aggregate audit (1:33:28 PM, Sun Dec 27, 2026):
+Time used: CPU = 923 s (15m  23.4s), elapsed = 931 s (15m  31.4s), util. = 99.1%.
+Time spent in licensing: elapsed = 204 ms.
+Peak memory used = 43.7 Mbytes.
+Simulation started at: 1:17:57 PM, Sun Dec 27, 2026, ended at: 1:33:28 PM, Sun Dec 27, 2026, with elapsed time (wall clock): 931 s (15m  31.4s).
 spectre completes with 0 errors, 10 warnings, and 5 notices.

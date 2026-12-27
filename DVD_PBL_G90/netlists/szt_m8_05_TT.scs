@@ -1,0 +1,141 @@
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs" section=NN
+parameters vsup=1.2
+simopt options temp=27 save=selected
+parameters vout=vsup/2 code=0
+subckt idac_unit_n (iout vbn gn)
+MCS (x vbn 0 0) gpdk090_nmos1v w=8u l=0.5u m=4
+MSW (iout gn x 0) gpdk090_nmos1v_hvt w=1.2u l=0.15u m=4
+ends idac_unit_n
+subckt idac_unit_p (iout vbp gp vdd)
+MCS (x vbp vdd vdd) gpdk090_pmos1v w=20u l=0.5u m=4
+MSW (iout gp x vdd) gpdk090_pmos1v_hvt w=5u l=0.15u m=4
+ends idac_unit_p
+subckt idac_drv_n (in out vcasn vdd)
+P1 (ib in vdd vdd) gpdk090_pmos1v w=0.48u l=0.1u m=1
+N1 (ib in 0 0) gpdk090_nmos1v w=0.24u l=0.1u m=1
+P2 (out ib vcasn vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N2 (out ib 0 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends idac_drv_n
+subckt idac_drv_p (in out vcasp vdd)
+P1 (ib in vdd vdd) gpdk090_pmos1v w=0.48u l=0.1u m=1
+N1 (ib in 0 0) gpdk090_nmos1v w=0.24u l=0.1u m=1
+P0 (i2 ib vdd vdd) gpdk090_pmos1v w=0.48u l=0.1u m=1
+N0 (i2 ib 0 0) gpdk090_nmos1v w=0.24u l=0.1u m=1
+P2 (out i2 vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+N2 (out i2 vcasp 0) gpdk090_nmos1v w=0.5u l=0.1u m=1
+ends idac_drv_p
+subckt idac_pd (in vdd)
+MPD (in vdd 0 0) gpdk090_nmos1v_hvt w=0.12u l=10u m=1
+ends idac_pd
+subckt idac_bias (iref en vbn vcasn vbp vcasp vdd)
+MIP (enb en vdd vdd) gpdk090_pmos1v w=0.96u l=0.1u m=1
+MIN (enb en 0 0) gpdk090_nmos1v w=0.48u l=0.1u m=1
+MEN (iref en vbr 0) gpdk090_nmos1v w=4u l=0.1u m=1
+BRS (vbr vcasn xr 0) gpdk090_nmos1v_hvt w=1.2u l=0.15u m=1
+BRC (xr vbr 0 0) gpdk090_nmos1v w=8u l=0.5u m=1
+MR1 (pr vbr 0 0) gpdk090_nmos1v w=8u l=0.5u m=1
+MQ0 (pr pr vdd vdd) gpdk090_pmos1v w=20u l=0.5u m=1
+MQ1 (vcasn pr vdd vdd) gpdk090_pmos1v w=20u l=0.5u m=1
+R1 (vcasn r1) resistor r=15000
+BND (r1 r1 0 0) gpdk090_nmos1v_hvt w=1.2u l=0.15u m=1
+BPD (r2 r2 vdd vdd) gpdk090_pmos1v_hvt w=5u l=0.15u m=1
+R2 (r2 vcasp) resistor r=15000
+MR2 (vcasp vbr 0 0) gpdk090_nmos1v w=8u l=0.5u m=1
+BNM (vbp vcasn xm 0) gpdk090_nmos1v_hvt w=1.2u l=0.15u m=3
+BNC (xm vbr 0 0) gpdk090_nmos1v w=8u l=0.5u m=3
+BPS (vbp vcasp xp vdd) gpdk090_pmos1v_hvt w=5u l=0.15u m=3
+BPC (xp vbp vdd vdd) gpdk090_pmos1v w=20u l=0.5u m=3
+BQC (xq vbp vdd vdd) gpdk090_pmos1v w=20u l=0.5u m=3
+BQS (vbn vcasp xq vdd) gpdk090_pmos1v_hvt w=5u l=0.15u m=3
+BNS (vbn vcasn xn 0) gpdk090_nmos1v_hvt w=1.2u l=0.15u m=3
+BNO (xn vbn 0 0) gpdk090_nmos1v w=8u l=0.5u m=3
+MD1 (vbr enb 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MD2 (vbn enb 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MD3 (vcasn enb 0 0) gpdk090_nmos1v w=1u l=0.1u m=1
+MU1 (pr en vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MU2 (vbp en vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+MU3 (vcasp en vdd vdd) gpdk090_pmos1v w=1u l=0.1u m=1
+C1 (vcasn 0) capacitor c=2e-11
+C2 (vcasp vdd) capacitor c=2e-11
+ends idac_bias
+subckt idac_top (up4 up3 up2 up1 up0 dn4 dn3 dn2 dn1 dn0 en iref iout vdd)
+XB (iref en vbn vcasn vbp vcasp vdd) idac_bias
+PDE (en vdd) idac_pd
+PU0 (up0 vdd) idac_pd
+PN0 (dn0 vdd) idac_pd
+DP0 (up0 gp0 vcasp vdd) idac_drv_p
+DN0 (dn0 gn0 vcasn vdd) idac_drv_n
+UP0 (iout vbp gp0 vdd) idac_unit_p m=1
+UN0 (iout vbn gn0) idac_unit_n m=1
+PU1 (up1 vdd) idac_pd
+PN1 (dn1 vdd) idac_pd
+DP1 (up1 gp1 vcasp vdd) idac_drv_p
+DN1 (dn1 gn1 vcasn vdd) idac_drv_n
+UP1 (iout vbp gp1 vdd) idac_unit_p m=2
+UN1 (iout vbn gn1) idac_unit_n m=2
+PU2 (up2 vdd) idac_pd
+PN2 (dn2 vdd) idac_pd
+DP2 (up2 gp2 vcasp vdd) idac_drv_p
+DN2 (dn2 gn2 vcasn vdd) idac_drv_n
+UP2 (iout vbp gp2 vdd) idac_unit_p m=4
+UN2 (iout vbn gn2) idac_unit_n m=4
+PU3 (up3 vdd) idac_pd
+PN3 (dn3 vdd) idac_pd
+DP3 (up3 gp3 vcasp vdd) idac_drv_p
+DN3 (dn3 gn3 vcasn vdd) idac_drv_n
+UP3 (iout vbp gp3 vdd) idac_unit_p m=8
+UN3 (iout vbn gn3) idac_unit_n m=8
+PU4 (up4 vdd) idac_pd
+PN4 (dn4 vdd) idac_pd
+DP4 (up4 gp4 vcasp vdd) idac_drv_p
+DN4 (dn4 gn4 vcasn vdd) idac_drv_n
+UP4 (iout vbp gp4 vdd) idac_unit_p m=16
+UN4 (iout vbn gn4) idac_unit_n m=16
+ends idac_top
+VDD (vdd 0) vsource dc=vsup
+IRfull (vdd irfull) isource dc=15u
+VEfull (enfull 0) vsource dc=vsup
+Vup4full (up4full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vup3full (up3full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vup2full (up2full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vup1full (up1full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vup0full (up0full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vdn4full (dn4full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn3full (dn3full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn2full (dn2full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn1full (dn1full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn0full (dn0full 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Xfull (up4full up3full up2full up1full up0full dn4full dn3full dn2full dn1full dn0full enfull irfull ofull vdd) idac_top
+VOfull (ofull 0) vsource dc=vsup/2
+IRneg (vdd irneg) isource dc=15u
+VEneg (enneg 0) vsource dc=vsup
+Vup4neg (up4neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vup3neg (up3neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vup2neg (up2neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vup1neg (up1neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vup0neg (up0neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn4neg (dn4neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vdn3neg (dn3neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vdn2neg (dn2neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vdn1neg (dn1neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vdn0neg (dn0neg 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Xneg (up4neg up3neg up2neg up1neg up0neg dn4neg dn3neg dn2neg dn1neg dn0neg enneg irneg oneg vdd) idac_top
+VOneg (oneg 0) vsource dc=vsup/2
+IRmajor (vdd irmajor) isource dc=15u
+VEmajor (enmajor 0) vsource dc=vsup
+Vup4major (up4major 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 1.2]
+Vup3major (up3major 0) vsource type=pwl wave=[0 1.2 3e-07 1.2 3.0005e-07 0]
+Vup2major (up2major 0) vsource type=pwl wave=[0 1.2 3e-07 1.2 3.0005e-07 0]
+Vup1major (up1major 0) vsource type=pwl wave=[0 1.2 3e-07 1.2 3.0005e-07 0]
+Vup0major (up0major 0) vsource type=pwl wave=[0 1.2 3e-07 1.2 3.0005e-07 0]
+Vdn4major (dn4major 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn3major (dn3major 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn2major (dn2major 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn1major (dn1major 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Vdn0major (dn0major 0) vsource type=pwl wave=[0 0 3e-07 0 3.0005e-07 0]
+Xmajor (up4major up3major up2major up1major up0major dn4major dn3major dn2major dn1major dn0major enmajor irmajor omajor vdd) idac_top
+VOmajor (omajor 0) vsource dc=vsup/2
+save VOfull:p VOneg:p VOmajor:p
+tr tran stop=420n maxstep=0.2n errpreset=moderate

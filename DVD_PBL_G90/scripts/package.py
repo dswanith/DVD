@@ -52,7 +52,7 @@ def main():
             shutil.copytree(os.path.join(ROOT, t), os.path.join(d, os.path.basename(t)))
         open(os.path.join(d, 'README.txt'), 'w').write(b['about'] + '\n')
     z = os.path.join(os.path.dirname(ROOT), 'Zips', 'DVD_PBL_G90_final.zip')
-    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED) as zf:
+    with zipfile.ZipFile(z, 'w', zipfile.ZIP_DEFLATED, strict_timestamps=False) as zf:
         for r, dirs, files in os.walk(ROOT):
             dirs[:] = [x for x in dirs if x not in ('__pycache__', 'raw_tmp', 'preview')]
             for f in files:

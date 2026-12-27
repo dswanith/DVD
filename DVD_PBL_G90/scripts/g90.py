@@ -73,6 +73,46 @@ def run(name, netlist, keep_netlist=True):
     return plots
 
 
+def run_many(jobs, par=4):
+    """Simulate several netlists {name: text} in ONE login, up to `par` at a time. Returns {name: plots}."""
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode='w') as tf:
+        for name, text in jobs.items():
+            with open(os.path.join(ROOT, 'netlists', name + '.scs'), 'w', newline=chr(10)) as f:
+                f.write(text)
+            m = tarfile.TarInfo(name + '/tb.scs')
+            m.size = len(text.encode())
+            tf.addfile(m, io.BytesIO(text.encode()))
+    d = '/dev/shm/dvd_pbl_g90/batch_%d' % os.getpid()
+    cmd = ('source ~/.bashrc >/dev/null 2>&1; mkdir -p %s && cd %s && tar xf - && ls | xargs -P %d -I X sh -c '
+           '"cd X && %s tb.scs -format nutascii -raw tb.raw =log spectre.log </dev/null >/dev/null 2>&1; gzip -f tb.raw" '
+           '</dev/null; ls | xargs -P %d -I X true; tar cf - */spectre.log */tb.raw.gz 2>/dev/null; cd /; rm -rf %s'
+           % (d, d, par, SPECTRE, par, d))
+    cmd = cmd.replace("ls | xargs -P %d -I X sh -c" % par, "ls > /tmp/pbl_jobs_$$; xargs -P %d -I X -a /tmp/pbl_jobs_$$ sh -c" % par)
+    cmd = cmd.replace("ls | xargs -P %d -I X true;" % par, "rm -f /tmp/pbl_jobs_$$;")
+    r = subprocess.run(['ssh'] + OPT + [VM, cmd], input=buf.getvalue(), capture_output=True)
+    if not r.stdout:
+        raise RuntimeError('batch failed: ' + r.stderr.decode(errors='replace')[-500:])
+    out, bad = {}, []
+    with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tf:
+        got = {m.name: tf.extractfile(m).read() for m in tf.getmembers() if m.isfile()}
+    for name in jobs:
+        log = got.get(name + '/spectre.log', b'').decode(errors='replace')
+        with open(os.path.join(ROOT, 'logs', name + '.log'), 'w', errors='replace') as f:
+            f.write(log)
+        if 'completes with 0 errors' not in log or name + '/tb.raw.gz' not in got:
+            bad.append((name, [x for x in log.split(chr(10)) if 'ERROR' in x][:3]))
+            continue
+        raw = os.path.join(ROOT, 'raw_tmp', name + '.raw.gz')
+        with open(raw, 'wb') as f:
+            f.write(got[name + '/tb.raw.gz'])
+        out[name] = parse(raw)
+        os.remove(raw)
+    if bad:
+        raise RuntimeError('spectre failed: %s' % bad)
+    return out
+
+
 def parse(path):
     import gzip
     lines = gzip.open(path, 'rt', errors='replace').read().split('\n')

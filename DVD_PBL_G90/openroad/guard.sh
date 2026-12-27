@@ -26,10 +26,4 @@ for mode in 0 1; do
   iverilog -g2012 -P tb_idac_guard.MODE_A=$mode -s tb_idac_guard -o gate$mode.vvp tb_idac_guard.v cells.v net.v && \
     { echo "== post-route netlist, MODE_A=$mode"; vvp -n gate$mode.vvp | grep -E "RESULT|FAIL" | head -12; }
 done
-# the same test on a private copy with a one-line change: force only acts while the bias is really on
-sed 's/wire frc_act = frc_s \& bias_rdy;/wire frc_act = frc_s \& bias_rdy \& idac_en;/' idac_ctrl.v > idac_ctrl_fix.v
-grep -q "bias_rdy & idac_en" idac_ctrl_fix.v || echo "patch did not apply"
-for mode in 0 1; do
-  iverilog -g2012 -P tb_idac_guard.MODE_A=$mode -s tb_idac_guard -o fix$mode.vvp tb_idac_guard.v idac_ctrl_fix.v idac_err_dec.v &&     { echo "== RTL with the one-line fix, MODE_A=$mode"; vvp -n fix$mode.vvp | grep -E "RESULT|FAIL" | head -12; }
-done
 } 2>&1 | tee "$SRC/logs/idac_guard.log"

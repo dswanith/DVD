@@ -1,0 +1,2235 @@
+
+Cadence (R) Virtuoso (R) Spectre (R) Circuit Simulator
+Version 12.1.0.347.isr3 32bit -- 10 Jan 2013
+Copyright (C) 1989-2012 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence, Virtuoso and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Protected by U.S. Patents: 
+        5,610,847; 5,790,436; 5,812,431; 5,859,785; 5,949,992; 5,987,238; 
+        6,088,523; 6,101,323; 6,151,698; 6,181,754; 6,260,176; 6,278,964; 
+        6,349,272; 6,374,390; 6,493,849; 6,504,885; 6,618,837; 6,636,839; 
+        6,778,025; 6,832,358; 6,851,097; 6,928,626; 7,024,652; 7,035,782; 
+        7,085,700; 7,143,021; 7,493,240; 7,571,401.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: buet   Host: cadence   HostID: 7F0100   PID: 5791
+Memory  available: 5.4213 GB  physical: 5.8774 GB
+CPU Type: AMD Ryzen 7 260 w/ Radeon 780M Graphics        
+          Processor PhysicalID CoreID Frequency
+              0         0        0     3792.9
+              1         0        1     3792.9
+              2         1        0     3792.9
+              3         1        1     3792.9
+
+
+Simulating `tb.scs' on cadence at 12:52:08 PM, Sun Dec 27, 2026 (process id: 5791).
+Current working directory: /dev/shm/dvd_pbl_g90/batch_39948/id2_mc_3.
+Command line:
+    /home/buet/cadence/MMSIM121/tools.lnx86/spectre/bin/32bit/spectre  \
+        tb.scs -format nutascii -raw tb.raw =log spectre.log
+
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libinfineon_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_o_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libphilips_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libsparam_sh.so ...
+Loading /home/buet/cadence/MMSIM121/tools.lnx86/cmi/lib/5.0/libstmodels_sh.so ...
+Reading file:  /dev/shm/dvd_pbl_g90/batch_39948/id2_mc_3/tb.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_mos_iso.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_resistor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/resd_va.va
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/discipline.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/disciplines.vams
+Reading link:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.h
+Reading file:  /home/buet/cadence/MMSIM121/tools.lnx86/spectre/etc/ahdl/constants.vams
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/rnoise_va.va
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_capacitor.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_diode.scs
+Reading file:  /home/buet/cadence/gpdk090_v4.6/models/spectre/gpdk090_bipolar.scs
+
+Time for NDB Parsing: CPU = 349.946 ms, elapsed = 1.00094 s.
+Time accumulated: CPU = 349.946 ms, elapsed = 1.00094 s.
+Peak resident memory used = 32.2 Mbytes.
+
+
+Time for Elaboration: CPU = 54.991 ms, elapsed = 166.129 ms.
+Time accumulated: CPU = 404.937 ms, elapsed = 1.16716 s.
+Peak resident memory used = 36 Mbytes.
+
+
+Time for EDB Visiting: CPU = 7.999 ms, elapsed = 18.6851 ms.
+Time accumulated: CPU = 412.936 ms, elapsed = 1.18592 s.
+Peak resident memory used = 37.4 Mbytes.
+
+
+Warning from spectre during initial setup.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28283 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56313 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.781 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.87879 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.5957 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+Circuit inventory:
+              nodes 63
+            bsim3v3 106   
+          capacitor 2     
+            isource 1     
+           resistor 2     
+            vsource 13    
+
+
+Notice from spectre.
+    127 warnings suppressed.
+
+
+Time for parsing: CPU = 4.999 ms, elapsed = 15.7661 ms.
+Time accumulated: CPU = 417.935 ms, elapsed = 1.2018 s.
+Peak resident memory used = 38.5 Mbytes.
+
+
+************************************************
+Monte Carlo Analysis `mc': iteration = (1 -> 50)
+************************************************
+Important parameter values:
+    seed = 2029
+    numbins = 50
+    sampling = standard
+    variations = mismatch
+    firstrun = 1
+    numruns = 50
+    donominal = no
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    Out of 7 defined mismatch parameters, 4 is not referenced. There are 318 mismatch instances.
+
+
+**** Performing monte carlo loop for `mc'
+
+1              0.00% 
+
+Warning from spectre at iteration = 1 during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.2832 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56446 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.727 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.06923 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.2426 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-001_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre at iteration = 1 during DC analysis `mc-001_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-001_sw': CPU = 850.871 ms, elapsed = 2.56362 s.
+Time accumulated: CPU = 1.3028 s, elapsed = 3.86865 s.
+Peak resident memory used = 39.4 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+2              2.04% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.3117 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56591 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.699 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.0117 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.4232 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-002_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-002_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-002_sw': CPU = 720.891 ms, elapsed = 2.15147 s.
+Time accumulated: CPU = 2.05069 s, elapsed = 6.09097 s.
+Peak resident memory used = 39.5 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+3              4.08% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28939 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55923 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.704 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.42854 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 19.0323 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-003_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-003_sw': CPU = 752.886 ms, elapsed = 2.26212 s.
+Time accumulated: CPU = 2.82757 s, elapsed = 8.43376 s.
+Peak resident memory used = 39.5 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 3           (4.08 %), step = 1            (2.04 %)
+4              6.12% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27717 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56107 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.211 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.77581 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.2713 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-004_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7
+Trying `homotopy = gmin'.
+......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-004_sw': CPU = 754.886 ms, elapsed = 2.27702 s.
+Time accumulated: CPU = 3.60745 s, elapsed = 10.7927 s.
+Peak resident memory used = 39.5 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4726 warnings suppressed.
+
+    mc: iteration = 4           (6.12 %), step = 1            (2.04 %)
+5              8.16% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27678 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56807 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.913 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.88149 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.0288 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-005_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-005_sw': CPU = 729.889 ms, elapsed = 1.48378 s.
+Time accumulated: CPU = 4.36334 s, elapsed = 12.3363 s.
+Peak resident memory used = 39.5 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4598 warnings suppressed.
+
+    mc: iteration = 5           (8.16 %), step = 1            (2.04 %)
+6             10.20% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.3137 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55657 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.492 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.84677 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.356 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-006_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-006_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-006_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-006_sw': CPU = 683.897 ms, elapsed = 1.36534 s.
+Time accumulated: CPU = 5.06923 s, elapsed = 13.7511 s.
+Peak resident memory used = 39.5 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4342 warnings suppressed.
+
+    mc: iteration = 6           (10.2 %), step = 1            (2.04 %)
+7             12.24% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27277 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56303 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 782.36 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.64731 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.2253 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-007_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-007_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7...
+Trying `homotopy = gmin'.
+...6......5......4......3......2......1......0
+Total time required for dc analysis `mc-007_sw': CPU = 705.893 ms, elapsed = 1.40941 s.
+Time accumulated: CPU = 5.79812 s, elapsed = 15.2143 s.
+Peak resident memory used = 39.5 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4470 warnings suppressed.
+
+    mc: iteration = 7           (12.2 %), step = 1            (2.04 %)
+8             14.29% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.25302 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55478 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.89 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.23467 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.0213 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-008_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-008_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-008_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+......9......8...
+Trying `homotopy = gmin'.
+...7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-008_sw': CPU = 730.89 ms, elapsed = 1.46622 s.
+Time accumulated: CPU = 6.555 s, elapsed = 16.7369 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4342 warnings suppressed.
+
+    mc: iteration = 8           (14.3 %), step = 1            (2.04 %)
+9             16.33% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.29918 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56525 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.853 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.49158 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.2314 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-009_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-009_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-009_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -29 during DC analysis `mc-009_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -28 during DC analysis `mc-009_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+....9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-009_sw': CPU = 705.893 ms, elapsed = 1.4207 s.
+Time accumulated: CPU = 7.28889 s, elapsed = 18.2091 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4278 warnings suppressed.
+
+    mc: iteration = 9           (16.3 %), step = 1            (2.04 %)
+10            18.37% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.29217 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.57036 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.5 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.23226 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.4816 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-010_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-010_sw': CPU = 721.891 ms, elapsed = 1.4365 s.
+Time accumulated: CPU = 8.03678 s, elapsed = 19.7056 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 10          (18.4 %), step = 1            (2.04 %)
+11            20.41% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.2705 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56311 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 782.126 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.15089 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.7213 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-011_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-011_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-011_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -29 during DC analysis `mc-011_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -28 during DC analysis `mc-011_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+....9......8......7
+Trying `homotopy = gmin'.
+.....
+Trying `homotopy = gmin'.
+.6......5......4......3......2......1......0
+Total time required for dc analysis `mc-011_sw': CPU = 779.881 ms, elapsed = 1.56448 s.
+Time accumulated: CPU = 8.84366 s, elapsed = 21.3289 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4278 warnings suppressed.
+
+    mc: iteration = 11          (20.4 %), step = 1            (2.04 %)
+12            22.45% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27519 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56607 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.086 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.89178 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 13.6744 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-012_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-012_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-012_sw': CPU = 703.893 ms, elapsed = 1.40777 s.
+Time accumulated: CPU = 9.57254 s, elapsed = 22.7863 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 12          (22.4 %), step = 1            (2.04 %)
+13            24.49% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28935 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56715 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.977 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.70768 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.2709 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-013_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-013_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-013_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-013_sw': CPU = 709.891 ms, elapsed = 1.42003 s.
+Time accumulated: CPU = 10.3074 s, elapsed = 24.2714 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4342 warnings suppressed.
+
+    mc: iteration = 13          (24.5 %), step = 1            (2.04 %)
+14            26.53% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.281 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56656 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.894 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.63704 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 14.3913 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-014_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-014_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-014_sw': CPU = 618.906 ms, elapsed = 808.154 ms.
+Time accumulated: CPU = 10.9463 s, elapsed = 25.1085 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 14          (26.5 %), step = 1            (2.04 %)
+15            28.57% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27933 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.57128 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.694 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.71438 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.5073 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-015_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-015_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9.
+Trying `homotopy = gmin'.
+.....8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-015_sw': CPU = 652.901 ms, elapsed = 654.554 ms.
+Time accumulated: CPU = 11.6242 s, elapsed = 25.7886 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 15          (28.6 %), step = 1            (2.04 %)
+16            30.61% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28542 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56535 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.263 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.38434 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.5824 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-016_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-016_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9
+Trying `homotopy = gmin'.
+......8..
+Trying `homotopy = gmin'.
+....7..
+Trying `homotopy = gmin'.
+..
+Trying `homotopy = gmin'.
+..6..
+Trying `homotopy = gmin'.
+..
+Trying `homotopy = gmin'.
+..
+Trying `homotopy = gmin'.
+5......4......3......2......1......0
+Total time required for dc analysis `mc-016_sw': CPU = 884.866 ms, elapsed = 887.783 ms.
+Time accumulated: CPU = 12.5321 s, elapsed = 26.6989 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 16          (30.6 %), step = 1            (2.04 %)
+17            32.65% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.29262 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56598 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.825 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.59569 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 14.6589 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-017_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-017_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-017_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -29 during DC analysis `mc-017_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -28 during DC analysis `mc-017_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+....9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-017_sw': CPU = 689.895 ms, elapsed = 692.113 ms.
+Time accumulated: CPU = 13.249 s, elapsed = 27.4182 s.
+Peak resident memory used = 39.6 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4278 warnings suppressed.
+
+    mc: iteration = 17          (32.7 %), step = 1            (2.04 %)
+18            34.69% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.30363 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55996 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.826 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.37167 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.8866 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-018_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-018_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-018_sw': CPU = 774.882 ms, elapsed = 777.14 ms.
+Time accumulated: CPU = 14.0519 s, elapsed = 28.2247 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4470 warnings suppressed.
+
+    mc: iteration = 18          (34.7 %), step = 1            (2.04 %)
+19            36.73% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27992 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56331 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.638 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.72742 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.2057 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-019_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-019_sw': CPU = 648.902 ms, elapsed = 650.774 ms.
+Time accumulated: CPU = 14.7248 s, elapsed = 28.9003 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 19          (36.7 %), step = 1            (2.04 %)
+20            38.78% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.29189 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56248 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.305 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.04069 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.9055 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-020_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-020_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-020_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-020_sw': CPU = 722.89 ms, elapsed = 741.707 ms.
+Time accumulated: CPU = 15.4746 s, elapsed = 29.667 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4342 warnings suppressed.
+
+    mc: iteration = 20          (38.8 %), step = 1            (2.04 %)
+21            40.82% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.30842 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56582 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.086 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.48416 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.6213 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-021_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-021_sw': CPU = 688.895 ms, elapsed = 691.187 ms.
+Time accumulated: CPU = 16.1905 s, elapsed = 30.3852 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 21          (40.8 %), step = 1            (2.04 %)
+22            42.86% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28028 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56244 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.049 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.22647 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.2785 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-022_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-022_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4.
+Trying `homotopy = gmin'.
+.....3......2......1......0
+Total time required for dc analysis `mc-022_sw': CPU = 704.893 ms, elapsed = 707.524 ms.
+Time accumulated: CPU = 16.9214 s, elapsed = 31.1179 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4470 warnings suppressed.
+
+    mc: iteration = 22          (42.9 %), step = 1            (2.04 %)
+23            44.90% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.29262 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55865 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.246 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.68642 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.266 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-023_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-023_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-023_sw': CPU = 677.897 ms, elapsed = 680.596 ms.
+Time accumulated: CPU = 17.6253 s, elapsed = 31.8243 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 23          (44.9 %), step = 1            (2.04 %)
+24            46.94% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.29142 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55947 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 782.083 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.72659 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.5014 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-024_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-024_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-024_sw': CPU = 720.891 ms, elapsed = 723.43 ms.
+Time accumulated: CPU = 18.3732 s, elapsed = 32.5746 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 24          (46.9 %), step = 1            (2.04 %)
+25            48.98% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.29218 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56402 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.872 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.81294 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.5787 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-025_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-025_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-025_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Trying `homotopy = gmin'.
+...
+Trying `homotopy = gmin'.
+...9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-025_sw': CPU = 706.893 ms, elapsed = 708.798 ms.
+Time accumulated: CPU = 19.1021 s, elapsed = 33.3059 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4342 warnings suppressed.
+
+    mc: iteration = 25            (49 %), step = 1            (2.04 %)
+26            51.02% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.26094 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56157 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.94 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.46008 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 19.629 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-026_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-026_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7....
+Trying `homotopy = gmin'.
+..6......5......4......3......2......1......0
+Total time required for dc analysis `mc-026_sw': CPU = 724.89 ms, elapsed = 727.15 ms.
+Time accumulated: CPU = 19.851 s, elapsed = 34.0586 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 26            (51 %), step = 1            (2.04 %)
+27            53.06% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28667 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56578 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.528 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.93785 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.7563 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-027_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-027_sw': CPU = 728.889 ms, elapsed = 735.641 ms.
+Time accumulated: CPU = 20.6039 s, elapsed = 34.8185 s.
+Peak resident memory used = 39.7 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4662 warnings suppressed.
+
+    mc: iteration = 27          (53.1 %), step = 1            (2.04 %)
+28            55.10% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27604 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56239 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.219 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.55621 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.4903 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-028_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-028_sw': CPU = 717.89 ms, elapsed = 720.973 ms.
+Time accumulated: CPU = 21.3478 s, elapsed = 35.5639 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4662 warnings suppressed.
+
+    mc: iteration = 28          (55.1 %), step = 1            (2.04 %)
+29            57.14% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28685 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.5632 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.52 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.30018 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.5391 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-029_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-029_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-029_sw': CPU = 709.892 ms, elapsed = 711.408 ms.
+Time accumulated: CPU = 22.0786 s, elapsed = 36.2972 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4470 warnings suppressed.
+
+    mc: iteration = 29          (57.1 %), step = 1            (2.04 %)
+30            59.18% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28767 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56017 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.687 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.68058 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.4378 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-030_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+...
+Trying `homotopy = gmin'.
+...9......8....
+Trying `homotopy = gmin'.
+..7......6......
+Trying `homotopy = gmin'.
+5......4......3......2......1......0
+Total time required for dc analysis `mc-030_sw': CPU = 856.87 ms, elapsed = 857.849 ms.
+Time accumulated: CPU = 22.9585 s, elapsed = 37.1797 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 30          (59.2 %), step = 1            (2.04 %)
+31            61.22% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.26829 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56462 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.622 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.63696 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.0825 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-031_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+.....
+Trying `homotopy = gmin'.
+.9..
+Trying `homotopy = gmin'.
+....8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-031_sw': CPU = 756.885 ms, elapsed = 759.718 ms.
+Time accumulated: CPU = 23.7414 s, elapsed = 37.9643 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4598 warnings suppressed.
+
+    mc: iteration = 31          (61.2 %), step = 1            (2.04 %)
+32            63.27% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.31951 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56586 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.965 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.58153 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.6778 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-032_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......
+Trying `homotopy = gmin'.
+9...
+Trying `homotopy = gmin'.
+...8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-032_sw': CPU = 822.875 ms, elapsed = 823.646 ms.
+Time accumulated: CPU = 24.5883 s, elapsed = 38.8136 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 32          (63.3 %), step = 1            (2.04 %)
+33            65.31% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.2771 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56158 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.859 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.39701 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.846 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-033_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-033_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-033_sw': CPU = 705.893 ms, elapsed = 708.684 ms.
+Time accumulated: CPU = 25.3192 s, elapsed = 39.5471 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4470 warnings suppressed.
+
+    mc: iteration = 33          (65.3 %), step = 1            (2.04 %)
+34            67.35% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28685 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56189 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.458 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.60661 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.1114 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-034_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-034_sw': CPU = 608.907 ms, elapsed = 611.132 ms.
+Time accumulated: CPU = 25.9511 s, elapsed = 40.1818 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 34          (67.3 %), step = 1            (2.04 %)
+35            69.39% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28856 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55985 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.273 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.46882 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.0977 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-035_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-035_sw': CPU = 706.892 ms, elapsed = 709.542 ms.
+Time accumulated: CPU = 26.6819 s, elapsed = 40.9151 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4662 warnings suppressed.
+
+    mc: iteration = 35          (69.4 %), step = 1            (2.04 %)
+36            71.43% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28693 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55706 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.826 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.03245 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.8176 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-036_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-036_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-036_sw': CPU = 680.896 ms, elapsed = 682.749 ms.
+Time accumulated: CPU = 27.3868 s, elapsed = 41.6224 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 36          (71.4 %), step = 1            (2.04 %)
+37            73.47% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.25604 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56684 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.708 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.51802 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.582 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-037_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-037_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-037_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -29 during DC analysis `mc-037_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+
+.
+
+Warning from spectre at code = -28 during DC analysis `mc-037_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+....9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-037_sw': CPU = 708.893 ms, elapsed = 711.019 ms.
+Time accumulated: CPU = 28.1187 s, elapsed = 42.3559 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4278 warnings suppressed.
+
+    mc: iteration = 37          (73.5 %), step = 1            (2.04 %)
+38            75.51% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27514 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56535 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.178 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.24836 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 14.8182 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-038_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-038_sw': CPU = 637.903 ms, elapsed = 639.646 ms.
+Time accumulated: CPU = 28.7766 s, elapsed = 43.0161 s.
+Peak resident memory used = 39.8 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4219 warnings suppressed.
+
+    mc: iteration = 38          (75.5 %), step = 1            (2.04 %)
+39            77.55% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.30403 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55726 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.74 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.01599 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.8342 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-039_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-039_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+Trying `homotopy = gmin'.
+......9
+Trying `homotopy = gmin'.
+......8
+Trying `homotopy = gmin'.
+......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-039_sw': CPU = 775.881 ms, elapsed = 778.455 ms.
+Time accumulated: CPU = 29.5775 s, elapsed = 43.8189 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 39          (77.6 %), step = 1            (2.04 %)
+40            79.59% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.2852 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55726 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.54 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.94418 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.0002 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-040_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-040_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-040_sw': CPU = 752.886 ms, elapsed = 754.317 ms.
+Time accumulated: CPU = 30.3564 s, elapsed = 44.6004 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4470 warnings suppressed.
+
+    mc: iteration = 40          (79.6 %), step = 1            (2.04 %)
+41            81.63% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27515 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55677 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 778.533 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.76748 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 18.9603 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-041_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-041_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-041_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+...
+Trying `homotopy = gmin'.
+...9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-041_sw': CPU = 799.879 ms, elapsed = 801.92 ms.
+Time accumulated: CPU = 31.1823 s, elapsed = 45.4285 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4342 warnings suppressed.
+
+    mc: iteration = 41          (81.6 %), step = 1            (2.04 %)
+42            83.67% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28447 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.55728 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.717 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.77142 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.0697 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-042_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-042_sw': CPU = 692.895 ms, elapsed = 694.915 ms.
+Time accumulated: CPU = 31.9011 s, elapsed = 46.149 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 42          (83.7 %), step = 1            (2.04 %)
+43            85.71% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.30372 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56763 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.019 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.02061 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.7573 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-043_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+.....
+Trying `homotopy = gmin'.
+.9......8....
+Trying `homotopy = gmin'.
+..7....
+Trying `homotopy = gmin'.
+..6......5......4......3......2......1......0
+Total time required for dc analysis `mc-043_sw': CPU = 782.881 ms, elapsed = 794.755 ms.
+Time accumulated: CPU = 32.708 s, elapsed = 46.9686 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4598 warnings suppressed.
+
+    mc: iteration = 43          (85.7 %), step = 1            (2.04 %)
+44            87.76% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28333 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56631 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.095 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.77411 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.6084 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-044_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+Trying `homotopy = gmin'.
+......9.
+Trying `homotopy = gmin'.
+.....8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-044_sw': CPU = 701.892 ms, elapsed = 702.574 ms.
+Time accumulated: CPU = 33.4329 s, elapsed = 47.6946 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 44          (87.8 %), step = 1            (2.04 %)
+45            89.80% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28993 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56505 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 783.201 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.74982 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.6593 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-045_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-045_sw': CPU = 702.893 ms, elapsed = 705.39 ms.
+Time accumulated: CPU = 34.1618 s, elapsed = 48.4261 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 45          (89.8 %), step = 1            (2.04 %)
+46            91.84% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.30072 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.57009 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 779.287 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.25428 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 16.7183 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU3.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-046_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-046_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN4.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-046_sw': CPU = 662.9 ms, elapsed = 665.609 ms.
+Time accumulated: CPU = 34.8507 s, elapsed = 49.1168 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4470 warnings suppressed.
+
+    mc: iteration = 46          (91.8 %), step = 1            (2.04 %)
+47            93.88% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27175 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.5645 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.264 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 8.24566 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.7235 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-047_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-047_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-047_sw': CPU = 702.893 ms, elapsed = 704.688 ms.
+Time accumulated: CPU = 35.5806 s, elapsed = 49.8503 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4406 warnings suppressed.
+
+    mc: iteration = 47          (93.9 %), step = 1            (2.04 %)
+48            95.92% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.27186 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56588 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.104 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.62529 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.6129 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU4.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-048_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9......8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-048_sw': CPU = 672.897 ms, elapsed = 672.934 ms.
+Time accumulated: CPU = 36.2825 s, elapsed = 50.5545 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4534 warnings suppressed.
+
+    mc: iteration = 48          (95.9 %), step = 1            (2.04 %)
+49            97.96% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.30428 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56514 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 781.201 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.4936 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 15.3096 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PU2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU1.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PN0.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PU0.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+
+*******************************************
+DC Analysis `mc-049_sw': code = (-31 -> 31)
+*******************************************
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+......9.....
+Trying `homotopy = gmin'.
+.8......7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-049_sw': CPU = 786.881 ms, elapsed = 789.989 ms.
+Time accumulated: CPU = 37.0974 s, elapsed = 51.3708 s.
+Peak resident memory used = 39.9 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4598 warnings suppressed.
+
+    mc: iteration = 49            (98 %), step = 1            (2.04 %)
+50           100.00% 
+
+Warning from spectre during Monte Carlo analysis `mc'.
+    WARNING (CMI-2477): Xa.UN4.MSW: `Rds' = 3.28345 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MSW: `Rds' = 1.56395 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.UP4.MCS: `Rds' = 780.455 nOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P2: `Rds' = 7.97484 uOhm is less than 0.001. Set to 0.
+    WARNING (CMI-2477): Xa.DN4.P1: `Rds' = 17.3789 uOhm is less than 0.001. Set to 0.
+        Further occurrences of this warning will be suppressed.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+
+*******************************************
+DC Analysis `mc-050_sw': code = (-31 -> 31)
+*******************************************
+
+Warning from spectre during DC analysis `mc-050_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+    WARNING (CMI-2424): Xa.PDE.MPD: `W0' = -7.1353 nm is unusually small.
+
+Important parameter values:
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    gmindc = 1 pS
+
+Warning from spectre at code = -30 during DC analysis `mc-050_sw', during Monte Carlo analysis `mc'.
+    WARNING (CMI-2424): Xa.PN2.MPD: `W0' = -7.1353 nm is unusually small.
+        Further occurrences of this warning will be suppressed.
+
+......9......8...
+Trying `homotopy = gmin'.
+...7......6......5......4......3......2......1......0
+Total time required for dc analysis `mc-050_sw': CPU = 709.892 ms, elapsed = 712.891 ms.
+Time accumulated: CPU = 37.8322 s, elapsed = 52.1093 s.
+Peak resident memory used = 40 Mbytes.
+
+
+Notice from spectre during Monte Carlo analysis `mc'.
+    4342 warnings suppressed.
+
+    mc: iteration = 50           (100 %), step = 1            (2.04 %)
+Total time required for montecarlo analysis `mc': CPU = 37.4323 s, elapsed = 50.9251 s.
+Time accumulated: CPU = 37.8502 s, elapsed = 52.1271 s.
+Peak resident memory used = 40 Mbytes.
+
+
+Aggregate audit (12:53:01 PM, Sun Dec 27, 2026):
+Time used: CPU = 37.9 s, elapsed = 52.1 s, util. = 72.6%.
+Time spent in licensing: elapsed = 840 ms.
+Peak memory used = 40 Mbytes.
+Simulation started at: 12:52:08 PM, Sun Dec 27, 2026, ended at: 12:53:01 PM, Sun Dec 27, 2026, with elapsed time (wall clock): 52.1 s.
+spectre completes with 0 errors, 500 warnings, and 52 notices.

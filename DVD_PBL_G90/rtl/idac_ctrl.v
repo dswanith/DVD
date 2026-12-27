@@ -1,6 +1,8 @@
 // ============================================================================
 // idac_ctrl.v -- IDAC controller for the TDC-assisted FLL
-// Project DVD_PBL.  Rev 2, 11 Nov 2026.  Synthesizable Verilog-2001.
+// Project DVD_PBL.  Rev 3, 27 Dec 2026.  Synthesizable Verilog-2001.
+// Rev 3: force mode is also gated by idac_en, so a force request that arrives in the
+//        cycle the bias switches off cannot leave a non-zero output (guarantee G5).
 //
 // Replaces, in one module with ONE register stage, the Fig. 2 blocks
 // "DFF", "-FCW adder", "IDAC Controller" and "+/-1 FCW LSB DZ".
@@ -162,7 +164,7 @@ module idac_ctrl #(
     // ------------------------------------------------------------------------
     // Activation: run request, skip counter.
     // ------------------------------------------------------------------------
-    wire frc_act = frc_s & bias_rdy;                 // force has priority
+    wire frc_act = frc_s & bias_rdy & idac_en;       // force has priority; never while the bias is going off (G5)
     wire run_req = fll_en_s & bias_rdy & ~frc_s;
     reg  [3:0] skip_cnt;
     always @(posedge clk or negedge rstn)

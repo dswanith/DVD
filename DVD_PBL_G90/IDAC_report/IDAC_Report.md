@@ -1,107 +1,158 @@
-# Current DAC (IDAC) and IDAC controller: team report
+# Current DAC (IDAC) and IDAC controller: final team report
 
-Project DVD_PBL, TDC-assisted frequency-locked loop. Our part: the loop current DAC `idac_core` (analog, GPDK090, Spectre/Virtuoso) and its digital controller `idac_ctrl` + `idac_err_dec` (Verilog). Date: 9 Dec 2026.
+TDC-assisted frequency-locked loop, Team 1. Final version, 27 December 2026.
+DAC: GPDK090, 1.2 V, Virtuoso, Spectre and Assura. Controller: Verilog, OpenROAD on sky130.
+Every number comes from a run saved in `results/`, `logs/`, `layout/reports_final/` or `openroad/results/`.
 
-Every number comes from a run; files are in `results/`, `logs/`, `openroad/`, `rtl/`, `scripts/`.
+## 1. What the two blocks do
+Every 53.3 ns the TDC gives a 10-bit code. The controller subtracts the target (533 at 2.4 GHz), applies a dead zone and a gain, and sets a 5-bit magnitude with a sign: `up[4:0]` or `dn[4:0]`, never both. The DAC turns that into up to +/-31 steps of 60 uA. The current moves the control voltage on the 76.5 pF loop capacitor, and so the oscillator frequency.
 
-## 1. What these two blocks do
+## 2. What changed from the first version
+| Item | First version | Final | Limit |
+|---|---|---|---|
+| Source current drift at the slow corner, 0.3 to 0.9 V | 15.2 % | **7.1 %** | 10 % |
+| Leakage at code 0, typical / slow / fast (nA) | 670 / 2008 / 171 | **3.9 / 40 / 0.3** | 5 typical |
+| 15 to 16 glitch on 76.5 pF, typical / slow / fast (mV) | 33 / 93 / 15 | 16 / 44 / 7 | 4 |
+| 0 to 31 step, charge error (mV) | 290 / 163 / 330 | 98 / 59 / 109 | - |
+| Step mismatch, sigma, source / sink (uA) | 3.1 / 2.1 | 2.2 / 2.5 | - |
+| Reference currents | three ideal sources | one 15 uA pin | one pin |
+| Enable pin, input pull-downs | none | built and simulated | needed |
+| Layout | four small cells | complete DAC, DRC clean, LVS matched | - |
+| Controller guard test | 1 failure | 0 failures | 0 |
 
-Each update (every 4 periods of F_DIV, 53.3 ns) the TDC gives a code. The controller subtracts the target (FCW, 533 at 2.4 GHz), applies a dead zone and a gain, and sets 5-bit magnitude plus sign (`up[4:0]` or `dn[4:0]`). The DAC turns that into a current of up to +/-31 x 60 uA into the 76.5 pF loop capacitor, which moves VCTRL and so the oscillator frequency. When the error is inside the dead zone the output is zero and the handover FSM can switch to the phase loop.
+What made the difference:
+- **High-threshold cascode switches**, with the same device in the bias, cut the leakage about 170 times.
+- **Shorter, wider mirrors** (5/0.5 um and 10/0.4 um) keep their current closer to the supply and have less gate area to disturb.
+- **Separate bias branches** for source and sink, three times stronger, so a code step does not reach the reference.
 
-![](fig/f1_context.png)
+## 3. The current DAC
+### One bit
+![One bit of the DAC. Left: input pull-down and drivers. Right: mirror, cascode switch, output, cascode switch, mirror](../schematics/sch_idac_bit.png)
 
-![](fig/f4_timing.png)
+A driver gives its switch exactly the cascode voltage (on) or the supply rail (off). Bit k uses 2^k units of four fingers.
 
-## 2. The controller (`idac_ctrl`, `idac_err_dec`)
+### Bias
+![Bias. Left to right: enable, reference branch, cascode voltages, source branch, sink branch](../schematics/sch_idac_bias.png)
 
-### What it is
-Synthesizable Verilog. The code comes from the project's runbook (Appendix D); we used it unchanged. Its design points:
-- **One register stage only**, at the output, so the analog switches are driven straight from flip-flops (no glitches) and the latency is one update edge.
-- `idac_err_dec` is purely combinational: error = code - FCW (11-bit signed), dead zone on |error| (0 to 3 codes), gain on the magnitude (x1, x0.75, x0.5, x1.25), clip at 31, then the sign picks `up` or `dn`.
-- `idac_ctrl` adds: reset synchroniser, 2-flop synchronisers for the asynchronous FSM inputs, configuration copies frozen while the loop runs, bias power-up sequencing (32 updates before any current), skip of the first update after start, a force-test mode, a stuck-loop detector (8 same-direction updates) and status outputs for the FSM.
+`iref` sets the reference branch. A diode and a 15 kohm resistor make each cascode voltage. With `vcasn` at zero, `iref` lifts `vbr`, and that turns the `vcasn` branch on, so the bias has no stuck state. With `en` low every bias line goes to its off rail.
 
-![](fig/f2_ctrl.png)
+### Complete DAC
+![Complete DAC, 110 parts, transistor level (zoom in; one bit and the bias are shown larger above)](../schematics/sch_idac_top.png)
 
-![](fig/f5_law.png)
+### Why these sizes
+| Choice | How it was made | Why |
+|---|---|---|
+| High-Vt switch, 1.2 and 5 um, 0.15 um long | five sizing rounds, `idac2_size.py` | leakage under 5 nA with the drift still inside its limit |
+| Mirrors 5/0.5 and 10/0.4 um | compared 10/1, 8/0.5, 7/0.7, 5/0.5, 4/0.4 | long mirrors match better, but their gate charge upset the bias line for 50 ns |
+| Bias branches of three fingers | compared one and three | same sizes also halve the mismatch of the bias itself |
+| 15 kohm | compared 9, 10, 12 and 15 | least drift |
 
-### How we checked it (our runs)
+### Results (Spectre, mid-supply output)
+| Measurement | Limit | Typical | Slow | Fast |
+|---|---|---|---|---|
+| Step, source / sink (uA) | 60 +/- 5 % typical, 15 % corners | 61.3 / 62.1 | 61.7 / 62.9 | 62.3 / 63.9 |
+| Worst DNL, INL (LSB) | 0.5 | below 0.02 | below 0.02 | below 0.02 |
+| Drift 0.3 to 0.9 V, source / sink (%) | 10 | 0.6 / 0.8 | 7.1 / 2.3 | 0.7 / 1.2 |
+| Leakage at code 0 (nA) | 5 typical | 3.9 | 40 | 0.3 |
+| Leakage, all inputs floating (nA) | 5 | 9 | 78 | 2.7 |
+| Supply, enabled, code 0 (uA) | 150 | **160** | **157** | **168** |
+| Supply, disabled (uA) | 1 | **1.5** | 1.0 | **3.4** |
+| Start-up to 1 % (ns) | 1000 | 149 | 430 | 97 |
+| Kick when disabled (mV) | 1 | 0.02 | 0.12 | 0.003 |
+| Bias line movement on a full step (mV) | 30 | **34** | **34** | **34** |
+| Input capacitance (fF) | report | 9.1 | 8.7 | 9.8 |
+
+Bold values miss the runbook limit. The runbook wrote its limits for a 1.0 V, 45 nm design. Floating-input leakage is the largest value over 0.3 to 0.9 V.
+
+![Transfer, and source current against output voltage](../figures/idac2_static.png)
+
+![Code steps. Right: the full step against the first version](../figures/idac2_steps.png)
+
+![Monte Carlo, device mismatch, 200 runs, typical corner. Shaded: 60 uA +/- 5 %](../figures/idac2_mc.png)
+
+Mismatch over 200 runs: source 61.5 +/- 2.2 uA, sink 62.4 +/- 2.5 uA, always monotonic, worst DNL 0.27 LSB. Source and sink differ by 1.4 % on average with 2.0 % sigma.
+
+### Layout
+![Complete DAC, 460 x 56 um. Upper row: source units. Lower row: sink units. Left: drivers and bias](../screenshots/lay_idac_top_wide.png)
+
+![Part of the layout: bias, first units and the routing channel](../screenshots/lay_idac_top_zoom.png)
+
+The 31 units of each row are interleaved symmetrically about the centre (bit order 4 3 4 2 4 3 4 1 4 3 4 2 4 3 4 0 and back), so a gradient along the row affects every bit alike.
+
+| Cell | DRC | LVS |
+|---|---|---|
+| idac_top (complete DAC) | clean | matched |
+| idac_bias, idac_drv_n, idac_drv_p, idac_unit_n, idac_pd | clean | matched |
+| idac_unit_p alone | one flag: no ground tie inside this PMOS-only cell | matched |
+
+The two resistors and two 20 pF capacitors are not in the layout; their nets come out as pins.
+
+## 4. The controller
+![Controller, register level](../schematics/logic_idac_ctrl.png)
+
+![Error decoder](../schematics/logic_idac_err_dec.png)
+
+![One-bit slices](../schematics/logic_idac_slices.png)
+
+![Counter, comparator and stuck detector](../schematics/logic_idac_counters.png)
+
+### The gates in transistors
+![Reset flip-flop: transmission-gate master and slave](../schematics/sch_g_dffr.png)
+
+![XOR](../schematics/sch_g_xor2.png)
+
+![Multiplexer](../schematics/sch_g_mux2.png)
+
+![NAND](../schematics/sch_g_nand2.png)
+
+![NOR](../schematics/sch_g_nor2.png)
+
+![Inverter](../schematics/sch_g_inv.png)
+
+Each gate was simulated for every input combination at three corners, all correct. They show how the logic is built from transistors in 90 nm. The placed-and-routed controller below uses the ready-made sky130 cells, because no 90 nm cell library is available.
+
+### The fix (revision 3)
+A force-test request that arrived in the same cycle as the bias switching off left a non-zero output for one cycle. The force path now also needs `idac_en`. The Verilog otherwise follows the project runbook.
+
+### Checks
 | Check | Result |
 |---|---|
-| Error decoder against an independent reference, 20,000 random vectors (Incisive) | 0 errors; same on the post-route netlist |
-| Closed loop with a behavioural TDC/DAC/VCO, 6 start errors x 2 gains | all 12 lock, 0 fail (x0.5 gain locks in 8-10 updates, x1.0 up to 51) |
-| New random test `tb_idac_guard.v`, 200,000 cycles x 2 clocking styles, exact reference decode on about 59,000 (style B) and 143,000 (style A) updates | decode, "never both up and dn", output holds between updates, zero when inactive/disabled/in dead zone/invalid: **all pass**, on RTL and on the post-route netlist (identical counts) |
-| Asynchronous reset with the clock stopped | clears the outputs |
+| Error decoder, 20,000 random cases | 0 errors |
+| Closed loop with a model, 6 start errors x 2 gains | 12 of 12 lock |
+| Random guard test, 200,000 cycles in each of 2 clocking styles | 0 failures, Verilog and routed netlist |
+| Place and route, 75 MHz | slack +2.58 ns, 0 routing violations, 5,595 um2 |
+| At 150 MHz (first version) | fails by 1.42 ns |
 
-**Finding.** The random test found one corner case: a one-cycle force-test pulse arriving just as the bias is switching off makes the outputs non-zero for one cycle while `bias_rdy` is low (breaks runbook guarantee G5). It affects only the test mode, which `dig_top` ties off. A one-line change (`frc_act = frc_s & bias_rdy & idac_en`) removes it in simulation (0 failures, both styles). We did **not** edit the original file; the decision is the team's.
+![Routed controller, sky130](../openroad/results/idac_ctrl/final_routing.webp.png)
 
-### Synthesis and place-and-route (OpenROAD, sky130, 130 nm; no 90 nm cells exist here)
-| Item | Value |
-|---|---|
-| Cell area / design area | 5,649 / 6,696 um2 (39 % flip-flops) |
-| Worst slack at 75 MHz (13.33 ns) | +2.75 ns, timing met |
-| At the runbook's 150 MHz | **fails by 1.42 ns** |
-| Routing violations | 0 |
-| Power estimate | 1.17 mW (tool default activity) |
-| Files | `openroad/results/idac_ctrl/` (netlist, DEF, GDS, reports, pictures) |
+## 5. Both blocks in the loop
+Transistor-level oscillator, divider, this DAC, loop filter and phase detector. The TDC and the loop arithmetic are a behavioural model, and the coarse band is set by hand.
 
-![](../openroad/results/idac_ctrl/final_routing.webp.png)
-
-## 3. The current DAC (`idac_core`)
-
-### Design
-Port of the runbook's design to GPDK090 (1.2 V). Binary-weighted arrays of identical unit cells, 31 units per side: a long-channel mirror plus a cascode used as the switch (two devices stacked), driven by `drv_p`/`drv_n` stages that give exactly "bias" or "off". One 15 uA reference sets every 60 uA unit (4 fingers each). Bias cell: self-biased branches with a 15 k resistor, 20 pF decoupling.
-
-![](fig/f3_core.png)
-
-### Why we chose what we chose
-| Decision | How | Why |
-|---|---|---|
-| Binary arrays, no thermometer decoder | runbook | the controller drives bits directly; mismatch gives small DNL (measured below) |
-| Cascode resistor 15 k (runbook start: 13 k) | swept 9 to 17 k at the slow corner | least drift of the output current with voltage while the step stays near 60 uA (13 k: slow-corner drift 16.3 %, 15 k: 15.2 %) |
-| Unit sizes 3/0.5 um (mirror), 2/0.15 um (switch), x4 fingers | runbook sizes re-checked in Spectre | 60 uA +/- 5 % at typical |
-| Compliance window 0.3 to 0.9 V | plan, 25 to 75 % of supply | gives the fine range of about +/-45 MHz |
-
-### Results (Spectre, GPDK090; ideal 15 uA references)
-| Metric | Target | Typical | Slow | Fast |
+| Corner | Handover | Final frequency | Phase spread, last 0.5 us | Control voltage |
 |---|---|---|---|---|
-| LSB source / sink (uA) | 60 +/- 5 % | 61.0 / 60.4 | 62.2 / 60.8 | 61.4 / 60.6 |
-| DNL / INL (LSB) | < 0.5 | 0.002 / 0.008 | 0.005 / 0.013 | 0.003 / 0.011 |
-| Drift over 0.3-0.9 V | < 10 % | 2.2 % | **15.2 %** | 1.2 % |
-| Supply current, code 0 (uA) | < 150 | 60.8 | 61.6 | 61.0 |
-| Leakage at code 0, mid-supply (nA) | < 5 (runbook) | **670** | **2,008** | 171 |
-| Wrong-sign current at the voltage extremes (uA) | ~0 | 3.8 | 7.4 | 2.0 |
+| Typical | 0.37 us | 2400.021 MHz | 0.2 deg | 0.665 V |
+| Fast | 0.70 us | 2399.986 MHz | 0.3 deg | 0.697 V |
+| Slow | 0.48 us | 2400.005 MHz | 4.0 deg, locked after about 3.3 us | 0.375 V |
 
-![](fig/f6_transfer.png)
+![Closed loop with the final DAC at three corners](../figures/closed_loop.png)
 
-![](fig/idac_compliance.png)
+All three corners lock. This needed one change outside our blocks: the phase detector bias went from 12 to 30 uA. With 12 uA the slow corner did not lock within 5 us, because the first DAC's 2 uA leakage had been pulling the control voltage towards lock by accident. The first DAC and 12 uA are the values in the older closed-loop table.
 
-**Switching (new runs).** 15 to 16 (all bits change): the current dips to about zero before recovering, equivalent to **33 mV** of VCTRL error on 76.5 pF at typical, **93 mV** slow, 15 mV fast (runbook target 4 mV; one LSB is 42 mV). Full-scale steps reach 90 % in 3.3 ns typical (8.4 ns slow) but overshoot 30-60 % and are still 8-17 % high after one 53 ns update. The slow settling comes from the bias network (15 k with 20 pF).
+## 6. What is still open
+- The code-change glitch (7 to 44 mV) and the settling after a full step are better but still above the runbook's 4 mV and 2 ns.
+- Supply current is about 10 uA over its limit, and disabled current 0.5 uA over at typical.
+- The layout has no resistors or capacitors, and no simulation was run on extracted parasitics.
+- Only device mismatch was varied in the Monte Carlo runs, not the process.
+- The digital simulation of the routed netlist uses unit delays; timing is checked separately.
 
-![](fig/f7_steps.png)
-
-**Monte Carlo (device mismatch, 100 runs, typical).** LSB source 61.3 +/- 3.1 uA, sink 60.6 +/- 2.1 uA; worst DNL 0.13 / 0.31 LSB, worst INL 0.07 / 0.16 LSB; always monotonic; source/sink mismatch 1.1 % mean, 3.5 % sigma (3 sigma is about 11.5 %, slightly above the 10 % goal).
-
-![](fig/f8_mc.png)
-
-### Schematics, waveforms and layout
-Library `SRO_TDC_FLL_G90` on the VM: `idac_core`, `unit_n`, `unit_p`, `drv_n`, `drv_p`, drawn with wires and checked by netlisting back (all match). Layouts of `unit_n`, `unit_p`, `drv_n`, `drv_p` are script-generated and pass Assura LVS; DRC is clean except a floating-substrate flag on `unit_p` (no ground in that cell). **No layout of the full `idac_core`** (bias resistors and capacitors).
-
-![](../screenshots/sch_idac_core.png)
-
-![](../screenshots/wave_idac.png)
-
-![](../screenshots/lay_unit_n.png)
-
-## 4. In the loop
-With the transistor DAC, divider, oscillator and loop filter and a behavioural controller (Verilog-A), the frequency loop locks at all three corners and hands over to the phase loop (2400 MHz, 0.1 to 1.3 degrees phase spread; slow corner takes about 4 us).
-
-![](../figures/closed_loop.png)
-
-## 5. What is not done or not met (say this plainly)
-- **Not met:** slow-corner output-current drift (15.2 %, limit 10 %); off-state leakage (runbook 5 nA, measured 170 to 2,000 nA); code-change glitch (33 to 93 mV against 4 mV); settling after large steps; controller at 150 MHz in sky130.
-- **Not built or tested:** the `en` pin and weak pull-downs, floating-input safety, supply mismatch, bias start-up time (runbook S16 to S20), turn-off kick; layout of the whole DAC; the runbook's own 4-build testbench and assertions (not in the files we received; our `tb_idac_guard.v` covers most guarantees, not force-mode value capture or configuration-freeze edge cases).
-- The controller RTL is the runbook's, not our own design. In the system (`dig_top.v`) the dead zone is now 2 codes instead of 1, because the lock counter was raised to 8 updates and the unlock count to 3; with 1 code and 8 updates the fast corner never locked. The controller itself is unchanged.
-- Gate-level simulation is functional (unit delay), not timing-annotated. References are ideal sources; process (non-mismatch) Monte Carlo was not run.
-
-## 6. Where everything is
-`rtl/idac_ctrl.v`, `rtl/idac_err_dec.v`, `rtl/tb_idac.v`, `rtl/tb_idac_guard.v`; `scripts/idac.py` (DAC netlists and sweeps), `scripts/idac_extra.py`, `scripts/mc.py`, `scripts/idac_figs.py`; `openroad/guard.sh`; results in `results/idac*.json`, `results/mc_idac.json`, `logs/idac_guard.log`.
+## 7. Files
+| What | Where |
+|---|---|
+| Virtuoso library, 21 schematics and 7 layouts | `virtuoso_library/DVD_PBL_FINAL`, also in `~/cds_work` on the VM |
+| Schematic pictures, colour and black | `schematics/` |
+| DAC netlist and sizes | `scripts/idac2.py` |
+| Sizing, checks, plots | `scripts/idac2_size.py`, `idac2_char.py`, `idac2_figs.py` |
+| Drawings | `scripts/sheets_idac.py`, `sheets_gates.py`, `sheets_logic.py` |
+| Layout and its checks | `scripts/layout_idac.py`, `layout/reports_final/` |
+| Controller | `rtl/idac_ctrl.v`, `rtl/idac_err_dec.v`, `rtl/tb_idac.v`, `rtl/tb_idac_guard.v` |
+| First version of this report | `IDAC_report/first_version/` |

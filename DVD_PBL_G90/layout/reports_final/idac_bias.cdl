@@ -1,0 +1,28 @@
+.GLOBAL gnd!
+.SUBCKT idac_bias gnd! en iref r1 r2 vbn vbp vcasn vcasp vdd
+M0 enb en gnd! gnd! nmos1v w=0.48u l=0.1u m=1
+M1 gnd! vbr pr gnd! nmos1v w=5u l=0.5u m=1
+M2 gnd! enb vbn gnd! nmos1v w=1u l=0.1u m=1
+M3 gnd! enb vbr gnd! nmos1v w=1u l=0.1u m=1
+M4 gnd! enb vcasn gnd! nmos1v w=1u l=0.1u m=1
+M5 gnd! vbr vcasp gnd! nmos1v w=5u l=0.5u m=1
+M6 gnd! vbr xm gnd! nmos1v w=5u l=0.5u m=3
+M7 gnd! vbn xn gnd! nmos1v w=5u l=0.5u m=3
+M8 gnd! vbr xr gnd! nmos1v w=5u l=0.5u m=1
+M9 iref en vbr gnd! nmos1v w=4u l=0.1u m=1
+M10 gnd! r1 r1 gnd! nmos1v_hvt w=1.2u l=0.15u m=1
+M11 vbn vcasn xn gnd! nmos1v_hvt w=1.2u l=0.15u m=3
+M12 vbp vcasn xm gnd! nmos1v_hvt w=1.2u l=0.15u m=3
+M13 vbr vcasn xr gnd! nmos1v_hvt w=1.2u l=0.15u m=1
+M14 enb en vdd vdd pmos1v w=0.96u l=0.1u m=1
+M15 pr en vdd vdd pmos1v w=1u l=0.1u m=1
+M16 pr pr vdd vdd pmos1v w=10u l=0.4u m=1
+M17 vbp en vdd vdd pmos1v w=1u l=0.1u m=1
+M18 vcasn pr vdd vdd pmos1v w=10u l=0.4u m=1
+M19 vcasp en vdd vdd pmos1v w=1u l=0.1u m=1
+M20 vdd vbp xp vdd pmos1v w=10u l=0.4u m=3
+M21 vdd vbp xq vdd pmos1v w=10u l=0.4u m=3
+M22 r2 r2 vdd vdd pmos1v_hvt w=5u l=0.15u m=1
+M23 vbn vcasp xq vdd pmos1v_hvt w=5u l=0.15u m=3
+M24 vbp vcasp xp vdd pmos1v_hvt w=5u l=0.15u m=3
+.ENDS

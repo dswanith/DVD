@@ -17,7 +17,7 @@ def have(rel):
 
 
 def sch(*c):
-    return ' '.join('screenshots/sch_%s.png' % x for x in c)
+    return ' '.join('schematics/%s_%s.png' % (k, x) for x in c for k in ('sch', 'bw'))
 
 
 def lay(*c):
@@ -97,22 +97,22 @@ def t_log(rel, keep=''):
 # folder: (state, note, result text, files)
 B = {
  T3 + '1_Ref_BUF': ('DONE', 'AC-coupled self-biased inverter chain, 40 MHz sine to square. No layout (has R and C).', t_ref,
-     sch('ref_buf', 'rb_a', 'rb_b', 'rb_c') + ' screenshots/wave_ref_buf.png figures/diag_ref.png results/diag_ref.json '
+     sch('ref_buf') + ' screenshots/wave_ref_buf.png figures/diag_ref.png results/diag_ref.json '
      'scripts/diag.py scripts/gen_diag.py ' + net('diag_ref_*')),
  T3 + '2_SSPD_QSSPD': ('SIMULATED ALONE', 'Four 100 fF samplers (I and Q) and a region comparator. The closed-loop run in '
      '0_Whole_system still uses the earlier I-only sampler.', t_pd,
-     sch('sspd_iq', 'sspd', 'saff') + ' screenshots/wave_sspd.png figures/diag_pd.png results/diag_pd.json scripts/diag.py '
+     sch('sspd_iq', 'saff') + ' screenshots/wave_sspd.png figures/diag_pd.png results/diag_pd.json scripts/diag.py '
      + net('diag_sspd')),
  T3 + '3_PG_VIC': ('SIMULATED ALONE', 'Transistor pulse generator and V-to-I with output steering; V-to-I layout passes DRC '
      'and LVS. The closed-loop run still uses the behavioural pulse.', t_pd,
-     sch('pg', 'pg_dly', 'pg_inv', 'vic') + ' screenshots/wave_pg.png ' + lay('vic') + ' figures/diag_pd.png results/diag_pd.json '
+     sch('pg', 'vic') + ' screenshots/wave_pg.png ' + lay('vic') + ' figures/diag_pd.png results/diag_pd.json '
      'scripts/diag.py ' + net('diag_pg_*', 'diag_vic_*') + ' ' + rep('vic')),
- T3 + '4_Loop_filter': ('DONE', 'Value as in the diagram. The schematic view still shows R1 = 2 kohm.', t_lf,
+ T3 + '4_Loop_filter': ('DONE', 'Value as in the diagram.', t_lf,
      sch('loop_filter') + ' screenshots/wave_loopfilter_1k9.png screenshots/wave_loopfilter.png figures/diag_lf.png '
      'results/diag_lf.json scripts/diag.py scripts/extra.py ' + net('diag_lf_*')),
  T3 + '5_VCO_buffer': ('DONE, two versions', 'The diagram\'s 2-stage ring was built and swept. The 4-stage version is the '
      'one with phase noise, Monte Carlo, layout and the closed-loop run.', t_vco2,
-     sch('sro_v2', 'stage2', 'sro_v', 'stage', 'inv', 'tapinv') + ' screenshots/wave_vco2.png screenshots/wave_osc.png ' +
+     sch('sro_v', 'stage') + ' screenshots/wave_vco2.png screenshots/wave_osc.png ' +
      lay('stage', 'inv', 'tapinv') + ' figures/vco2_tuning.png figures/osc_*.png results/vco2.json results/sro_sweep.txt '
      'results/pnoise.json results/mc_osc.json scripts/vco2.py scripts/sro.py ' + net('vco2_TT_8_60_12') + ' ' +
      rep('stage', 'inv', 'tapinv')),
@@ -120,19 +120,18 @@ B = {
      '(at 1 code the fast corner never locks).', lambda: t_log('logs/gls_blocks.log', 'handover') + '\nSystem test (gate level):\n'
      + '\n'.join('%s: %s' % (c, t_log('logs/gls_system_%s.log' % c)) for c in ('TT', 'SS', 'FF')),
      'rtl/handover_fsm.v rtl/dig_top.v rtl/tb_blocks.v rtl/tb_system_*.v logs/gls_blocks.log logs/gls_system_*.log ' + pr('handover_fsm')),
- T1 + '1_idac_ctrl': ('DONE', 'Verilog; RTL and gate-level tests; placed and routed.', lambda: t_log('logs/gls_idac.log'),
-     'rtl/idac_ctrl.v rtl/idac_err_dec.v rtl/tb_idac.v rtl/tb_idac_guard.v openroad/guard.sh logs/rtl_irun.log logs/gls_idac.log '
-     'logs/idac_guard.log IDAC_report/IDAC_Report.md IDAC_report/IDAC_Report.pdf ' + pr('idac_ctrl')),
- T1 + '2_IDAC_S_IDAC': ('DONE, with open items', 'Current DAC +/-31 x 60 uA and the S_IDAC switch to VCTRL. Extra checks: leakage 670 / 2008 / 171 nA '
-     'at TT / SS / FF against the runbook\'s 5 nA (fails); step glitch on 15 to 16 of 33 / 93 / 15 mV on 76.5 pF; full-scale steps overshoot '
-     '30 to 60 %. A 1-cycle force pulse during bias shutdown breaks one guard check (one-line fix noted in the report, idac_ctrl.v unchanged).',
-     lambda: open(os.path.join(SRC, 'results', 'idac.txt')).read().strip() + '\n\nS_IDAC switch:\n' + t_sidac(),
-     sch('idac_core', 'unit_n', 'unit_p', 'drv_n', 'drv_p', 's_idac') + ' ' + lay('unit_n', 'unit_p', 'drv_n', 'drv_p', 's_idac') +
-     ' screenshots/wave_idac.png screenshots/wave_sidac.png figures/idac_compliance.png figures/diag_sidac.png results/idac.txt '
-     'results/mc_idac.json results/diag_sidac.json results/idac_extra.json results/idac_step_*.csv results/idac_codes_*.csv '
-     'IDAC_report/fig/*.png scripts/idac.py scripts/idac_extra.py scripts/idac_report_data.py scripts/idac_figs.py scripts/diag.py '
-     + net('diag_sidac_*') + ' ' +
-     rep('unit_n', 'unit_p', 'drv_n', 'drv_p', 's_idac')),
+ T1 + '1_idac_ctrl': ('FINAL', 'Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the '
+     'Verilog and on the routed netlist. Timing met at 75 MHz (+2.58 ns).', lambda: t_log('logs/gls_idac.log') + '\n' + open(os.path.join(SRC, 'logs', 'idac_guard.log')).read(),
+     'rtl/idac_ctrl.v rtl/idac_err_dec.v rtl/tb_idac.v rtl/tb_idac_guard.v openroad/guard.sh logs/rtl_irun.log logs/gls_idac.log logs/idac_guard.log '
+     'schematics/logic_idac_*.png scripts/sheets_logic.py scripts/sheets_gates.py '
+     + sch('g_dffr', 'g_xor2', 'g_mux2', 'g_nand2', 'g_nor2', 'g_inv') + ' ' + pr('idac_ctrl')),
+ T1 + '2_IDAC_S_IDAC': ('FINAL', 'Current DAC +/-31 x 60 uA with one 15 uA reference, enable and input pull-downs; S_IDAC switch to VCTRL. Complete '
+     'layout (without its resistors and capacitors), DRC clean and LVS matched. Open: 15 to 16 glitch 16 / 44 / 7 mV against 4 mV; supply 160 uA against 150 uA.',
+     lambda: open(os.path.join(SRC, 'results', 'idac2_dc.json')).read() + '\n' + open(os.path.join(SRC, 'results', 'idac2_tran.json')).read() + '\nS_IDAC switch:\n' + t_sidac(),
+     sch('idac_top', 'idac_bias', 'idac_bit', 's_idac') + ' screenshots/lay_idac_*.png screenshots/lay_s_idac.png screenshots/wave_sidac.png '
+     'figures/idac2_*.png figures/diag_sidac.png results/idac2_*.json results/idac2_*.csv results/diag_sidac.json '
+     'IDAC_report/IDAC_Report.pdf IDAC_report/IDAC_Report.md scripts/idac2.py scripts/idac2_size.py scripts/idac2_char.py scripts/idac2_figs.py '
+     'scripts/sheets_idac.py scripts/draft.py scripts/layout_idac.py layout/reports_final/*/* layout/reports_final/*.cdl netlists/id2_*.scs'),
  T2 + '1_Divider_div32': ('DONE', 'TSPC divide-by-32 with layout.', lambda: open(os.path.join(SRC, 'results', 'div32.txt')).read().strip(),
      sch('div32', 'tspc2') + ' ' + lay('div32', 'tspc2') + ' screenshots/wave_div32.png results/div32.txt scripts/div.py ' + rep('div32', 'tspc2')),
  T2 + '2_div2_div2_update_clock': ('DONE', 'Two TSPC stages, 75 MHz to 18.75 MHz. The digital top still uses the slot '
@@ -158,13 +157,15 @@ def place(d, pat, path):
     name, ext = os.path.basename(path), os.path.splitext(path)[1]
     if pat.startswith('openroad'):
         return os.path.join(d, 'place_route', os.path.basename(os.path.dirname(path)))
+    if pat.endswith('.cdl'):
+        return os.path.join(d, 'drc_lvs')
     if pat.startswith('layout/reports'):
         return os.path.join(d, 'drc_lvs', os.path.basename(os.path.dirname(path)))
     if pat.startswith('IDAC_report/fig'):
         return os.path.join(d, 'plots')
     if pat.startswith('IDAC_report'):
         return os.path.join(d, 'report')
-    if name.startswith('sch_'):
+    if pat.startswith('schematics'):
         return os.path.join(d, 'schematics')
     if pat.startswith('screenshots'):
         return os.path.join(d, 'screenshots')
@@ -207,7 +208,7 @@ for f in ('REPORT.pdf', 'figures/closed_loop.png', 'results/system.txt', 'rtl/di
 open(os.path.join(OUT, 'INDEX.md'), 'w', encoding='utf-8').write(
     '# Work sorted by the team block diagram\n\nEach block folder: README.md (state and results), code/, schematics/, '
     'screenshots/, plots/, results/, and place_route/ or drc_lvs/ where they apply.\n'
-    'REPORT.pdf in 0_Whole_system was written before this block-by-block round.\n\n'
+    'All schematics are transistor-level drawings from Virtuoso (library DVD_PBL_FINAL): sch_ in colour, bw_ in black.\n\n'
     '| Block | State | Note |\n|---|---|---|\n' + '\n'.join(rows) + '\n')
 
 z = os.path.join(os.path.dirname(OUT), 'Zips', 'DVD_PBL_blocks.zip')

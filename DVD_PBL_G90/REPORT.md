@@ -72,8 +72,8 @@ All meet timing (75 MHz F_DIV, 40 MHz reference) with 0 routing violations.
 
 | Design | Cell area (um2) | Worst slack (ns) |
 |---|---|---|
-| dig_top (all digital logic; after the fix in section 7 and the section 14 settings) | 19445 | 5.36 |
-| idac_ctrl | 5649 | 2.75 |
+| dig_top (all digital logic, with controller revision 3) | 19690 | 5.76 |
+| idac_ctrl (revision 3) | 5595 | 2.58 |
 | tdc_readout | 3013 | 0.95 |
 | fll_ctrl | 2534 | 7.66 |
 | tdc_cal | 7378 | 10.56 |
@@ -209,23 +209,25 @@ Plotted by `scripts/figures.py` from the saved simulation results.
 ![Loop filter preset and charging](screenshots/wave_loopfilter.png)
 
 ### Schematics
-![Oscillator delay stage](screenshots/sch_stage.png)
+![Oscillator delay stage](schematics/sch_stage.png)
 
-![Oscillator SRO-V](screenshots/sch_sro_v.png)
+![Oscillator SRO-V](schematics/sch_sro_v.png)
 
-![TDC ring](screenshots/sch_ring7.png)
+![TDC ring](schematics/sch_ring7.png)
 
-![Sense-amplifier flip-flop](screenshots/sch_saff.png)
+![Sense-amplifier flip-flop](schematics/sch_saff.png)
 
-![TSPC divide-by-2](screenshots/sch_tspc2.png)
+![TSPC divide-by-2](schematics/sch_tspc2.png)
 
-![Divide-by-32](screenshots/sch_div32.png)
+![Divide-by-32](schematics/sch_div32.png)
 
-![Current DAC](screenshots/sch_idac_core.png)
+![Current DAC](schematics/sch_idac_top.png)
 
-![Loop filter](screenshots/sch_loop_filter.png)
+![Loop filter](schematics/sch_loop_filter.png)
 
-![Phase detector (first placeholder, see section 6)](screenshots/sch_sspd.png)
+![Phase detector: I and Q samplers](schematics/sch_sspd_iq.png)
+
+![Phase detector: voltage-to-current stage](schematics/sch_vic.png)
 
 ### Layouts (DRC and LVS results in section 9)
 ![Delay stage layout](screenshots/lay_stage.png)
@@ -236,7 +238,7 @@ Plotted by `scripts/figures.py` from the saved simulation results.
 
 ![Sense-amplifier flip-flop layout](screenshots/lay_saff.png)
 
-![DAC NMOS unit layout](screenshots/lay_unit_n.png)
+![Complete DAC layout, part](screenshots/lay_idac_top_zoom.png)
 
 ## 13. Place-and-route pictures (OpenROAD, dig_top)
 ![Placement](openroad/results/dig_top/final_placement.webp.png)
@@ -268,3 +270,30 @@ IDAC extra checks (full report in the IDAC block folder): random test of `idac_c
 Limits of this round: the closed-loop run in section 6 still uses the 4-stage ring, the earlier I-only sampler and a
 behavioural pulse; the new blocks were simulated on their own and not yet wired into that loop. The 2-stage ring has
 no phase-noise or Monte Carlo run. Slow-corner fine gain (57 MHz/V) is still below the plan's range.
+
+## 15. Final current DAC and controller (27 December 2026)
+The current DAC was redesigned and the controller corrected. Sections 2, 3, 8, 9 and 14 describe the first DAC; the figures below replace them. Full report: `IDAC_report/IDAC_Report.pdf`.
+
+| Item | First DAC | Final DAC |
+|---|---|---|
+| Slow-corner drift, 0.3 to 0.9 V | 15.2 % (failed) | 7.1 % (limit 10 %) |
+| Leakage, typical | 670 nA | 3.9 nA |
+| Step, typical, source / sink | 61.0 / 60.4 uA | 61.3 / 62.1 uA |
+| Mismatch sigma, source / sink | 3.1 / 2.1 uA | 2.2 / 2.5 uA |
+| 15 to 16 glitch, typical / slow / fast | 33 / 93 / 15 mV | 16 / 44 / 7 mV |
+| References | three ideal sources | one 15 uA input |
+| Layout | four small cells | complete DAC, 460 x 56 um, DRC clean, LVS matched |
+
+`idac_ctrl` revision 3 fixes a one-cycle fault of the force-test mode; 200,000 random cycles now pass in both clocking styles.
+
+All schematics were redrawn as transistor-level sheets (library `DVD_PBL_FINAL`, 21 cells). Each was netlisted back from Virtuoso and matches the simulated circuit device by device.
+
+| Corner | Handover | Final frequency | Phase spread, last 0.5 us | Control voltage |
+|---|---|---|---|---|
+| Typical | 0.37 us | 2400.021 MHz | 0.2 deg | 0.665 V |
+| Fast | 0.70 us | 2399.986 MHz | 0.3 deg | 0.697 V |
+| Slow | 0.48 us | 2400.005 MHz | 4.0 deg, locked after about 3.3 us | 0.375 V |
+
+![Closed loop with the final DAC at three corners](figures/closed_loop.png)
+
+All three corners lock. This needed one change outside our blocks: the phase detector bias went from 12 to 30 uA. With 12 uA the slow corner did not lock within 5 us, because the first DAC's 2 uA leakage had been pulling the control voltage towards lock by accident. The first DAC and 12 uA are the values in the older closed-loop table.

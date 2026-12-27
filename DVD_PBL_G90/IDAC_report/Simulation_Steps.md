@@ -1,5 +1,7 @@
 # Steps followed to run the simulations
 
+**Note, 27 December 2026.** The current DAC steps describe the first DAC. The final DAC uses `scripts/idac2_size.py` (sizing), `scripts/idac2_char.py dc`, `tran` and `mc` (checks), `scripts/idac2_figs.py` (plots), `scripts/build_final.py` (schematics) and `scripts/layout_idac.py` (layout, DRC, LVS). The closed loop, `scripts/loop.py`, now uses the final DAC.
+
 How each result in the report was produced, in the order it was done. File names are in the project folder `DVD_PBL_G90`.
 
 ## 0. Set-up (done once)

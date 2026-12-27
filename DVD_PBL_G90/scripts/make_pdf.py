@@ -9,6 +9,9 @@ figure{margin:8px 0;page-break-inside:avoid}figcaption{text-align:center;font-si
 @page{size:A4;margin:14mm}'''
 
 
+BASE = ROOT
+
+
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
@@ -27,7 +30,7 @@ def convert(md):
             i += 1
         elif s.startswith('!['):
             cap, src = re.match(r'!\[(.*?)\]\((.*?)\)', s).groups()
-            path = os.path.join(ROOT, src)
+            path = os.path.join(BASE, src)
             if not os.path.exists(path):
                 raise SystemExit('missing picture: ' + src)
             out.append('<figure><img src="%s"><figcaption>%s</figcaption></figure>' % (pathlib.Path(path).as_uri(), inline(cap)))
@@ -52,10 +55,13 @@ def convert(md):
 
 
 if __name__ == '__main__':
+    import sys
+    md = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, 'REPORT.md')
+    BASE = os.path.dirname(md)
     tmp = os.path.join(ROOT, 'raw_tmp', 'report.html')
     os.makedirs(os.path.dirname(tmp), exist_ok=True)
-    open(tmp, 'w', encoding='utf-8').write(convert(open(os.path.join(ROOT, 'REPORT.md'), encoding='utf-8').read()))
-    pdf = os.path.join(ROOT, 'REPORT.pdf')
+    open(tmp, 'w', encoding='utf-8').write(convert(open(md, encoding='utf-8').read()))
+    pdf = md[:-3] + '.pdf'
     with tempfile.TemporaryDirectory() as prof:
         subprocess.run([r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', '--headless', '--disable-gpu',
                         '--user-data-dir=' + prof, '--no-pdf-header-footer', '--print-to-pdf=' + pdf,

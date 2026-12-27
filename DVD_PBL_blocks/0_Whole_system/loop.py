@@ -4,12 +4,14 @@ import json, os, re, subprocess, sys
 import numpy as np
 import g90
 from g90 import *
-import sro, div, idac, extra
+import sro, div, idac2, extra
 
 g90.REMOTE = '/dev/shm/dvd_pbl_g90'
 g90.SPECTRE = '/dev/shm/dvd_pbl_g90/mm/tools/bin/spectre'
 # coarse band set by hand (the coarse search is not part of this run). SS is 25, not the 26 of the behavioural
 # system test: the transistor oscillator is 12 MHz above the interpolated table there
+IPD = os.environ.get('IPD', '30u')      # phase-detector bias current
+TAG = os.environ.get('TAG', '')
 BAND = {'TT': 6, 'SS': 25, 'FF': 2}
 
 
@@ -20,8 +22,8 @@ def netlist(corner, stop):
     pd = extra.sspd_cell()
     for old, new in ((' w=4u l=0.1u', ' w=1u l=0.1u'), (' w=8u l=0.1u', ' w=2u l=0.1u'), ('c=2e-14', 'c=1e-14')):
         pd = '\n'.join(s.replace(old, new) if s.startswith(('SN', 'SP', 'CS')) else s for s in pd.split('\n'))
-    core = idac.core()
-    t = header(corner) + 'parameters rbias=15000\n' + 'ahdl_include "%s/fll_beh.va"\n' % g90.REMOTE
+    core = idac2.core()
+    t = header(corner) + 'ahdl_include "%s/fll_beh.va"\n' % g90.REMOTE
     # Pulsing the tail current left the mirror output sourcing after every pulse (a constant offset that kept
     # the loop from locking). So the transconductor now stays on and its OUTPUT is steered: to VCTRL during
     # the pulse, to a dummy mid-rail node otherwise.
@@ -37,9 +39,9 @@ def netlist(corner, stop):
     nodes = ['ckp', 'c2', 'c4', 'c8', 'c16', 'fdiv']
     for i in range(5):
         t += 'D%d (%s %s vdd) tspc2\n' % (i, nodes[i], nodes[i + 1])
-    t += 'XDAC (up4 up3 up2 up1 up0 dn4 dn3 dn2 dn1 dn0 vctrl vdd) idac_core\n'
+    t += 'IDREF (vdd idref) isource dc=15u\nXDAC (up4 up3 up2 up1 up0 dn4 dn3 dn2 dn1 dn0 vdd idref vctrl vdd) idac_top\n'
     t += 'XLF (vctrl byp bypb pre preb vmid vdd) loop_filter\n'
-    t += 'IBS (vdd ibs) isource dc=12u\nXPD (ina inb ck ckb vdd ibs gmo vdd) sspd\n'
+    t += 'IBS (vdd ibs) isource dc=%s\n' % IPD + 'XPD (ina inb ck ckb vdd ibs gmo vdd) sspd\n'
     # AC coupling: the tap buffers swing around 0.8-1 V, too high for the NMOS input pair
     t += ('VBS (vbs 0) vsource dc=0.55\nCCA (tb4 ina) capacitor c=5e-14\nCCB (tb5 inb) capacitor c=5e-14\n'
           'RBA (ina vbs) resistor r=100000\nRBB (inb vbs) resistor r=100000\n')
@@ -55,7 +57,7 @@ if __name__ == '__main__':
     g90.ssh('mkdir -p ' + g90.REMOTE)
     subprocess.run(['scp', '-O', '-q'] + g90.OPT + ['fll_beh.va', '%s:%s/fll_beh.va' % (g90.VM, g90.REMOTE)],
                    check=True, cwd=os.path.dirname(os.path.abspath(__file__)))
-    pl = g90.run('loop_' + corner, netlist(corner, stop))[0]
+    pl = g90.run('loop_' + corner + TAG, netlist(corner, stop))[0]
     t, v = pl['time'], pl['vctrl']
     c = crossings(t, pl['ckp'], VDD * CORNERS[corner][2] / 2)
     win = 100e-9
@@ -78,13 +80,13 @@ if __name__ == '__main__':
     tail = ph[samples > t[-1] - 0.5e-6]
     out = dict(corner=corner, handover_us=None if ssl_on is None else float(ssl_on * 1e6), f_final_MHz=float(f_end),
                phase_ripple_deg=float(tail.max() - tail.min()), vctrl_final=float(v[-1]), trace=trace)
-    json.dump(out, open(os.path.join(ROOT, 'results', 'loop_%s.json' % corner), 'w'), indent=1)
+    json.dump(out, open(os.path.join(ROOT, 'results', 'loop_%s.json' % (corner + TAG)), 'w'), indent=1)
     keep = slice(None, None, max(1, len(t) // 4000))
-    np.savetxt(os.path.join(ROOT, 'results', 'loop_%s_vctrl.csv' % corner), np.c_[t[keep] * 1e6, v[keep]],
+    np.savetxt(os.path.join(ROOT, 'results', 'loop_%s_vctrl.csv' % (corner + TAG)), np.c_[t[keep] * 1e6, v[keep]],
                delimiter=',', header='time_us,vctrl_V', comments='')
     print(corner, 'handover at', out['handover_us'], 'us; final f = %.3f MHz; phase spread (last 0.5 us) = %.1f deg; vctrl %.3f'
           % (f_end, out['phase_ripple_deg'], v[-1]))
     for row in trace[::2]:
         print('  t=%.2f us f=%.1f MHz vctrl=%.3f' % row)
-    log = open(os.path.join(ROOT, 'logs', 'loop_%s.log' % corner), errors='replace').read()
+    log = open(os.path.join(ROOT, 'logs', 'loop_%s.log' % (corner + TAG)), errors='replace').read()
     print('\n'.join(re.findall(r'(?:FLL|HANDOVER) t=.*', log)[:30]))

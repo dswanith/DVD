@@ -1,0 +1,5 @@
+.GLOBAL gnd!
+.SUBCKT idac_unit_n gnd! gn iout vbn
+M0 gnd! vbn x gnd! nmos1v w=5u l=0.5u m=4
+M1 iout gn x gnd! nmos1v_hvt w=1.2u l=0.15u m=4
+.ENDS

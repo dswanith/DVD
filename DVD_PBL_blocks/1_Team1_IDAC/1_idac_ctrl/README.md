@@ -1,6 +1,6 @@
 # 1_idac_ctrl
 
-**DONE.** Verilog; RTL and gate-level tests; placed and routed.
+**FINAL.** Verilog revision 3: the force-test fault is fixed. Random test of 200,000 cycles in two clocking styles passes on the Verilog and on the routed netlist. Timing met at 75 MHz (+2.58 ns).
 
 ## Results
 ```
@@ -18,4 +18,17 @@ loop gain_sel=2 df=20 MHz lock_updates=8 lock_ns=427 final_err=1.2 MHz vctrl=0.4
 loop gain_sel=2 df=37 MHz lock_updates=8 lock_ns=427 final_err=-0.6 MHz vctrl=0.349 stuck=0
 loop gain_sel=2 df=75 MHz lock_updates=8 lock_ns=427 final_err=-0.2 MHz vctrl=0.098 stuck=0
 closed_loop cases=12 fails=0
+== RTL, MODE_A=0
+RESULT guard MODE_A=0 cycles=200000 async_resets_applied=8 outputs_nonzero_before_final_reset=0
+RESULT guard checks G1=199957 G2=32933 G3=80690 G5=72387 G6=6366 exact_decode=59160 hold=58928 failures=0
+== post-route netlist, MODE_A=0
+RESULT guard MODE_A=0 cycles=200000 async_resets_applied=8 outputs_nonzero_before_final_reset=0
+RESULT guard checks G1=199957 G2=32933 G3=80690 G5=72387 G6=6366 exact_decode=59160 hold=58928 failures=0
+== RTL, MODE_A=1
+RESULT guard MODE_A=1 cycles=200000 async_resets_applied=8 outputs_nonzero_before_final_reset=1
+RESULT guard checks G1=199957 G2=80440 G3=56054 G5=88650 G6=6247 exact_decode=143359 hold=0 failures=0
+== post-route netlist, MODE_A=1
+RESULT guard MODE_A=1 cycles=200000 async_resets_applied=8 outputs_nonzero_before_final_reset=1
+RESULT guard checks G1=199957 G2=80440 G3=56054 G5=88650 G6=6247 exact_decode=143359 hold=0 failures=0
+
 ```
